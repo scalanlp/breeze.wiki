@@ -1,1 +1,3 @@
 Welcome to the core wiki!
+
+Please see the "Tour":Tour.
