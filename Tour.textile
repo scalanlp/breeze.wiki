@@ -1,5 +1,11 @@
 This document describes several of the major components of the 0.2 release of ScalaNLP-Data and Scalanlp-Learn. It's intended as something of an overview, and not a reference, for that, see the scaladocs.
 
+h1. Getting started
+
+We use SBT 0.11.2 to build scalanlp. Just run ./sbt publish-local to install.
+
+To get a REPL, run ./sbt console, which will let you play around with Scalanlp.
+
 h1. Important Packages 
 
 h3. Distributions
