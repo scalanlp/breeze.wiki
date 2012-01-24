@@ -63,6 +63,13 @@ scala>       val f = new DiffFunction[DenseVector[Double]] {
      |       }
 f: java.lang.Object with scalanlp.optimize.DiffFunction[scalala.tensor.dense.DenseVector[Double]] = $anon$1@7593da36
 
+</code>
+</pre>
+
+Note that this function takes its minimum when all values are 3. (It's just a parabola along each coordinate.)
+
+<code>
+<pre>
 
 scala> f.valueAt(DenseVector(0,0,0))
 res0: Double = 27.0
