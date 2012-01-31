@@ -1,4 +1,3 @@
-
 This document describes several of the major components of the 0.2 release of ScalaNLP-Data and Scalanlp-Learn. It's intended as something of an overview, and not a reference, for that, see the scaladocs.
 
 h1. Getting started
@@ -181,8 +180,9 @@ You can also use a configurable optimizer, using FirstOrderMinimizer.OptParams. 
                       useStochastic: Boolean= false) {
   // ...
  }
- </pre>
+
  </code>
+ </pre>
 
 batchSize applies to BatchDiffFunctions, which support using small minibatches of a dataset. regularization integrates L2 or L1 (depending on useL1) regularization with constant lambda. alpha controls
 the initial stepsize for algorithms that need it. maxIterations is the maximum number of gradient steps to be taken (or -1 for until convergence). tolerance controls the sensitivity of the 
