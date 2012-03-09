@@ -51,10 +51,10 @@ ScalaNLP also provides a fairly large number of probability distributions built 
   scala> val poi = new Poisson(3.0);
   poi: scalanlp.stats.distributions.Poisson = <function1>
 
-  scala> poi.sample(10);
+  scala> val samples = poi.sample(10);
   res21: List[Int] = List(3, 5, 5, 2, 2, 1, 1, 2, 4, 1)
 
-  scala> res21 map { poi.probabilityOf(_) }
+  scala> samples map { poi.probabilityOf(_) }
   res23: List[Double] = List(0.6721254229661636, 0.504094067224622, 0.504094067224622, 0.44808361531077556, 0.44808361531077556, 0.1493612051035918, 0.1493612051035918, 0.44808361531077556, 0.6721254229661628, 0.1493612051035918)
   
   scala> val doublePoi = for(x <- poi) yield x.toDouble; // meanAndVariance requires doubles, but Poisson samples over Ints
@@ -91,10 +91,10 @@ scala> import scalala.library.Library.norm
 import scalala.library.Library.norm
 
 scala>       val f = new DiffFunction[DenseVector[Double]] {
-     |         def calculate(x: DenseVector[Double]) = {
-     |           (norm((x -3) :^ 2,1),(x * 2) - 6);
-     |         }
-     |       }
+               def calculate(x: DenseVector[Double]) = {
+                 (norm((x -3) :^ 2,1),(x * 2) - 6);
+               }
+             }
 f: java.lang.Object with scalanlp.optimize.DiffFunction[scalala.tensor.dense.DenseVector[Double]] = $anon$1@7593da36
 
 </code>
@@ -156,14 +156,14 @@ Ok, now let's optimize f. The easiest routine to use is just LBFGS, which is a q
 scala> val lbfgs = new LBFGS[DenseVector[Double]](maxIter=100, m=3) // m is the memory. anywhere between 3 and 7 is fine. The larger m, the more memory is needed.
 lbfgs: scalanlp.optimize.LBFGS[scalala.tensor.dense.DenseVector[Double]] = scalanlp.optimize.LBFGS@c7d97d5
 
-scala> lbfgs.minimize(f,DenseVector(0,0,0))
+scala> val minimum = lbfgs.minimize(f,DenseVector(0,0,0))
 res7: scalala.tensor.dense.DenseVector[Double] = 
  3.00000
  3.00000
  3.00000
 
 
-scala> f(res7)
+scala> f(minimum)
 res8: Double = 0.0
 
 </code>
