@@ -102,8 +102,10 @@ f: java.lang.Object with scalanlp.optimize.DiffFunction[scalala.tensor.dense.Den
 
 Note that this function takes its minimum when all values are 3. (It's just a parabola along each coordinate.)
 
-<code>
+
 <pre>
+<code>
+
 
 scala> f.valueAt(DenseVector(0,0,0))
 res0: Double = 27.0
@@ -164,9 +166,9 @@ res7: scalala.tensor.dense.DenseVector[Double] =
 scala> f(res7)
 res8: Double = 0.0
 
-
-</pre>
 </code>
+</pre>
+
 
 You can also use a configurable optimizer, using FirstOrderMinimizer.OptParams. It takes several parameters:
 <pre>
