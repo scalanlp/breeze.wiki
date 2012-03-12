@@ -191,6 +191,8 @@ batchSize applies to BatchDiffFunctions, which support using small minibatches o
 OptParams can be controlled using scalanlp.config.Configuration, which we described earlier.
 
 h4. Classification
+
+
 ScalaNLP also contains an implementation of a Support Vector Machine (SVM) using the Pegasos optimizer.
 
 Here is an example of how to use it:
