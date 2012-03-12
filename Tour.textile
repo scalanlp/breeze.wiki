@@ -189,3 +189,44 @@ You can also use a configurable optimizer, using FirstOrderMinimizer.OptParams. 
 batchSize applies to BatchDiffFunctions, which support using small minibatches of a dataset. regularization integrates L2 or L1 (depending on useL1) regularization with constant lambda. alpha controls the initial stepsize for algorithms that need it. maxIterations is the maximum number of gradient steps to be taken (or -1 for until convergence). tolerance controls the sensitivity of the convergence check. Finally, useStochastic determines whether or not batch functions should be optimized using a stochastic gradient algorithm (using small batches), or using LBFGS (using the entire dataset).
 
 OptParams can be controlled using scalanlp.config.Configuration, which we described earlier.
+
+.h4 Classification
+ScalaNLP also contains an implementation of a Support Vector Machine (SVM) using the Pegasos optimizer.
+
+Here is an example of how to use it:
+
+<pre>
+<code>
+
+import bundles.MutableInnerProductSpace
+
+import scalala.library.Library._
+import scalanlp.util._
+import scalanlp.util.logging._
+import scalanlp.data.Example
+import scalala.operators._
+import scalala.tensor._
+import scalanlp.stats.distributions.Rand
+import scalala.generic.math.CanNorm
+import scalala.generic.collection.CanCreateZerosLike
+import scalanlp.data._
+import scalala.tensor.dense._
+import scalanlp.classify._
+
+val data = DataMatrix.fromURL(new java.net.URL("http://www-stat.stanford.edu/~tibs/ElemStatLearn/datasets/spam.data"),-1,dropRow = true);
+var vectors = data.rows.map(e => e map ((a:Seq[Double]) => DenseVector(a:_*)) relabel (_.toInt));
+vectors = vectors.map { _.map{ v2 => v2 /norm(v2,2) }};
+vectors = Rand.permutation(vectors.length).draw.map(vectors) take 10;
+
+println(vectors.length);
+
+val trainer = new SVM.Pegasos[Int,DenseVector[Double]](100,batchSize=1000) with ConsoleLogging;
+val classifier = trainer.train(vectors);
+for( ex <- vectors.take(30)) {
+  val guessed = classifier.classify(ex.features);
+  println(guessed,ex.label);
+}
+
+
+</code>
+</pre>
