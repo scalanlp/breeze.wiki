@@ -1,0 +1,119 @@
+
+h1. Breeze Linear Algebra
+
+h2. Core Concepts
+
+Compared to other numerical computing environments, Breeze matrices default to column major ordering, like Matlab, but indexing is 0-based, like Numpy. Breeze has as it's core concepts matrices and column vectors. Row vectors are normally stored as matrices with a single row. This allows for greater type safety with the downside that conversion of row vectors to column vectors is performed using a transpose-slice (@a.t(::,0)@) instead of a simple transpose (@a.t@). 
+
+h2. Quick Reference
+
+The following table assumes that Numpy is used with @from numpy import *@ and Breeze with 
+```
+import breeze.linalg._
+import breeze.numerics._
+```
+
+h3. Creation
+
+|_. Operation |_. Breeze |_. Matlab |_. Numpy |
+| Zeroed matrix | @val c = DenseMatrix.zeros[Double](n,m)@ | @c = zeros(n,m)@ | @c = zeros((n,m))@ |
+| Zeroed vector | @val a = DenseVector.zeros[Double](n)@| @a = zeros(n)@ | @a = zeros(n)@ |
+| Vector of ones | @val a = DenseVector.ones[Double](n)@| @a = ones(n)@ | @a = ones(n)@ |
+| Vector of particular number | @val b = DenseVector.fill(n){5.0}@| @a = ones(n) * 5@ | @a = ones(n) * 5@ |
+| Identity matrix | @DenseMatrix.eye[Double](n)@ | @eye(n)@ | @eye(n)@ |
+| Diagonal matrix | @diag(DenseVector(1.0,2.0,3.0))@ | @diag([1 2 3])@ | @diag((1,2,3))@ |
+| Matrix inline creation | @val a = DenseMatrix((1.0,2.0), (3.0,4.0))@ | @a = [1 2; 3 4]@ | @a = array([[1,2],[3,4]])@ |
+| Row vector inline creation | @val a = DenseVector(1,2,3,4)@ | @a = [1 2 3 4]@ | @a=array([1,2,3,4])@ |
+| Column  vector inline creation | @val a = DenseVector(1,2,3,4).t@ | @a = [1,2,3,4]'@ | @a = array([1,2,3]).reshape(-1,1)@ |
+
+h3. Manipulation 
+
+|_. Operation |_. Breeze |_. Matlab |_. Numpy |
+| Basic Indexing | @a(0,1)@ | @a(1,2)@ | @a[0,1]@ |
+| Extract subset of vector | @a.slice(1,4)@ | @a(2:5)@ | @a[1:4]@ |
+| Extract tail of vector | @a.slice(1,a.length)@ | @a(2:end)@ | @a[1:]@ |
+| Last element of vector | @a(a.length-1)@ | @a(end)@ | @a[-1]@ |
+| Reshaping | - | @reshape(a, n, m)@ | @a.reshape(3,2)@ |
+| Flatten matrix | @DenseVector(ft.copy.data)@ (Makes copy)| @a(:)@ | @a.flatten()@ |
+| Copy lower triangle | @lowerTriangular(a)@ | @tril(a)@ | @tril(a)@ |
+| Copy upper triangle | @upperTriangular(a)@ | @triu(a)@ | @triu(a)@ |
+| Create view of matrix diagonal | @diag(a)@ | NA | @diagonal(a)@ (Numpy >= 1.9)|
+| Assignment to subset | @a.slice(1,4) := 5.0@ | @a(2:5) = 5@ | @a[1:4] = 5@ |
+| Assignment to subset | @a.slice(1,4) := DenseVector(1.0,2.0,3.0)@ | @a(2:5) = [1 2 3]@ | @a[1:4] = array([1,2,3])@ |
+| Matrix vertical concatenate | @DenseMatrix.vertcat(a,b)@ | @[a ; b]@ | @vstack((a,b))@ |
+| Matrix horizontal concatenate | @DenseMatrix.horzcat(d,e)@ | @[a , b]@ | @hstack((a,b))@ |
+| Vector concatenate | @DenseVector.vertcat(a,b)@ | @[a b]@ | @concatenate((a,b))@ |
+
+h3. Operations
+
+|_. Operation |_. Breeze |_. Matlab |_. Numpy |
+| Elementwise addition | @a + b@ | @a + b@ | @a + b@ |
+| Elementwise multiplication | @a :* b@ | @a .* b@ | @a * b@ |
+| Elementwise comparison | @a :< b@ | @a < b@ (gives matrix of 1/0 instead of true/false)| @a < b@ |
+| Inplace addition | @a :+= 1.0@ | @a += 1@ | @a += 1@ |
+| Inplace elementwise multiplication | @a :*= 2.0@ | @a *= 2@ | @a *= 2@ |
+| Vector dot product | @dot(a,b)@ | @dot(a,b)@ | @dot(a,b)@ |
+| Elementwise sum | @a.sum@ (note @a.sum()@ doesn't work, here or below) or sum(a)| @sum(sum(a))@ | @a.sum()@ |
+| Elementwise max | @a.max@| @max(a)@ | @a.max()@ |
+| Eementwise argmax | @a.argmax@| @argmax(a)@ | @a.argmax()@ |
+| Ceiling | @ceil(a)@| @ceil(a)@ | @ceil(a)@ |
+| Floor | @floor(a)@| @floor(a)@ | @floor(a)@ |
+
+h3. Basic functions
+
+|_. Operation |_. Breeze |_. Matlab |_. Numpy |
+| Sum down each column (giving a row vector) | @sum(a, Axis._0)@ | @sum(a)@ | @sum(a,0)@ |
+| Sum across each row (giving a column vector) | @sum(a, Axis._1)@ | @sum(a')@ | @sum(a,1)@ |
+| Linear solve | @a \ b@ | @a \ b@ | @linalg.solve(a,b)@ |
+| Transpose | @a.t@ | @a'@ | @a.T@ |
+| Determinant | @det(a)@ | @det(a)@ | @linalg.det(a)@ |
+| Inverse | @inv(a)@ | @inv(a)@ | @linalg.inv(a)@ |
+| Pseudoinverse | @pinv(a)@ | @pinv(a)@ | @linalg.pinv(a)@ |
+| Norm | @norm(a)@ | @norm(a)@ | @norm(a)@ |
+| Eigenvalues (Symmetric) | @eigsym(a, rightEigenvectors=false)@ | @[v,l] = eig(a)@ | @linalg.eig(a)[0]@ |
+| Eigenvalues | @val er, ei, _ = eig(a)@ (Separate real & imaginary part)| @eig(a)@ | @linalg.eig(a)[0]@ |
+| Eigenvectors | @eig(a)._3@ | @[v,l] = eig(a)@ | @linalg.eig(a)[1]@ |
+| Singular values | @val u,s,v = svd(a)@ | @svd(a)@ | @linalg.svd(a)@ |
+| Rank | @rank(a)@ | @rank(a)@ | @rank(a)@ |
+| Vector length | @a.length@ | @size(a)@ | @a.size@ |
+| Matrix rows | @a.rows@ | @size(a,1)@ | @a.shape[0]@ |
+| Matrix columns | @a.cols@ | @size(a,2)@ | @a.shape[1]@ |
+
+h3. Constants
+
+|_. Operation |_. Breeze |_. Matlab |_. Numpy |
+| Not a Number | @NaN@ or @nan@ | @NaN@ | @nan@ |
+| Infinity | @Inf@ or @inf@ | @Inf@ | @inf@ |
+| Pi | @math.Pi@ | @pi@ | @math.pi@ |
+| e | @math.E@ | @exp(1)@ | @math.e@ |
+
+h2. Elementwise special functions
+
+Breeze contains a fairly comprehensive set of special functions under the @Breeze.numerics._@ import. These functions can be applied to single elements, vectors or matrices of Doubles. This includes versions of the special functions from @scala.math@ that can be applied to vectors and matrices. Any function acting on a basic numeric type can "vectorized", to a UFunc function, which can act elementwise on vectors and matrices:
+```
+// Converting an existing function to a UFunc
+val sin_ufunc = breeze.generic.UFunc(math.sin _)
+// It is easy to create UFuncs inline
+val addone = breeze.generic.UFunc{(x : Double) => x + 1.0}
+// Example usage
+val slightlylarger = addone(DenseVector(1.0,2.0,3.0))
+```
+The UFunc trait is similar to numpy's concept of ufuncs.
+
+h2. Complex numbers
+
+If you make use of complex numbers, you will want to include a @Breeze.math._@ import. This declares a @i@ variable, and provides implicit conversions from Scala's basic types to complex types.
+
+h2. Casting and type safety
+
+Compared to Numpy and Matlab, Breeze requires you to be more explicit about the types of your variables. When you create a new vector for example, you must specify a type (such as in @DenseVector.zeros[Double](n)@) in cases where a type can not be inferred automatically. Automatic inference will occur when you create a vector by passing its initial values in (@DenseVector(1.0,2.0,3.0)@). A common mistake is using integers for initialisation (i.e. @DenseVector(1,2,3)@), which would give a matrix of integers instead of doubles. Both Numpy and Matlab would default to doubles instead.
+
+Breeze will not convert integers to doubles for you in most expressions. Simple operations like @a * 3@ when a is a DenseVector[double] will not compile.
+
+h2. Performance
+
+Breeze uses the jBlas library for its core linear algebra routines. This includes all the cubic time operations, matrix-matrix and matrix vector multiplication. Fallback routines are included for when a fast BLAS implementation can not be found. To check if a fast implementation is in use, run something like @println("Using native libraries: " + useNativeLibraries)@. In addition to the standard notation, a @axpy(a,x,y)@ function is included that performs an fast inplace multiply-update (y += x * a).
+
+Due to the nature of java's JNI library for invoking native code, jBlas must make a copy of matrices and vectors when invoking the BLAS routines. For matrix-vector multiplication, this involves a roughly 50% overhead compared to the equivalent python or matlab operation. For matrix-matrix multiplication and the other cubic time operations the overhead is negligible for large matrices.
+
+Currently vectors and matrices over types other than Double, Float and Int are boxed, and will typically be a lot slower. 
