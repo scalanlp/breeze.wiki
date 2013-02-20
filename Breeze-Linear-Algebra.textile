@@ -97,7 +97,7 @@ val addone = breeze.generic.UFunc{(x : Double) => x + 1.0}
 // Example usage
 val slightlylarger = addone(DenseVector(1.0,2.0,3.0))
 ```
-The UFunc trait is similar to numpy's concept of ufuncs.
+The UFunc trait is similar to numpy's concept of ufuncs. See [[UFunc]] for more information.
 
 h2. Complex numbers
 
