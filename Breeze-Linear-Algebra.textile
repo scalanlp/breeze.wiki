@@ -2,7 +2,7 @@ h1. Breeze Linear Algebra
 
 h2. Core Concepts
 
-Compared to other numerical computing environments, Breeze matrices default to column major ordering, like Matlab, but indexing is 0-based, like Numpy. Breeze has as it's core concepts matrices and column vectors. Row vectors are normally stored as matrices with a single row. This allows for greater type safety with the downside that conversion of row vectors to column vectors is performed using a transpose-slice (@a.t(::,0)@) instead of a simple transpose (@a.t@). 
+Compared to other numerical computing environments, Breeze matrices default to column major ordering, like Matlab, but indexing is 0-based, like Numpy. Breeze has as its core concepts matrices and column vectors. Row vectors are normally stored as matrices with a single row. This allows for greater type safety with the downside that conversion of row vectors to column vectors is performed using a transpose-slice (@a.t(::,0)@) instead of a simple transpose (@a.t@). 
 
 h2. Quick Reference
 
