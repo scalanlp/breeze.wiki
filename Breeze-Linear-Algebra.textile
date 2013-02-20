@@ -1,4 +1,3 @@
-
 h1. Breeze Linear Algebra
 
 h2. Core Concepts
@@ -23,8 +22,8 @@ h3. Creation
 | Identity matrix | @DenseMatrix.eye[Double](n)@ | @eye(n)@ | @eye(n)@ |
 | Diagonal matrix | @diag(DenseVector(1.0,2.0,3.0))@ | @diag([1 2 3])@ | @diag((1,2,3))@ |
 | Matrix inline creation | @val a = DenseMatrix((1.0,2.0), (3.0,4.0))@ | @a = [1 2; 3 4]@ | @a = array([[1,2],[3,4]])@ |
-| Row vector inline creation | @val a = DenseVector(1,2,3,4)@ | @a = [1 2 3 4]@ | @a=array([1,2,3,4])@ |
-| Column  vector inline creation | @val a = DenseVector(1,2,3,4).t@ | @a = [1,2,3,4]'@ | @a = array([1,2,3]).reshape(-1,1)@ |
+| Column vector inline creation | @val a = DenseVector(1,2,3,4)@ | @a = [1 2 3 4]@ | @a=array([1,2,3,4])@ |
+| Row  vector inline creation | @val a = DenseVector(1,2,3,4).t@ | @a = [1,2,3,4]'@ | @a = array([1,2,3]).reshape(-1,1)@ |
 
 h3. Manipulation 
 
