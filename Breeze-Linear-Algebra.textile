@@ -29,7 +29,7 @@ h3. Manipulation
 
 |_. Operation |_. Breeze |_. Matlab |_. Numpy |
 | Basic Indexing | @a(0,1)@ | @a(1,2)@ | @a[0,1]@ |
-| Extract subset of vector | @a.slice(1,4)@ | @a(2:5)@ | @a[1:4]@ |
+| Extract subset of vector | @a.slice(1,4)@ or @a(1 until 4)@ | @a(2:5)@ | @a[1:4]@ |
 | Extract tail of vector | @a.slice(1,a.length)@ | @a(2:end)@ | @a[1:]@ |
 | Last element of vector | @a(a.length-1)@ | @a(end)@ | @a[-1]@ |
 | Reshaping | - | @reshape(a, n, m)@ | @a.reshape(3,2)@ |
