@@ -1,4 +1,0 @@
-Welcome to the core wiki!
-
-Please see the [[Tour]]. 
-For those with a Matlab or Numpy background, see the [[Breeze Linear Algebra]] quick reference.
