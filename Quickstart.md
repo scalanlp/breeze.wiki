@@ -1,6 +1,6 @@
 ## Building Breeze
 
-Breeze is [hosted on github](https://github.com/dlwh/breeze) and is built with [sbt](http://code.google.com/p/simple-build-tool/)
+Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](http://code.google.com/p/simple-build-tool/)
 
 Set up sbt following their instructions, and then run sbt. The following targets are useful:
 
