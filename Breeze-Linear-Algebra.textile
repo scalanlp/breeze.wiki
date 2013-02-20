@@ -70,9 +70,9 @@ h3. Basic functions
 | Pseudoinverse | @pinv(a)@ | @pinv(a)@ | @linalg.pinv(a)@ |
 | Norm | @norm(a)@ | @norm(a)@ | @norm(a)@ |
 | Eigenvalues (Symmetric) | @eigsym(a, rightEigenvectors=false)@ | @[v,l] = eig(a)@ | @linalg.eig(a)[0]@ |
-| Eigenvalues | @val er, ei, _ = eig(a)@ (Separate real & imaginary part)| @eig(a)@ | @linalg.eig(a)[0]@ |
+| Eigenvalues | @val (er, ei, _) = eig(a)@ (Separate real & imaginary part)| @eig(a)@ | @linalg.eig(a)[0]@ |
 | Eigenvectors | @eig(a)._3@ | @[v,l] = eig(a)@ | @linalg.eig(a)[1]@ |
-| Singular values | @val u,s,v = svd(a)@ | @svd(a)@ | @linalg.svd(a)@ |
+| Singular values | @val (u,s,v) = svd(a)@ | @svd(a)@ | @linalg.svd(a)@ |
 | Rank | @rank(a)@ | @rank(a)@ | @rank(a)@ |
 | Vector length | @a.length@ | @size(a)@ | @a.size@ |
 | Matrix rows | @a.rows@ | @size(a,1)@ | @a.shape[0]@ |
