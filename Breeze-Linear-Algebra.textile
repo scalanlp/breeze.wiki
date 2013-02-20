@@ -110,7 +110,22 @@ The UFunc trait is similar to numpy's concept of ufuncs. See [[UFunc]] for more 
 
 h2. Special "reduction" functions.
 
-Breeze has a separate notion of a "Universal Reduction Function" or [[URFunc]], 
+Breeze has a separate notion of a "Universal Reduction Function" or [[URFunc]], which are used for aggregating the data in a Tensor (or Array) via a reduction. These reductions can be applied to the entire tensor or (for Matrices) to just one axis. For example:
+
+```scala
+val r = DenseMatrix.rand(5,5)
+
+// sum all elements
+sum(r):Double 
+
+// mean of each row into a single column
+mean(r, Axis._1): DenseVector[Double]
+
+// sum of each column into a single row
+sum(r, Axis._0): DenseMatrix[Double]
+```
+
+Breeze also has other kinds of URFuncs, such as computing variance.
 
 h2. Complex numbers
 
@@ -120,7 +135,7 @@ h2. Casting and type safety
 
 Compared to Numpy and Matlab, Breeze requires you to be more explicit about the types of your variables. When you create a new vector for example, you must specify a type (such as in @DenseVector.zeros[Double](n)@) in cases where a type can not be inferred automatically. Automatic inference will occur when you create a vector by passing its initial values in (@DenseVector(1.0,2.0,3.0)@). A common mistake is using integers for initialisation (i.e. @DenseVector(1,2,3)@), which would give a matrix of integers instead of doubles. Both Numpy and Matlab would default to doubles instead.
 
-Breeze will not convert integers to doubles for you in most expressions. Simple operations like @a * 3@ when a is a DenseVector[double] will not compile.
+Breeze will not convert integers to doubles for you in most expressions. Simple operations like @a * 3@ when a is a DenseVector[Double] will not compile.
 
 h2. Performance
 
@@ -128,4 +143,4 @@ Breeze uses the jBlas library for its core linear algebra routines. This include
 
 Due to the nature of java's JNI library for invoking native code, jBlas must make a copy of matrices and vectors when invoking the BLAS routines. For matrix-vector multiplication, this involves a roughly 50% overhead compared to the equivalent python or matlab operation. For matrix-matrix multiplication and the other cubic time operations the overhead is negligible for large matrices.
 
-Currently vectors and matrices over types other than Double, Float and Int are boxed, and will typically be a lot slower. 
+Currently vectors and matrices over types other than Double, Float and Int are boxed, and will typically be a lot slower. If you find yourself needing other AnyVal types like Long or Short, please ask on the list about possibly adding support for them. (Adding support results in a large increase in jar size, and since there has not yet been a need, we've not added them.)
