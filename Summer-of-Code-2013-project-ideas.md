@@ -1,0 +1,13 @@
+Simpler projects, mostly involving porting existing code into Breeze in an idiomatic way. [Spire's](https://github.com/non/spire) numerical tower for Scala will be good background for these tasks. Listed in order of increasing complexity: 
+- Currently, [log-domain arithmetic](https://en.wikipedia.org/wiki/Logarithmic_number_system) is used at key points in an ad-hoc way to preserve sufficient precision when working with very small probabilities. You would implement a log-domain number type and adapt the ad-hoc uses of log-domain arithmetic in the library to use it.
+- Do the same with [compensated floating-point arithmetic](https://en.wikipedia.org/wiki/Compensated_summation).
+- Fix [Edward Kmett's implementation of automatic differentiation in Scala](https://github.com/ekmett/scala-ad), referring to his Haskell implementation of same, and integrate it into Breeze in a way that composes well with Breeze's existing functionality.
+- Implement the [Dempster-Shafer Theory / Transferable belief model representation of uncertainty](https://en.wikipedia.org/wiki/Transferable_belief_model), based on [Smets' matlab code](http://iridia.ulb.ac.be/~psmets/#G), but in a way idiomatic to Breeze.
+
+The following are more substantial projects using Breeze with the foregoing improvements to add capabilities and perform planning experiments with the [Figaro](https://www.cra.com/commercial-solutions/probabilistic-modeling-services.asp) language for probabilistic programming:
+- Implement a shrinkage scheme for the particle filter to reduce its variance and make it more useful for larger problems.
+- Implement more general notions of sequence utility to guide sampling / planning. C.f. [Pareto frontier](https://en.wikipedia.org/wiki/Pareto_frontier) and [stochastic dominance](https://en.wikipedia.org/wiki/Stochastic_dominance)
+- Parallelize inference.
+- Incorporate inference ideas from research on planning in POMDPs, combinatorial optimization, and recent developments in classical planning, trying to bias search in generally useful ways while preserving completeness. See Hall's [skyplan](https://github.com/dlwh/skyplan) for inspiration.
+
+You should select what you think will be a summer's worth of these, with a few from the simple list and one from the substantial list, expand on the substantial ideas with your own, and be prepared to discuss the details.
