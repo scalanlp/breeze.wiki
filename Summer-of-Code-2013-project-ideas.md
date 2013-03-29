@@ -13,6 +13,6 @@ The following are the more substantial projects using Breeze with the foregoing 
 - Implement a shrinkage scheme for the particle filter to reduce its variance and make it more useful for larger problems.
 - Implement more general notions of sequence utility to guide sampling / planning. C.f. [Pareto frontier](https://en.wikipedia.org/wiki/Pareto_frontier) and [stochastic dominance](https://en.wikipedia.org/wiki/Stochastic_dominance)
 - Parallelize inference.
-- Incorporate inference ideas from research on planning in POMDPs, combinatorial optimization, and recent developments in classical planning, trying to bias search in generally useful ways while preserving completeness. See Hall's [skyplan](https://github.com/dlwh/skyplan) for inspiration.
+- Incorporate inference ideas from research on planning in POMDPs, combinatorial optimization, rare-event sampling, and recent developments in classical planning, trying to bias search in generally useful ways while preserving completeness. See Hall's [skyplan](https://github.com/dlwh/skyplan) for inspiration.
 
 You should select what you think will be a summer's worth of these, with a few from the simple list and one from the substantial list, expand on the substantial ideas with your own, and be prepared to discuss the details. You are also welcome to come up with your own project, so long as it fits with Breeze's mission.
