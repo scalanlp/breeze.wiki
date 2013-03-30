@@ -57,7 +57,7 @@ h3. Operations
 | Vector dot product | @dot(a,b)@ | @dot(a,b)@ | @dot(a,b)@ |
 | Elementwise sum | @a.sum@ (note @a.sum()@ doesn't work, here or below) or sum(a)| @sum(sum(a))@ | @a.sum()@ |
 | Elementwise max | @a.max@| @max(a)@ | @a.max()@ |
-| Eementwise argmax | @a.argmax@| @argmax(a)@ | @a.argmax()@ |
+| Elementwise argmax | @a.argmax@| @argmax(a)@ | @a.argmax()@ |
 | Ceiling | @ceil(a)@| @ceil(a)@ | @ceil(a)@ |
 | Floor | @floor(a)@| @floor(a)@ | @floor(a)@ |
 
