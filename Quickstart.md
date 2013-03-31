@@ -156,7 +156,7 @@ res13: breeze.linalg.DenseMatrix[Int] =
 
 ## Operators
 
-All Tensors support a set of operators, similar to those used in Matlab or Numpy. See [[Breeze Linear Algebra]] for a list of most of the operators and various operations.
+All Tensors support a set of operators, similar to those used in Matlab or Numpy. See [[Breeze Linear Algebra]] for a list of most of the operators and various operations. Some of the basic ones are reproduced here, to give you an idea.
 
 | Operation | Breeze | Matlab | Numpy |
 |---|---|---|---|
