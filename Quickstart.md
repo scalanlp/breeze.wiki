@@ -18,29 +18,29 @@ First, publish-local the jars so that they're available to SBT. We'll get them h
 * breeze-math contains high-performance linear algebra and numerics.
 * breeze-process contains tokenization, and other NLP-related items.
 * breeze-learn contains machine learning and optimization routines.
-* breeze-core contains some basic data structures and configuration. (New as of 0.2-SNAPSHOT.)
+* breeze-core contains some basic data structures and configuration. (New as of 0.2.)
 
 For **SBT**, Add these lines to your SBT project definition:
 
-* For SBT versions 0.10.x
+* For SBT versions 0.10.x or later
 ```scala
 libraryDependencies  ++= Seq(
             // other dependencies here
             // pick and choose:
-            "org.scalanlp" %% "breeze-math" % "0.1",
-            "org.scalanlp" %% "breeze-learn" % "0.1",
-            "org.scalanlp" %% "breeze-process" % "0.1",
-            "org.scalanlp" %% "breeze-viz" % "0.1"
+            "org.scalanlp" %% "breeze-math" % "0.2",
+            "org.scalanlp" %% "breeze-learn" % "0.2",
+            "org.scalanlp" %% "breeze-process" % "0.2",
+            "org.scalanlp" %% "breeze-viz" % "0.2"
 )
 
 resolvers ++= Seq(
             // other resolvers here
-            // if you want to use snapshot builds (currently 0.2-SNAPSHOT), use this.
+            // if you want to use snapshot builds (currently 0.3-SNAPSHOT), use this.
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"
 )
 
-// Scala 2.10 is supported with 0.2-SNAPSHOT
-scalaVersion := "2.9.2"
+// Scala 2.9.2 is still supported for 0.2, but is dropped afterwards.
+scalaVersion := "2.10.1"
 ```
 
 # Breeze-Math
