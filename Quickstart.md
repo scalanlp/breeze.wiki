@@ -154,8 +154,25 @@ res13: breeze.linalg.DenseMatrix[Int] =
 1   2   3  4  5  
 ```
 
+## Operators
 
-This document describes several of the major components of the 0.2 release of Breeze-Data and Breeze-Learn. It's intended as something of an overview, and not a reference, for that, see the scaladocs.
+All Tensors support a set of operators, similar to those used in Matlab or Numpy. See [[Breeze Linear Algebra]] for a list of most of the operators and various operations.
+
+| Operation | Breeze | Matlab | Numpy |
+|---|---|---|---|
+| Elementwise addition | ``a + b`` | ``a + b`` | ``a + b`` |
+| Elementwise multiplication | ``a :* b`` | ``a .* b`` | ``a * b`` |
+| Elementwise comparison | ``a :< b`` | ``a < b`` (gives matrix of 1/0 instead of true/false)| ``a < b`` |
+| Inplace addition | ``a :+= 1.0`` | ``a += 1`` | ``a += 1`` |
+| Inplace elementwise multiplication | ``a :*= 2.0`` | ``a *= 2`` | ``a *= 2`` |
+| Vector dot product | ``a dot b`` | ``dot(a,b)`` | ``dot(a,b)`` |
+| Elementwise sum | ``a.sum`` (note ``a.sum()`` doesn't work, here or below) or sum(a)| ``sum(sum(a))`` | ``a.sum()`` |
+| Elementwise max | ``a.max``| ``max(a)`` | ``a.max()`` |
+| Elementwise argmax | ``a.argmax``| ``argmax(a)`` | ``a.argmax()`` |
+| Ceiling | ``ceil(a)``| ``ceil(a)`` | ``ceil(a)`` |
+| Floor | ``floor(a)``| ``floor(a)`` | ``floor(a)`` |
+
+
 
 # Breeze-Viz
 
