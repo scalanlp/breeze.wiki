@@ -81,21 +81,18 @@ Here's a simple DiffFunction: a parabola along each vector's coordinate.
 <pre>
 <code>
 
-scala> import scalanlp.optimize._
-import scalanlp.optimize._
+scala> import breeze.optimize._
+import breeze.optimize._
 
-scala> import scalala.tensor.dense._
-import scalala.tensor.dense._
-
-scala> import scalala.library.Library.norm
-import scalala.library.Library.norm
+scala> breeze.linalg._
+import breeze.linalg._
 
 scala>       val f = new DiffFunction[DenseVector[Double]] {
                def calculate(x: DenseVector[Double]) = {
-                 (norm((x -3) :^ 2,1),(x * 2) - 6);
+                 (norm((x - 3.) :^ 2., 1.), (x * 2.) - 6.)
                }
              }
-f: java.lang.Object with scalanlp.optimize.DiffFunction[scalala.tensor.dense.DenseVector[Double]] = $anon$1@7593da36
+f  : breeze.optimize.DiffFunction[breeze.linalg.DenseVector[Double]] = <function1>
 
 </code>
 </pre>
@@ -114,13 +111,13 @@ scala> f.valueAt(DenseVector(3,3,3))
 res1: Double = 0.0
 
 scala> f.gradientAt(DenseVector(3,0,1))
-res2: scalala.tensor.dense.DenseVector[Double] = 
+res2: breeze.linalg.DenseVector[Double] = 
  0.00000
 -6.00000
 -4.00000
 
 scala> f.calculate(DenseVector(0,0))
-res3: (Double, scalala.tensor.dense.DenseVector[Double]) = 
+res3: (Double, breeze.linalg.DenseVector[Double]) = 
 (18.0,-6.00000
 -6.00000)
 
@@ -132,16 +129,16 @@ You can also use approximate derivatives, if your function is easy enough to com
 <pre>
 <code>
 scala> def g(x: DenseVector[Double]) = (x - 3.0):^2 sum
-g: (x: scalala.tensor.dense.DenseVector[Double])Double
+g: (x: breeze.linalg.DenseVector[Double])Double
 
 scala> g(DenseVector(0.,0.,0.))
 res5: Double = 27.0
 
 scala> val diffg = new ApproximateGradientFunction(g)
-diffg: scalanlp.optimize.ApproximateGradientFunction[Int,scalala.tensor.dense.DenseVector[Double]] = <function1>
+diffg: breeze.optimize.ApproximateGradientFunction[Int,scalala.tensor.dense.DenseVector[Double]] = <function1>
 
 scala> diffg.gradientAt(DenseVector(3,0,1))
-res6: scalala.tensor.dense.DenseVector[Double] = 
+res6: breeze.linalg.DenseVector[Double] = 
  1.00000e-05
 -5.99999
 -3.99999
@@ -154,10 +151,10 @@ Ok, now let's optimize f. The easiest routine to use is just LBFGS, which is a q
 <code>
 
 scala> val lbfgs = new LBFGS[DenseVector[Double]](maxIter=100, m=3) // m is the memory. anywhere between 3 and 7 is fine. The larger m, the more memory is needed.
-lbfgs: scalanlp.optimize.LBFGS[scalala.tensor.dense.DenseVector[Double]] = scalanlp.optimize.LBFGS@c7d97d5
+lbfgs  : breeze.optimize.LBFGS[breeze.linalg.DenseVector[Double]] = breeze.optimize.LBFGS@636d9fe1
 
 scala> val minimum = lbfgs.minimize(f,DenseVector(0,0,0))
-res7: scalala.tensor.dense.DenseVector[Double] = 
+res7: breeze.linalg.DenseVector[Double] = 
  3.00000
  3.00000
  3.00000
