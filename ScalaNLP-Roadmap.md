@@ -6,7 +6,7 @@ Jason Baldridge (@jasonbaldridge), Dan Garrette (@dhgarrette), and David Hall (@
 
 Said mailing is here: https://groups.google.com/group/scalanlp-discuss.  Please join it if you are interesting in talking about the direction of the overall ScalaNLP project, or the organization of any of its libraries.
 
-**Contributors** We're also very interested in getting more contributors! We're happy to talk about projects, things you'd like to do. If you do Scientific Computing, ML, or NLP, we would like to have you! Thanks to everyone who's contributed code so far! 
+**Contributors** We're also very interested in getting more contributors! We're happy to talk about projects, things you'd like to do, whatever. If you do Scientific Computing, ML, or NLP, we would like to have you! Thanks to everyone who's contributed code and documentation so far! 
 
 # Current Status
 
