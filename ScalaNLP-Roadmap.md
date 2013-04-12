@@ -2,7 +2,7 @@
 
 The purpose of this document is to (loosely!) plot out the direction of ScalaNLP over the next months and years.
 
-Jason Baldridge (@jasonbaldridge), Dan Garrette (@dhgarrette), and David Hall (@dlwh) sat down over Skype recently to talk direction of NLP. We were mostly talking about the direction of the ScalaNLP project, taken as a whole, and what we want it to be. Among other things, we decided that clandestine Skype meetings should be avoided in favor of a mailing list. 
+Jason Baldridge (@jasonbaldridge), Dan Garrette (@dhgarrette), and David Hall (@dlwh) sat down over Skype recently to talk. We were mostly talking about the direction of the ScalaNLP project, taken as a whole, and what we want it to be. Among other things, we decided that clandestine Skype meetings should be avoided in favor of a mailing list. 
 
 Said mailing is here: https://groups.google.com/group/scalanlp-discuss.  Please join it if you are interesting in talking about the direction of the overall ScalaNLP project, or the organization of any of its libraries.
 
