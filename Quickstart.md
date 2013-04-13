@@ -27,10 +27,10 @@ For **SBT**, Add these lines to your SBT project definition:
 libraryDependencies  ++= Seq(
             // other dependencies here
             // pick and choose:
-            "org.scalanlp" %% "breeze-math" % "0.2.2",
-            "org.scalanlp" %% "breeze-learn" % "0.2.2",
-            "org.scalanlp" %% "breeze-process" % "0.2.2",
-            "org.scalanlp" %% "breeze-viz" % "0.2.2"
+            "org.scalanlp" %% "breeze-math" % "0.2.3",
+            "org.scalanlp" %% "breeze-learn" % "0.2.3",
+            "org.scalanlp" %% "breeze-process" % "0.2.3",
+            "org.scalanlp" %% "breeze-viz" % "0.2.3"
 )
 
 resolvers ++= Seq(
