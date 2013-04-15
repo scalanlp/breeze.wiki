@@ -10,8 +10,33 @@ The goal of Breeze is to be the scientific computing platform for Scala. It is p
 
 At the core of Breeze is the [[Tensor]] hierarchy, which includes [[DenseVector]], [[DenseMatrix]], [[SparseVector]], [[HashVector]], [[CSCMatrix]], [[Counter]], and [[Counter2]]. These data structures are designed to be efficient, using existing native libraries for operations where possible (based on the [jblas library](http://jblas.org/)), and code generated loops where not. 
 
+## Vectors and Matrices
+
+Breeze currently has supports for Vectors and for Matrices, with higher-arity tensors possible in the future. XXX
+
 ## Creating Vectors and Matrices
 
+Vectors and Matrices have a standard set of constructor-type methods.
+
+### Vectors
+| Invocation| Meaning |
+|-----------|---------|
+`Vector.zeros[Type](dim)` | Creates a Vector of zeros of dimension `dim`
+`Vector(array: Array[Type])` | Creates a Vector with the given elements
+`Vector(v1, v2, v3)` | Creates a Vector with the given elements
+`Vector.fill(dim)(v)` | Creates a Vector with the given value. Like Array.fill
+`Vector.tabulate(dim)(f)` | Like Array.tabulate. Each element is the result of f(i)
+`Vector.rand(size)` | Creates a Vector with random numbers between 0 and 1.
+
+### Matrices
+| Invocation| Meaning |
+|-----------|---------|
+`Matrix.zeros[Type](rows, cols)` | Creates a Matrix of zeros of dimension `dim`
+`Matrix.create(rows, cols, array)` | Creates a Matrix with the given elements
+`Matrix((v1, v2, v3), (v4,v5,v6))` | Creates a Matrix with the given elements. Different tuples are different rows.
+`Matrix.fill(rows, cols)(v)` | Creates a Matrix with the given value. Like Array.fill
+`Matrix.tabulate(rows, cols)(f)` | Like Array.tabulate. Each element is the result of f(r, c)
+`Matrix.rand(rows, cols)` | Creates a Vector with random numbers between 0 and 1.
 
 ## DenseVectors
 
