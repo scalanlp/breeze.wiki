@@ -15,26 +15,7 @@ At the core of Breeze is the [[Tensor]] hierarchy, which includes [[DenseVector]
 Breeze currently has supports for Vectors and for Matrices, with higher-arity tensors possible in the future. XXX
 
 * [[Creating Vectors And Matrices]]
-
-
-
-### Matrices
-| Invocation| Meaning |
-|-----------|---------|
-`Matrix.zeros[Type](rows, cols)` | Creates a Matrix of zeros of dimension `dim`
-`Matrix.create(rows, cols, array)` | Creates a Matrix with the given elements
-`Matrix((v1, v2, v3), (v4,v5,v6))` | Creates a Matrix with the given elements. Different tuples are different rows.
-`Matrix.fill(rows, cols)(v)` | Creates a Matrix with the given value. Like Array.fill
-`Matrix.tabulate(rows, cols)(f)` | Like Array.tabulate. Each element is the result of f(r, c)
-`Matrix.rand(rows, cols)` | Creates a Vector with random numbers between 0 and 1.
-
-## DenseVectors
-
-Main page: [[DenseVector]]
-
-breeze.linalg.DenseVector is the simplest Tensor type in Breeze; it's basically a glorified wrapper around an Array that supports numeric operations via the [[NumericOps]] interface. (See the Operators section for more information.)
-XXX
-
+* [[DenseVector]]
 
 ## Operators
 
