@@ -8,9 +8,10 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
         * [[DenseVector]]
         * [[DenseMatrix]]
     * [[Operators]]
-
-
-
-## Universal Functions: UFuncs and URFuncs
-XXX
-## 
+      * [[BinaryOp]]
+      * [[UnaryOp]]
+    * [[Universal Functions]]
+      * [[UFunc]]
+      * [[URFunc]]
+* [[Breeze Implementation]]
+    * [[Defining Your Own Operators]]
