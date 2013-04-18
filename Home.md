@@ -8,3 +8,4 @@ Breeze is the new scientific computing library for Scala, supporting linear alge
  * For those with a Matlab or Numpy background, see the [[Breeze Linear Algebra]] quick reference.
  * [[FAQ]] 
  * [[Tensors]]: Information about Vectors, Matrices, Counters, and all that.
+ * API documentation is available here: http://www.scalanlp.org/api/
