@@ -2,13 +2,13 @@ The goal of Breeze is to be the scientific computing platform for Scala. It is p
 
 ## Subsections:
 
- * [[Vectors and Matrices]]  
+* [[Vectors and Matrices]]  
     * [[Creating Vectors and Matrices]]
     * [[DenseVector]]
     * [[DenseMatrix]]
     * [[SparseVector]]
     * [[HashVector]]
-    * [[CSCMatrix]
+    * [[CSCMatrix]]
 * [[Other Tensors]]
     * [[Tensor]]
     * [[Counter]]
