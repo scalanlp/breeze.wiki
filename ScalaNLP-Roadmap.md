@@ -12,7 +12,7 @@ Said mailing is here: https://groups.google.com/group/scalanlp-discuss.  Please 
 
 There are currently 4(?) projects associated with the ScalaNLP ecosystem:
 
-1. [Breeze](www.github.com/scalanlp/breeze): Linear algebra, numerics, machine learning, text processing, visualization
+1. [Breeze](https://github.com/scalanlp/breeze): Linear algebra, numerics, machine learning, text processing, visualization
 1. [Nak](https://github.com/scalanlp/nak): Machine Learning
 1. [Chalk](https://github.com/scalanlp/nak): Text Processing
 1. [Epic](https://github.com/dlwh/epic): Parsing and Structured Prediction
