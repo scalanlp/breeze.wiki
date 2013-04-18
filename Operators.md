@@ -1,3 +1,5 @@
+(A reference for many basic operations in Breeze is available here: [[Breeze Linear Algebra]].)
+
 All math-y types (mostly [[Tensors|Tensor]] at this point) in Breeze derive from [[NumericOps]], which provide handy operator methods for basic operations. Operators in Breeze are supported by the *type class* pattern, which basically means that implicit parameters do all the heavy lifting. For example, here is the definition of the + operation in NumericOps:
 
 ```scala
