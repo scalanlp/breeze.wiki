@@ -7,7 +7,7 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
         * [[Creating Vectors and Matrices]]
         * [[DenseVector]]
         * [[DenseMatrix]]
-The goal of Breeze is to be the scientific computing platform for Scala. It is patterned after NumPy, Matlab, and R, to varying degrees, but tries to make sure everything is "Scalaic". At the moment, Breeze provides dense linear algebra, numerical routines, optimization, random number generation, and more.
+
 
 # Breeze Basics
 
