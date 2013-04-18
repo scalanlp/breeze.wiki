@@ -15,6 +15,5 @@ In general, you should just try operations, and see if it works. Breeze is still
 ## Subsections
   * [[BinaryOp]]
   * [[UnaryOp]]
-  * [[
 
 Next: [[BinaryOp]]
