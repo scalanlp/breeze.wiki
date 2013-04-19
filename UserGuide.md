@@ -2,7 +2,7 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
 
 # Contents
 
-* [[Introduction]]
+* [[Introduction|UserGuide]]
     * [[What is Breeze?]]
 * [[Breeze Basics]]
     * Cheat Sheet: [[Breeze Linear Algebra]]
