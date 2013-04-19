@@ -24,7 +24,7 @@ However, these iterators have a boxing penalty associated with them, and until w
 
 ```scala
 var offset = 0
-while(offset < vec.used) {
+while(offset < vec.activeSize) {
   val index = vec.indexAt(offset)
   val value = vec.valueAt(offset)
   // use index and value
