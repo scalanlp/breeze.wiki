@@ -1,7 +1,5 @@
 Breeze has a fairly large hierarchy of vector and matrix types. At the base of the hierarchy is `breeze.linalg.Tensor[K, V]`, which is more or less like a `scala.collection.mutable.Map[K, V]` that is geared towards working with numeric value types. The key type `K` is the index type. For instance, Vectors have a key type of `Int`, while Matrices have a key type of `(Int, Int)`. (Matrices also have a more efficient access `apply(r: Int, c: Int)`.)
 
-
-
 # Kinds of Tensors
 
 The built-in `Tensor` hierarchy looks something like this:
@@ -16,6 +14,9 @@ The built-in `Tensor` hierarchy looks something like this:
 * Arbitrarily keyed `Tensor`s:
    * [[Counter]]: basically a wrapped `Map[K, V]` with nice defaults and operators.
    * [[Counter2]]: the "matrix" version of a `Counter`.
+
+# Tensor Methods
+XXX todo
 
 # Terminology
 
