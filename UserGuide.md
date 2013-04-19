@@ -24,6 +24,7 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
     * [[Universal Functions]]
       * [[UFunc]]
       * [[URFunc]]
-* [[Breeze Implementation]]
+* [[Advanced Breeze]]
+    * [[Writing Generic Functions]]
     * [[Defining Your Own Operators]]
     * [[NumericOps]]
