@@ -1,6 +1,6 @@
 A HashVector is a sparse [[Vector]] that uses an [open address hash table](http://en.wikipedia.org/wiki/Open_addressing) to store non-zero values. Like a [[SparseVector]], indices and values are kept in two parallel arrays. Unlike a SparseVector, these arrays are unsorted. Moreover, there can be unused slots in the arrays.
 
-Accessing and updating a single value to a HashVector take amortized constant time. 
+Accessing and updating a single value to a HashVector take expected constant time. 
 
 # Efficiency
 
