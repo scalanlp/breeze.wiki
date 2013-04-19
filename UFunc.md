@@ -1,6 +1,5 @@
 A UFunc is a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html), though currently we only support unary functions. (Though see [[URFunc]] for some binary-type operations.) 
 
-
 Currently supported UFuncs are listed below. All of these live in the breeze.numerics package object.
 * Functions from scala.math:
   * exp
