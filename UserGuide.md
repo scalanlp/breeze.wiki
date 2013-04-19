@@ -17,6 +17,7 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
         * [[Tensor]]
         * [[Counter]]
         * [[Counter2]]
+    * [[Linear Algebra]]
     * [[Operators]]
       * [[BinaryOp]]
       * [[UnaryOp]]
