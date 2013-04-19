@@ -20,6 +20,8 @@ XXX todo
 
 # Terminology
 
+XXX where should I put this?
+
 Some terminology you might see frequently in Breeze:
 * **active** means that the method only operates on key/value pairs (or just keys or just values) that have storage associated with them. For instance, for a SparseVector, active means only those elements that are actually stored in the array (typically with non-zero value). For DenseVectors, active will look at all elements.
 * A **slice** is a view of an underlying tensor. Slices can reuse storage.
