@@ -21,10 +21,10 @@ Currently supported UFuncs are listed below. All of these live in the breeze.num
   * signum
   * abs
 * Special functions:
-  * lgamma: (the log gamma function)[http://en.wikipedia.org/wiki/Gamma_function]
+  * lgamma: [the log gamma function](http://en.wikipedia.org/wiki/Gamma_function)
   * digamma: the first derivative of lgamma. Basically x-.5 for x > 10.
   * trigamma: the second derivative of lgamma
-  * erf: (the error function)[http://en.wikipedia.org/wiki/Error_function]
+  * erf: [the error function](http://en.wikipedia.org/wiki/Error_function)
   * erc: 1-erf
   * sigmoid: the sigmoid function from logistic regression/neural nets.
   * I, the indicator function (1.0 if true, 0.0 if false)
