@@ -10,6 +10,3 @@ At this stage, this is a HashMap that may have collisions, and that's okay -- we
    - can all be nativized but it's a pain.
 - Native BLAS: [jblas](http://mikiobraun.github.io/jblas/)
 - csv: [opencsv](http://opencsv.sourceforge.net/)
-
-
-- 
