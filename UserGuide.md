@@ -21,6 +21,7 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
     * [[Operators]]
       * [[BinaryOp]]
       * [[UnaryOp]]
+      * [[Slicing]]
     * [[Universal Functions]]
       * [[UFunc]]
       * [[URFunc]]
