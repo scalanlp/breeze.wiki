@@ -1,4 +1,4 @@
-The `breeze.numerics` package object contains a number of routines for calculating functions that are commonly needed in scientific computing. Many of these functions are [[UFuncs|UFunc]] and [[URFuncs|URFunc]], which means they work with scalars, arrays, or nearly any kind of [[Tensor]].
+The [`breeze.numerics`]( package object contains a number of routines for calculating functions that are commonly needed in scientific computing. Many of these functions are [[UFuncs|UFunc]] and [[URFuncs|URFunc]], which means they work with scalars, arrays, or nearly any kind of [[Tensor]].
 
 # Constants
 
@@ -44,17 +44,34 @@ Gamma functions are functions related to the [Gamma function](http://en.wikipedi
 * `trigamma`: the second derivative of `lgamma`.
 * `lbeta`: The log of the [Beta function](https://en.wikipedia.org/wiki/Beta_function)
 
+## Error Functions
+
+Implements the [Error function](http://en.wikipedia.org/wiki/Error_function) and variants. It is commonly used as the CDF of the [[Gaussian distribution|Gaussian]].
+
+* erf: the usual error function.
+* erfc: 1-erf
+* erfi: the imaginary error function with real arguments.`erfi(x) = -i erf(i * x)`
+
+
 ## Utility Functions
 
-TODO
+* `sigmoid`: `1/(1+exp(-x))`. Also called the logistic function.
+* `logSum`: like `breeze.linalg.softmax`. Evaluates `log(exp(args).sum)` in a way that avoids under/overflow.
+* `max`: fast implementation max. For performance critical loops where `arr.max` is too slow.
+* `I`: the indicator function. `I(true) == 1.0`, `I(false) == 0.0`
+* `logI`: the log of the indicator function. `logI(true) == 0.0`, `logI(false) == -inf`
+* `polyval(coef,x)`: evaluates a `coef.length - 1`-degree polynomial with coefficients `coef` and value `x`. The i'th component of `coef` is multiplied by `x` to the i'th power.
+
+
 
 ## Bessel Functions
 
-TODO
+Implements the [Bessel functions](http://en.wikipedia.org/wiki/Bessel_function).
 
-## Error Functions
+* i0: [the modified Bessel function of the first kind](http://en.wikipedia.org/wiki/Bessel_function#Modified_Bessel_functions_:_I.CE.B1.2C_K.CE.B1) with parameter  α = 0. 
+* i1: i0: [the modified Bessel function of the first kind](http://en.wikipedia.org/wiki/Bessel_function#Modified_Bessel_functions_:_I.CE.B1.2C_K.CE.B1) with parameter  α = 1. 
 
-TODO
+
 
 
 
