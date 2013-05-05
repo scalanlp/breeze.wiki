@@ -30,3 +30,5 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
     * [[Writing Generic Functions]]
     * [[Defining Your Own Operators]]
     * [[NumericOps]]
+* Appendices
+    * [[Terminology]]
