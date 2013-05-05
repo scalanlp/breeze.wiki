@@ -110,12 +110,3 @@ that the operation is elementwise. For example, `:*` is elementwise multiplicati
 
 Many operators also have a `op?` variant with a `?` on the end. These are mostly for debugging: they give the implicit operator that would be used to perform `op`.
 
-# Terminology
-
-XXX where should I put this?
-
-Some terminology you might see frequently in Breeze:
-* **active** means that the method only operates on key/value pairs (or just keys or just values) that have storage associated with them. For instance, for a SparseVector, active means only those elements that are actually stored in the array (typically with non-zero value). For DenseVectors, active will look at all elements.
-* A **slice** is a view of an underlying tensor. Slices can reuse storage.
-* A **UFunc** is a universal function, much like numpy's. The basic idea is that it's a function that can be applied to all values of any type that exposes its values via an implicit. See [[UFunc]] for more information.
-* A **URFunc** is a universal reduction function. The basic idea is that it's a function that can be used to "reduce" all values into a single result value. See [[URFunc]] for more information.
