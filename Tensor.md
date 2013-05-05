@@ -108,6 +108,7 @@ that the operation is elementwise. For example, `:*` is elementwise multiplicati
 `-t` | negation
 `!t` | element-wise not
 
+Many operators also have a `op?` variant with a `?` on the end. These are mostly for debugging: they give the implicit operator that would be used to perform `op`.
 
 # Terminology
 
