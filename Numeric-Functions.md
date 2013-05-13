@@ -1,4 +1,4 @@
-The [`breeze.numerics`]( package object contains a number of routines for calculating functions that are commonly needed in scientific computing. Many of these functions are [[UFuncs|UFunc]] and [[URFuncs|URFunc]], which means they work with scalars, arrays, or nearly any kind of [[Tensor]].
+The [`breeze.numerics`](www.scalanlp.org/api/#breeze.numerics.package) package object contains a number of routines for calculating functions that are commonly needed in scientific computing. Many of these functions are [[UFuncs|UFunc]] and [[URFuncs|URFunc]], which means they work with scalars, arrays, or nearly any kind of [[Tensor]].
 
 # Constants
 
