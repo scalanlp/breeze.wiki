@@ -1,4 +1,4 @@
-Vectors and Matrices have a standard set of constructor-type methods.
+Vectors and Matrices have a standard set of constructor-type methods. These methods are defined on all subtypes of their respective types. For example, all the methods defined below for Vector also work with [[DenseVector]] and [[SparseVector]].
 
 ### Vectors
 | Invocation| Meaning |
@@ -15,7 +15,7 @@ Vectors and Matrices have a standard set of constructor-type methods.
 |-----------|---------|
 `Matrix.zeros[Type](rows, cols)` | Creates a Matrix of zeros of dimension `dim`
 `Matrix.create(rows, cols, array)` | Creates a Matrix with the given elements
-`Matrix((v1, v2, v3), (v4,v5,v6))` | Creates a Matrix with the given elements. Different tuples are different rows.
+`Matrix((v1, v2, v3), (v4,v5,v6))` | Creates a Matrix with the given elements. Different tuples are different rows. You can use arrays instead of tuples, if you want.
 `Matrix.fill(rows, cols)(v)` | Creates a Matrix with the given value. Like Array.fill
 `Matrix.tabulate(rows, cols)(f)` | Like Array.tabulate. Each element is the result of f(r, c)
 `Matrix.rand(rows, cols)` | Creates a Vector with random numbers between 0 and 1.
