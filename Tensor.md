@@ -77,7 +77,7 @@ Below is an overview of the methods and what they mean. Here, `t` and `t2' are T
 | `t.argtopk` | returns the top k indices with maximum value
 | `t.all` | returns true if no values are non-zero
 | `t.any` | returns true if any value is non-zero
-| `t.ureduce(...)` | Not directly used usually. Used by [[URFuncs]].
+| `t.ureduce(...)` | Not directly used usually. Used by [[URFuncs|URFunc]].
 
 ## Operators
 
