@@ -5,6 +5,7 @@ This guide aims to be a little more in-depth than the [[QuickStart]], which is m
 * [[Introduction|UserGuide]]
     * [[What is Breeze?]]
 * [[Breeze Basics]]
+    * [[Breeze Organization]]
     * Cheat Sheet: [[Breeze Linear Algebra]]
     * [[Tensor]]
     * [[Vectors and Matrices]]  
