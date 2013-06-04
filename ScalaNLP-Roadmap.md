@@ -39,18 +39,26 @@ More project-specific notes follow.
 
 Breeze needs to slim down. Almost everyone who uses Breeze just uses the linear algebra, and maybe the sampling and optimization components of breeze-learn. 
 
+Progress: Breeze Process is now integrated into Chalk. Optimization and sampling are now in Breeze Math. The rest of Breeze Learn still needs to be dealt with.
+
 ### Breeze and Not-Invented-Here Syndrome
  David is a recovering NIH sufferer. To help him in his recovery, Breeze needs to offload functionality to other libraries. We've made some progress recently, including logging, in particular. But we still need to remove a few other layers, including serialization and configuration, from the bottom of the stack. We're also leaning towards removing large chunks from the "top" of the stack, including the entire breeze-process component.
+
+Progress: This is much improved, if I may say so myself. Configuration and Serialization still need to be dealt with.
 
 ### Breeze and Spire
 
 Subcase of the above. Spire provides a great basis for the algebra components of Breeze, modulo mutability and a few choices of operator names. The biggest concern here is to not raise the abstraction level in Breeze any higher than it already is.
+
+Progress: None.
 
 ### Breeze and Visualization
 
 David has never really wanted to maintain a visualization library: it's not his focus, and he doesn't really even use it. He's happy to leave what's there and fix bugs, but he feels that someone else would be better suited to maintaining and expanding it. 
 
 One thing that seems clear is that there's a lot of awesome stuff going on in the info-visualization community right now (e.g. d3.js), and we're more or less making matlab-esque plots. That's fine as it is, but it shouldn't be the premiere data visualization library for Scala. (Right now it might be the only one?!?) Processing and Prefuse both look like good JVM-based options to wrap. Maybe we just output d3 and open a browser window? (ugh.)
+
+Progress: None.
 
 ## Nak
 
@@ -64,14 +72,13 @@ Jason in particular is interested in the issue of representing datasets and anno
 
 ## Some other general questions and observations
 
-1. Is it Scalanlp or ScalaNLP?
 1. What is our relationship to large-scale libraries like Spark and OptiML? Should we be playing the large-scale game?
 1. What about Factorie?
-1. As we start offloading more functionality, we need to start worrying about dependency weight. We should identify good libraries and try to stick to them as much as possible without letting the dependency graph get out of control.
+1. As we start offloading more functionality, we need to start worrying about dependency weight. We should identify good libraries and try to stick to them as much as possible without letting the dependency graph get out of control. See here for proposals: [[ScalaNLP-Dependencies]].
 
 # Breeze specific short term roadmap
 
-## v0.3
+## v0.4
 
 ### Math:
 * Flesh out Matrices
@@ -86,12 +93,7 @@ Jason in particular is interested in the issue of representing datasets and anno
 
 ### Learn:
 * unified classification architecture based on loss functions, along the lines of R's glm model specs.
-* Possibly merge into Nak
-
-### Process
-* Possibly merge into Chalk.
-* some kind of tokenization pipeline?
-* A better sentence tokenizer
+* Merge into Nak
 
 ### Nak
 * Rework the API to use breeze.data classes and making training and use of models more straightforward. (Already well underway.)
