@@ -11,6 +11,12 @@ Set up sbt following their instructions, and then run sbt. The following targets
 *  `assembly`       -- Builds a distributable jar
 *  `console`        -- starts a scala repl
 
+**Note:** you might need more than the default amount of memory to get Breeze to build. The following environment variable is known to work well:
+
+```bash
+export SBT_OPTS="-Xmx2g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
+```
+
 ## Using Breeze in your project:
 
 First, publish-local the jars so that they're available to SBT. We'll get them hosted soon. Breeze consists of three parts: 
