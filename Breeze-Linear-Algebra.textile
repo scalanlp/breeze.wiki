@@ -89,6 +89,12 @@ h3. Constants
 | Pi | @math.Pi@ | @pi@ | @math.pi@ |
 | e | @math.E@ | @exp(1)@ | @math.e@ |
 
+h3. Signal Analysis
+needs @import breeze.signal._@
+|_. Operation |_. Breeze |_. Matlab |_. Numpy |
+| 1D FFT/IFFT | @fft( denseVector )@ or @ifft( denseVector )@  | @fft( vector )@ or @ifft( vector )@ | @fft( a )@ or @ifft( a )@ |
+| 2D FFT/IFFT | @fft( denseMatrix )@ or @ifft( denseMatrix)@  | @fft2( matrix )@ or @ifft( matrix)@| @fft2( a )@ or @ifft2( a )@ |
+
 h2. Elementwise special functions
 
 Breeze contains a fairly comprehensive set of special functions under the @Breeze.numerics._@ import. These functions can be applied to single elements, vectors or matrices of Doubles. This includes versions of the special functions from @scala.math@ that can be applied to vectors and matrices. Any function acting on a basic numeric type can "vectorized", to a UFunc function, which can act elementwise on vectors and matrices:
