@@ -95,7 +95,7 @@ needs @import breeze.signal._@
 
 |_. Operation |_. Breeze |_. Matlab |_. Numpy |
 | 1D FFT/IFFT | @fft( denseVector )@ or @ifft( denseVector )@  | @fft( vector )@ or @ifft( vector )@ | @fft( a )@ or @ifft( a )@ |
-| 2D FFT/IFFT | @fft( denseMatrix )@ or @ifft( denseMatrix)@  | @fft2( matrix )@ or @ifft( matrix)@| @fft2( a )@ or @ifft2( a )@ |
+| 2D FFT/IFFT | @fft( denseMatrix )@ or @ifft( denseMatrix )@  | @fft2( matrix )@ or @ifft2( matrix )@| @fft2( a )@ or @ifft2( a )@ |
 
 h2. Elementwise special functions
 
