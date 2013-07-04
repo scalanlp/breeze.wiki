@@ -19,12 +19,13 @@ export SBT_OPTS="-Xmx2g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxP
 
 ## Using Breeze in your project:
 
-First, publish-local the jars so that they're available to SBT. We'll get them hosted soon. Breeze consists of three parts: 
+Breeze consists of five parts: 
 
 * breeze-math contains high-performance linear algebra and numerics.
-* breeze-process contains tokenization, and other NLP-related items.
-* breeze-learn contains machine learning and optimization routines.
-* breeze-core contains some basic data structures and configuration. (New as of 0.2.)
+* breeze-process contains tokenization, and other NLP-related stuff. (Replaced with [Chalk](https://github.com/scalanlp/chalk) as of 0.4-SNAPSHOT.)
+* breeze-learn contains machine learning and optimization routines. (Replaced with [Nak](https://github.com/scalanlp/nak) as of 0.4-SNAPSHOT.)
+* breeze-viz contains plotting and visualization routines.
+* breeze-core contains some basic data structures and configuration.
 
 For **SBT**, Add these lines to your SBT project definition:
 
@@ -48,6 +49,8 @@ resolvers ++= Seq(
 // Scala 2.9.2 is still supported for 0.2.1, but is dropped afterwards.
 scalaVersion := "2.10.1"
 ```
+
+Then run ```sbt update``` so SBT will download them from maven central.
 
 # Breeze-Math
 
