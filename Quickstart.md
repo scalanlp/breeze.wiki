@@ -34,16 +34,17 @@ For **SBT**, Add these lines to your SBT project definition:
 libraryDependencies  ++= Seq(
             // other dependencies here
             // pick and choose:
-            "org.scalanlp" %% "breeze-math" % "0.3",
-            "org.scalanlp" %% "breeze-learn" % "0.3",
-            "org.scalanlp" %% "breeze-process" % "0.3",
-            "org.scalanlp" %% "breeze-viz" % "0.3"
+            "org.scalanlp" % "breeze-math_2.10" % "0.3",
+            "org.scalanlp" % "breeze-learn_2.10" % "0.3",
+            "org.scalanlp" % "breeze-process_2.10" % "0.3",
+            "org.scalanlp" % "breeze-viz_2.10" % "0.3"
 )
 
 resolvers ++= Seq(
             // other resolvers here
-            // if you want to use snapshot builds (currently 0.3-SNAPSHOT), use this.
-            "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"
+            // if you want to use snapshot builds (currently 0.4-SNAPSHOT), use this.
+            "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
+            "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/releases/"
 )
 
 // Scala 2.9.2 is still supported for 0.2.1, but is dropped afterwards.
