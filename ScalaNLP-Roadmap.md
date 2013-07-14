@@ -10,36 +10,23 @@ Said mailing is here: https://groups.google.com/group/scalanlp-discuss.  Please 
 
 # Current Status
 
-There are currently 4(?) projects associated with the ScalaNLP ecosystem:
+There are currently 5 projects associated with the ScalaNLP ecosystem:
 
-1. [Breeze](https://github.com/scalanlp/breeze): Linear algebra, numerics, machine learning, text processing, visualization
+1. [Breeze](https://github.com/scalanlp/breeze): Linear algebra, numerics, visualization
 1. [Nak](https://github.com/scalanlp/nak): Machine Learning
 1. [Chalk](https://github.com/scalanlp/nak): Text Processing
 1. [Epic](https://github.com/dlwh/epic): Parsing and Structured Prediction
+1. [Junto](https://github.com/scalanlp/junto): Label Propagation
 
-So, obviously there's some overlap. Breeze is currently probably the best known of these libraries, but the others have a lot of good stuff in them. Nak and Chalk are both based on the moribund and outdated (but still useful!) Apache OpenNLP libraries, which Jason was one of the original creators of. Epic is still kind of research code (by David), but it's slowly being made more generally useful.
-
-What we have, then, is basically two or three projects being merged into one, and so naturally there is some overlap. In addition, Breeze is pretty old as Scala libraries go--pieces of it really date to 2008--and so it has a lot of functionality that is now done better in other Scala libraries. Also a lot of cruft. Inasmuch as Nak and Chalk are forks of OpenNLP, they suffer from similar problems.
-
-# Basic directions
-
-The basic ideas center around streamlining and Scalaifying all of the libraries, including removing duplication and cruft. The proposed high level organization is something like:
-
-1. Breeze: Linear Algebra, Numerics, and Optimization. Basically Scipy/Numpy.
-1. Nak: Machine learning, including pieces of Breeze-Learn as useful.
-1. Chalk: Text Processing and "real" NLP,  including pieces of Breeze-Process as useful.
-1. Unnamed vizualization library: Spin out the breeze-viz component. Hopefully find someone else who really likes visualization to take care of it.
-1. Epic: Epic stays as it is.
-
-The dependency structure would look something like Breeze -> {Everything Else}, Nak -> Chalk, Epic -> Chalk (maybe).
-
-More project-specific notes follow. 
+We have recently moved the machine learning parts of Breeze into Nak, and the text processing parts of Breeze into Chalk. Breeze is now focused on the core algebra and numerics aspects. The visualization code is deprecated and will not be further developed. The dependencies between the projects is simple:
+* Breeze -> {Everything Else}
+* Nak -> Chalk
+* Epic -> Chalk (maybe eventually)
+* Junto is a standalone library that is not currently used by the others.
 
 ## Breeze
 
-Breeze needs to slim down. Almost everyone who uses Breeze just uses the linear algebra, and maybe the sampling and optimization components of breeze-learn. 
-
-Progress: Breeze Process is now integrated into Chalk. Optimization and sampling are now in Breeze Math. The rest of Breeze Learn still needs to be dealt with.
+Breeze has recently slimmed down to just the linear algebra and the sampling and optimization components.
 
 ### Breeze and Not-Invented-Here Syndrome
  David is a recovering NIH sufferer. To help him in his recovery, Breeze needs to offload functionality to other libraries. We've made some progress recently, including logging, in particular. But we still need to remove a few other layers, including serialization and configuration, from the bottom of the stack. We're also leaning towards removing large chunks from the "top" of the stack, including the entire breeze-process component.
@@ -62,13 +49,11 @@ Progress: None.
 
 ## Nak
 
-Nak mostly needs to modernize and scala-ify. Jason is currently gutting the old classifiers in favor of liblinear, with some Scala friendly wrapping around it and code to help with indexing features under the hood. Some pieces from Breeze will potentially be useful. 
+Nak has recently incorporated breeze-learn. It also provides a Scala wrapper around the Java port of Liblinear, a great library for training models using logistic regression and support vector machines. 
 
 ## Chalk
 
-As with Nak: Modernization and Scala-ification. There is a lot that can be done to simplify and streamline the code base and make it more capable and general at the same time.
-
-Jason in particular is interested in the issue of representing datasets and annotation, and in particular, UIMA integration (including whether to even worry about it at all). UIMA gets the basic CAS idea right (essentially, a map representing standoff markup) but its implementation overwrought in the extreme. It pretty much casts NLP components as actors (e.g. compare initialize, process, shutdown from UIMA with Akka's preStart, receive, and postStop), but it uses mutable data-structures and seems to leave plenty of room open for errors (errors created by programs that happily compile). Also, UIMA is very tooling heavy, and relies a great deal on Eclipse to get analysis engines defined and in use. It really seems like there could be nice evolution of the core ideas in UIMA to an Akka-based setup that more flexibly hooks into other tooling (and have that tooling be more modern, e.g. based on Play, etc, rather than Java Swing).
+Chalk has shed its previous OpenNLP roots and taken on breeze-process. Currently, it is quite impoverished as a text processing library, but this will be changing soon. One of the focuses is on creating text annotation pipelines that have UIMA-like functionality without the heavy-handedness of UIMA, and possibly building on the Akka toolkit. (UIMA pretty much casts NLP components as actors -- e.g. compare initialize, process, shutdown from UIMA with Akka's preStart, receive, and postStop -- but it uses mutable data-structures and seems to leave plenty of room open for errors -- errors created by programs that happily compile.) 
 
 ## Some other general questions and observations
 
@@ -97,9 +82,7 @@ Jason in particular is interested in the issue of representing datasets and anno
 
 ### Nak
 * Rework the API to use breeze.data classes and making training and use of models more straightforward. (Already well underway.)
-* Get rid of the old opennlp maxent code after ensuring that the liblinear replacements maintain or improve on the core NLP functionality in Chalk.
 
 ### Chalk
-* Simplify the tools, e.g. get rid of all deprecated classes and use Scala companion objects (w/ default args) in place of Java factories with 5-10 versions of the same method but different argument lists.
-* Use Nak's liblinear solvers rather than the legacy opennlp maxent ones.
+* Needs an entire revamp to have basic NLP components and integration of them.
 * Make it really easy to use the MASC corpus annotations to create models such that anyone can build their own. (Basically: ensure that all models that might be distributed to work with Chalk are able to be built from scratch using a simple set of instructions and access to the data.)
