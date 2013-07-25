@@ -351,6 +351,7 @@ Breeze continues most of the functionality of Scalala's plotting facilities, tho
 
 ```scala
 import breeze.plot._
+import breeze.linalg._
 ```
 
 ```scala
