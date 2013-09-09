@@ -150,8 +150,8 @@ Breeze will not convert integers to doubles for you in most expressions. Simple 
 
 h2. Performance
 
-Breeze uses [netlib-java](https://github.com/fommil/netlib-java/) for its core linear algebra routines. This includes all the cubic time operations, matrix-matrix and matrix-vector multiplication. Special efforts are taken to ensure that arrays are not copied.
+Breeze uses "netlib-java":https://github.com/fommil/netlib-java/ for its core linear algebra routines. This includes all the cubic time operations, matrix-matrix and matrix-vector multiplication. Special efforts are taken to ensure that arrays are not copied.
 
-Netlib-java will attempt to load system optimised BLAS/LAPACK if they are installed, falling back to the reference natives, falling back to pure Java. Set your logger settings to `ALL` for the `com.github.fommil.netlib` package to check the status, and to `com.github.fommil.jniloader` for a more detailed breakdown. Read the netlib-java project page for more details.
+Netlib-java will attempt to load system optimised BLAS/LAPACK if they are installed, falling back to the reference natives, falling back to pure Java. Set your logger settings to @ALL@ for the @com.github.fommil.netlib@ package to check the status, and to @com.github.fommil.jniloader@ for a more detailed breakdown. Read the netlib-java project page for more details.
 
-Currently vectors and matrices over types other than `Double`, `Float` and `Int` are boxed, and will typically be a lot slower. If you find yourself needing other AnyVal types like `Long` or `Short`, please ask on the list about possibly adding support for them.
+Currently vectors and matrices over types other than @Double@, @Float@ and @Int@ are boxed, and will typically be a lot slower. If you find yourself needing other AnyVal types like @Long@ or @Short@, please ask on the list about possibly adding support for them.
