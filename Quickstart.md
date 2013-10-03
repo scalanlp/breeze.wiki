@@ -16,18 +16,19 @@ Set up sbt following their instructions, and then run sbt. The following targets
 **Note:** you might need more than the default amount of memory to get Breeze to build. The following environment variable is known to work well:
 
 ```bash
-export SBT_OPTS="-Xmx2g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
+export SBT_OPTS="-Xmx3g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
 ```
 
 ## Using Breeze in your project:
 
-Breeze consists of five parts: 
+Breeze components are in a number 
 
-* breeze-math contains high-performance linear algebra and numerics.
-* breeze-process contains tokenization, and other NLP-related stuff. (Replaced with [Chalk](https://github.com/scalanlp/chalk) as of 0.4-SNAPSHOT.)
-* breeze-learn contains machine learning and optimization routines. (Replaced with [Nak](https://github.com/scalanlp/nak) as of 0.4-SNAPSHOT.)
-* breeze-viz contains plotting and visualization routines.
-* breeze-core contains some basic data structures and configuration.
+* breeze: (formerly breeze-math and breeze-core) contains numerics, linear algebra, and optimization.
+* breeze-viz: a (barely maintained) visualization library in its own repository. It is available at [https://github.com/scalanlp/breeze-viz](https://github.com/scalanlp/breeze-viz).
+* breeze-learn (machine learning) is now in [Nak](https://github.com/scalanlp/nak).
+* breeze-process (natural language processing) has become [Chalk](https://github.com/scalanlp/chalk).
+ 
+
 
 For **SBT**, Add these lines to your SBT project definition:
 
@@ -49,15 +50,21 @@ resolvers ++= Seq(
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/releases/"
 )
 
-// Scala 2.9.2 is still supported for 0.2.1, but is dropped afterwards.
-scalaVersion := "2.10.2"
+
+//snapshots:
+libraryDependencies  ++= Seq(
+            // other dependencies here
+            // pick and choose:
+            "org.scalanlp" %% "breeze" % "0.5-SNAPSHOT",
+            "org.scalanlp" %% "breeze-viz" % "0.5-SNAPSHOT"
+)
 ```
 
 Then run ```sbt update``` so SBT will download them from maven central.
 
-# Breeze-Math
+# Breeze
 
-Breeze-Math is modeled on Scalala, and so if you're familiar with it, you'll be familiar with Breeze-Math. First,  import the linear algebra package:
+Breeze is modeled on Scalala, and so if you're familiar with it, you'll be familiar with Breeze. First,  import the linear algebra package:
 
 ```scala
 scala> import breeze.linalg._
