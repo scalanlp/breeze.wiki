@@ -359,9 +359,7 @@ Breeze continues most of the functionality of Scalala's plotting facilities, tho
 ```scala
 import breeze.plot._
 import breeze.linalg._
-```
 
-```scala
 val f = Figure()
 val p = f.subplot(0)
 val x = linspace(0.0,1.0)
@@ -403,14 +401,13 @@ to work. In particular, classes defined in the REPL won't work.
 
 Configurations can be made in three ways:
 
-* from a Map[String,String]: ```scalaConfiguration.fromMap(m)```
-* from Java-style properties files: ```scalaConfiguration.fromPropertiesFiles(Seq(f1,f2,f3))```
-* from command line arguments: ```scalaCommandLineParser.parseArguments(args)```
+* from a Map[String,String]: ```scala Configuration.fromMap(m)```
+* from Java-style properties files: ```scala Configuration.fromPropertiesFiles(Seq(f1,f2,f3))```
+* from command line arguments: ```scala CommandLineParser.parseArguments(args)```
 
 For basic usage, you can read in a property with ```scalaconfig.readIn[T]("property.name", [optional default])```. If a property named "property.name" cannot be found, it will look for just "name". If that fails, it will use either the default or throw an exception, if none is provided.
 
-Configuration also supports reflectively processing case classes. For instance, the Trainer object in breeze.classify has the following parameters:
-
+Configuration also supports reflectively processing case classes. As an example, consider configuration options for training a classifier:
 
 ```scala
 case class TrainerParams(
@@ -427,7 +424,7 @@ The listing also illustrates a few other features. We have the Help annotation f
 
 To specify the arguments, you can use command line arguments like ```--opt.batchSize 3 --useStochastic true --type Logistic```. Anything not specified uses the default arguments provided by Scala. If no default is found, an error is thrown.
 
-
+Sequences are supported by using `--name.0 <value> --name.1 <value1>` etc.
 
 ## breeze.serialization
 
@@ -457,60 +454,3 @@ Writing and reading are done though the obvious methods:
 DataSerialization.write(output, t)
 DataSerialization.read[T](input)
 ```
-
-# Breeze-Process
-
-**As of 0.4-SNAPSHOT, Breeze-Process has been replaced with [Chalk](https://github.com/scalanlp/chalk).**
-
-## breeze.data
-
-Most of the classifiers in Breeze-Learn expect Examples for training, which are simply traits that have a label, some features, and an id. Example is generic about what those types are. Observation is Example's parent type, and it differs only in not having a label. 
-
-There are also some routines for reading in different standard formats of datasets.
-
-## breeze.text.tokenize
-
-This package provides methods for tokenizing text and turning it into more useful forms. For example, we provide routines for segmenting sentences, tokenizing text into a form expected by most parsers, and stemming words.
-
-```
-scala> import breeze.text.tokenize._
-import breeze.text.tokenize._
-
-scala> val text = "Breeze is a library for numerical processing, machine learning, and natural language processing. Its primary focus is on being generic, clean, and powerful without sacrificing (much) efficiency."
-text: java.lang.String = Breeze is a library for numerical processing, machine learning, and natural language processing. Its primary focus is on being generic, clean, and powerful without sacrificing (much) efficiency.
-
-scala> import breeze.text.segment._
-import breeze.text.segment._
-
-scala> val sentences = (new JavaSentenceSegmenter)(text).toIndexedSeq
-sentences: scala.collection.immutable.IndexedSeq[String] = Vector(Breeze is a library for numerical processing, machine learning, and natural language processing., Its primary focus is on being generic, clean, and powerful without sacrificing (much) efficiency.)
-                            ^
-
-scala> val tokenized = sentences.map(PTBTokenizer) 
-tokenized: scala.collection.immutable.IndexedSeq[Iterable[String]] = Vector(ArrayBuffer(Breeze, is, a, library, for, numerical, processing, ,, machine, learning, ,, and, natural, language, processing, .), ArrayBuffer(Its, primary, focus, is, on, being, generic, ,, clean, ,, and, powerful, without, sacrificing, -LRB-, much, -RRB-, efficiency, .))
-
-scala> tokenized foreach println
-ArrayBuffer(Breeze, is, a, library, for, numerical, processing, ,, machine, learning, ,, and, natural, language, processing, .)
-ArrayBuffer(Its, primary, focus, is, on, being, generic, ,, clean, ,, and, powerful, without, sacrificing, -LRB-, much, -RRB-, efficiency, .)
-
-scala> import breeze.text.analyze._
-import breeze.text.analyze._
-
-scala> val res4 = tokenized.map { for( word <- _ ) yield (new PorterStemmer)(word) }
-res4: scala.collection.immutable.IndexedSeq[Iterable[String]] = Vector(ArrayBuffer(breez, is, a, librari, for, numer, process, ,, machin, learn, ,, and, natur, languag, process, .), ArrayBuffer(it, primari, focu, is, on, be, gener, ,, clean, ,, and, power, without, sacrif, -lrb-, much, -rrb-, effici, .))
-
-scala> res4 foreach println
-ArrayBuffer(breez, is, a, librari, for, numer, process, ,, machin, learn, ,, and, natur, languag, process, .)
-ArrayBuffer(it, primari, focu, is, on, be, gener, ,, clean, ,, and, power, without, sacrif, -lrb-, much, -rrb-, effici, .)
-```
-## breeze.util
-
-util contains a number of useful things. Mostly notable is Index which specifies a mapping from objects to integers. In NLP, we often need to map structured objects (strings say) to unique integers for efficiency's sake. This class, along with Encoder, allows for that.
-
-# Breeze-Learn
-
-**As of 0.4-SNAPSHOT, Breeze-Learn has been replaced with [Nak](https://github.com/scalanlp/nak).**
-
-## breeze.classify
-
-Breeze provides 4 classifiers: a standard Naive Bayes classifier, an SVM, a Perceptron, and a Logistic Classifier (also known as a softmax or maximum entropy classifier). All classifiers (except Naive Bayes) have a Trainer class in their companion object, which can be used to train up a classifier from breeze.data.Examples. This classifier can then be applied to new observations.  
