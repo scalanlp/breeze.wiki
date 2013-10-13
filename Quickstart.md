@@ -2,7 +2,7 @@
 
 You should not need to build Breeze yourself---instead see the next section---but in case you do, here are the steps:
 
-Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](http://code.google.com/p/simple-build-tool/)
+Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](http://code.google.com/p/simple-build-tool/).
 
 Set up sbt following their instructions, and then run sbt. The following targets are useful:
 
@@ -37,15 +37,13 @@ For **SBT**, Add these lines to your SBT project definition:
 libraryDependencies  ++= Seq(
             // other dependencies here
             // pick and choose:
-            "org.scalanlp" % "breeze-math_2.10" % "0.4",
-            "org.scalanlp" % "breeze-learn_2.10" % "0.4",
-            "org.scalanlp" % "breeze-process_2.10" % "0.4",
-            "org.scalanlp" % "breeze-viz_2.10" % "0.4"
+            "org.scalanlp" % "breeze_2.10" % "0.5",
+            "org.scalanlp" % "breeze-viz_2.10" % "0.5"
 )
 
 resolvers ++= Seq(
             // other resolvers here
-            // if you want to use snapshot builds (currently 0.5-SNAPSHOT), use this.
+            // if you want to use snapshot builds (currently 0.6-SNAPSHOT), use this.
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/releases/"
 )
@@ -55,8 +53,8 @@ resolvers ++= Seq(
 libraryDependencies  ++= Seq(
             // other dependencies here
             // pick and choose:
-            "org.scalanlp" %% "breeze" % "0.5-SNAPSHOT",
-            "org.scalanlp" %% "breeze-viz" % "0.5-SNAPSHOT"
+            "org.scalanlp" %% "breeze" % "0.6-SNAPSHOT",
+            "org.scalanlp" %% "breeze-viz" % "0.6-SNAPSHOT"
 )
 ```
 
