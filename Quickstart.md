@@ -37,8 +37,8 @@ For **SBT**, Add these lines to your SBT project definition:
 libraryDependencies  ++= Seq(
             // other dependencies here
             // pick and choose:
-            "org.scalanlp" % "breeze_2.10" % "0.5",
-            "org.scalanlp" % "breeze-viz_2.10" % "0.5"
+            "org.scalanlp" % "breeze_2.10" % "0.5.2",
+            "org.scalanlp" % "breeze-viz_2.10" % "0.5.2"
 )
 
 resolvers ++= Seq(
