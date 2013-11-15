@@ -2,7 +2,7 @@
 
 You should not need to build Breeze yourself---instead see the next section---but in case you do, here are the steps:
 
-Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](http://code.google.com/p/simple-build-tool/).
+Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](https://github.com/sbt/sbt/).
 
 Set up sbt following their instructions, and then run sbt. The following targets are useful:
 
