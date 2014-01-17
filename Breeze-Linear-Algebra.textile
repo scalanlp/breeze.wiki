@@ -101,42 +101,38 @@ h2. Elementwise special functions
 
 Breeze contains a fairly comprehensive set of special functions under the @Breeze.numerics._@ import. These functions can be applied to single elements, vectors or matrices of Doubles. This includes versions of the special functions from @scala.math@ that can be applied to vectors and matrices. Any function acting on a basic numeric type can "vectorized", to a UFunc function, which can act elementwise on vectors and matrices:
 ```scala
-// Converting an existing function to a UFunc
-val sin_ufunc = breeze.generic.UFunc(math.sin _)
-// It is easy to create UFuncs inline
-val addone = breeze.generic.UFunc{(x : Double) => x + 1.0}
-// Example usage
-val slightlylarger = addone(DenseVector(1.0,2.0,3.0))
+val v = DenseVector(1.0,2.0,3.0)
+exp(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
 ```
 
-As of 0.2-SNAPSHOT, UFuncs can also be used in-place on Vectors and Matrices:
+UFuncs can also be used in-place on Vectors and Matrices:
 ```scala
 val v = DenseVector(1.0,2.0,3.0)
 exp.inPlace(v)
 println(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
 ```
 
-
-The UFunc trait is similar to numpy's concept of ufuncs. See [[UFunc]] for more information on Breeze UFuncs.
-
-h2. Special "reduction" functions.
-
-Breeze has a separate notion of a "Universal Reduction Function" or [[URFunc]], which are used for aggregating the data in a Tensor (or Array) via a reduction. These reductions can be applied to the entire tensor or (for Matrices) to just one axis. For example:
+Some UFuncs are more like "reduction" functions than like "vectorized functions." For instance, sum computes the sum of the entries in a matrix or vector. 
 
 ```scala
 val r = DenseMatrix.rand(5,5)
 
 // sum all elements
 sum(r):Double 
-
-// mean of each row into a single column
-mean(r, Axis._1): DenseVector[Double]
-
-// sum of each column into a single row
-sum(r, Axis._0): DenseMatrix[Double]
 ```
 
-Breeze also has other kinds of URFuncs, such as computing variance.
+@sum@ and @mean@ can also operate on the rows or columns of a matrix independently, using broadcasting:
+
+```scala
+// mean of each row into a single column
+mean(r(*, ::))
+
+// sum of each column into a single row
+sum(r(::, *))
+```
+
+
+The UFunc trait is similar to numpy's concept of ufuncs. See [[UFunc]] for more information on Breeze UFuncs.
 
 h2. Complex numbers
 
