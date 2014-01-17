@@ -189,6 +189,25 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 | Ceiling | ``ceil(a)``| ``ceil(a)`` | ``ceil(a)`` |
 | Floor | ``floor(a)``| ``floor(a)`` | ``floor(a)`` |
 
+## Broadcasting
+
+Sometimes we want to apply an operation to every row or column of a matrix, as a unit. For instance, you might want to compute the mean of each row, or add a vector to every column. Adapting a matrix so that operations can be applied columnwise or rowwise is called **broadcasting**. Languages like R and numpy automatically and implicitly do broadcasting, meaning they won't stop you if you accidentally add a matrix and a vector. In Breeze, you have to signal your intent using the broadcasting operator `*`. The `*` is meant to evoke "foreach" visually. Here are some examples:
+
+```scala
+    val dm = DenseMatrix((1.0,2.0,3.0),
+                         (4.0,5.0,6.0))
+
+    val res = dm(::, *) + DenseVector(3.0, 4.0)
+    assert(res === DenseMatrix((4.0, 5.0, 6.0), (8.0, 9.0, 10.0)))
+
+    res(::, *) := DenseVector(3.0, 4.0)
+    assert(res === DenseMatrix((3.0, 3.0, 3.0), (4.0, 4.0, 4.0)))
+
+    val m = DenseMatrix((1.0, 3.0), (4.0, 4.0))
+    assert(mean(m(*, ::)) === DenseVector(2.0, 4.0))
+    assert(mean(m(::, *)) === DenseMatrix((2.5, 3.5)))
+```
+
 ## breeze.stats.distributions
 
 Breeze also provides a fairly large number of probability distributions built in. These come with access to either probability density function (for discrete distributions) or pdf functions (for continuous distributions). Many distributions also have methods for giving the mean and the variance.
