@@ -21,15 +21,6 @@ export SBT_OPTS="-Xmx3g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxP
 
 ## Using Breeze in your project:
 
-Breeze components are in a number 
-
-* breeze: (formerly breeze-math and breeze-core) contains numerics, linear algebra, and optimization.
-* breeze-viz: a (barely maintained) visualization library in its own repository. It is available at [https://github.com/scalanlp/breeze-viz](https://github.com/scalanlp/breeze-viz).
-* breeze-learn (machine learning) is now in [Nak](https://github.com/scalanlp/nak).
-* breeze-process (natural language processing) has become [Chalk](https://github.com/scalanlp/chalk).
- 
-
-
 For **SBT**, Add these lines to your SBT project definition:
 
 * For SBT versions 0.10.x or later
