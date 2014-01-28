@@ -9,6 +9,7 @@ Breeze is the new scientific computing library for Scala, supporting linear alge
  * [[FAQ]] 
  * A nascent [[UserGuide]] 
  * API documentation is available here: http://www.scalanlp.org/api/
+ * Darren Wilkinson has written a ["brief introduction"](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/).
 
 # Contributors
 
