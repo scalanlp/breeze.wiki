@@ -1,8 +1,9 @@
-h3. Signal Analysis
+## Signal Analysis
 
 needs `import breeze.signal._`  (features are new in v. 0.6)
 
 | Operation | Breeze | Matlab |Numpy |
+| ---- | ---- | ---- | ---- | ---- | ---- |
 | Convolve | `convolve( denseVector )` | `` | ``  |
 | Correlate | `correlate( denseVector )`  |  `` |  ``|
 ~~ these Breeze functions will use fft convolution by default for floating point DenseMatrixes and DenseVectors. For Int and Long DV/DMs, you can specify fft convolution by specifying the optional argument `optMethod = OptMethod.FFT` ~~
