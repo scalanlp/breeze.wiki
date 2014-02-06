@@ -6,7 +6,7 @@ needs `import breeze.signal._`  (features are new in v. 0.6)
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Convolve | `convolve( denseVector )` | `` | ``  |
 | Correlate | `correlate( denseVector )`  |  `` |  ``|
-~~ these Breeze functions will use fft convolution by default for floating point DenseMatrixes and DenseVectors. For Int and Long DV/DMs, you can specify fft convolution by specifying the optional argument `optMethod = OptMethod.FFT` ~~
+~~these Breeze functions will use fft convolution by default for floating point DenseMatrixes and DenseVectors. For Int and Long DV/DMs, you can specify fft convolution by specifying the optional argument `optMethod = OptMethod.FFT`~~
 
 | Operation | Breeze | Matlab | Numpy |
 | ---- | ---- | ---- | ---- | ---- | ---- |
