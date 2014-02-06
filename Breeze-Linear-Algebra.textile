@@ -91,7 +91,7 @@ h3. Constants
 
 h3. Signal Analysis
 
-Signal analysis functions, including `correlate` and `convolve`, are in `scala.breeze`, and are documented in [[Breeze Signal Processing]]
+Signal analysis functions, including @correlate@ and @convolve@ live in @scala.breeze@, and are documented in [[Breeze Signal Processing]]
 
 h2. Broadcasting
 
