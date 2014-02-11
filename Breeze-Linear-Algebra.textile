@@ -25,22 +25,27 @@ h3. Creation
 | Column vector inline creation | @val a = DenseVector(1,2,3,4)@ | @a = [1 2 3 4]@ | @a=array([1,2,3,4])@ |
 | Row  vector inline creation | @val a = DenseVector(1,2,3,4).t@ | @a = [1,2,3,4]'@ | @a = array([1,2,3]).reshape(-1,1)@ |
 
-h3. Manipulation 
+h3. Indexing and Slicing 
 
 |_. Operation |_. Breeze |_. Matlab |_. Numpy |
 | Basic Indexing | @a(0,1)@ | @a(1,2)@ | @a[0,1]@ |
-| Extract subset of vector | @a.slice(1,4)@ or @a(1 until 4)@ | @a(2:5)@ | @a[1:4]@ |
-| Extract tail of vector | @a.slice(1,a.length)@ | @a(2:end)@ | @a[1:]@ |
-| Last element of vector | @a(a.length-1)@ | @a(end)@ | @a[-1]@ |
+| Extract subset of vector | @a(1 to 4)@ or @a(1 until 5)@ or @a.slice(1,4)@  | @a(2:5)@ | @a[1:4]@ |
+| (negative steps) | @a(1 to 4)@ or @a(1 until 5)@ or @a.slice(1,4)@  | @a(2:5)@ | @a[1:4]@ |
+| (tail)           | @a(1 to -1)@ | @a(2:end)@ | @a[1:]@ |
+| (last element)   | @a( -1 )@ | @a(end)@ | @a[-1]@ |
 | Extract column of matrix | @a(::, 2)@ | @a(:,3)@ | @a[:,2]@ |
+
+h3. Other Manipulation 
+
+|_. Operation |_. Breeze |_. Matlab |_. Numpy |
 | Reshaping | - | @reshape(a, n, m)@ | @a.reshape(3,2)@ |
 | Flatten matrix | @DenseVector(a.copy.data)@ (Makes copy)| @a(:)@ | @a.flatten()@ |
 | Copy lower triangle | @lowerTriangular(a)@ | @tril(a)@ | @tril(a)@ |
 | Copy upper triangle | @upperTriangular(a)@ | @triu(a)@ | @triu(a)@ |
 | Create view of matrix diagonal | @diag(a)@ | NA | @diagonal(a)@ (Numpy >= 1.9)|
-| Vector Assignment to subset | @a.slice(1,4) := 5.0@ | @a(2:5) = 5@ | @a[1:4] = 5@ |
-| Vector Assignment to subset | @a.slice(1,4) := DenseVector(1.0,2.0,3.0)@ | @a(2:5) = [1 2 3]@ | @a[1:4] = array([1,2,3])@ |
-| Matrix Assignment to subset | @a(1 until 3,1 until 3) := 5.0@ | @a(2:4,2:4) = 5@ | @a[1:3,1:3] = 5@ |
+| Vector Assignment to subset | @a(1 to 4) := 5.0@ | @a(2:5) = 5@ | @a[1:4] = 5@ |
+| Vector Assignment to subset | @a(1 to 4) := DenseVector(1.0,2.0,3.0)@ | @a(2:5) = [1 2 3]@ | @a[1:4] = array([1,2,3])@ |
+| Matrix Assignment to subset | @a(1 to 3,1 to 3) := 5.0@ | @a(2:4,2:4) = 5@ | @a[1:3,1:3] = 5@ |
 | Matrix Assignment to column | @a(::, 2) := 5.0@ | @a(:,3) = 5@ | @a[:,2] = 5@ |
 | Matrix vertical concatenate | @DenseMatrix.vertcat(a,b)@ | @[a ; b]@ | @vstack((a,b))@ |
 | Matrix horizontal concatenate | @DenseMatrix.horzcat(d,e)@ | @[a , b]@ | @hstack((a,b))@ |
