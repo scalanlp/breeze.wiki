@@ -31,3 +31,7 @@ needs `import breeze.signal._`
 | Operation | Breeze | Numpy | Matlab | 
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Filter | `filter( denseVector, denseVector )` | `` | ``  |
+| (Bandpass) | `filterBP( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
+| (Bandstop) | `filterBS( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
+| (Lowpass) | `filterLP( denseVector, omega, taps = 512 )` | `` | ``  |
+| (Highpass) | `filterHP( denseVector, omega, taps = 512 )` | `` | ``  |
