@@ -13,13 +13,19 @@ needs `import breeze.signal._`
 
 ### Transforms
 
+| Operation | Breeze | Numpy |  Matlab | 
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| 1D Fourier transform | `fourierTr( denseVector )` | `fft( a )` | `fft( a )`  |
+| 1D Inverse Fourier transform | `iFourierTr( denseVector )`  |  `ifft( a  )` |  `ifft( a )` |
+| 2D Fourier Transform | `fourierTr( denseMatrix )`  | `fft2( a )` | `fft2( a )` |
+| 2D Inverse Fourier Transform | `iFourierTr( denseMatrix )`  | `ifft2( a )` |  `ifft2( a )` |
+
+### Convenience Functions for DFT
 | Operation | Breeze | Matlab | Numpy |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1D Fourier transform | `fourierTr( denseVector )` | `fft( vector )` | `fft( a )`  |
-| 1D Inverse Fourier transform | `iFourierTr( denseVector )`  |  `ifft( vector )` |  `ifft( a )` |
-| 2D Fourier Transform | `fourierTr( denseMatrix )`  | `fft2( matrix )` | `fft2( a )` |
-| 2D Inverse Fourier Transform | `iFourierTr( denseMatrix )`  | `ifft2( matrix )` |  `ifft2( a )` |
-
+| Fourier frequencies | `fourierFreq( n, dt = (timestep) )` or `fourierFreq( n, fs = (sample freq) )` | `fftfreq(n, dt)` |  ---  |
+| Fourier shift | `fourierShift( denseVector )` | `fftshift( a )` | `fftshift( a )` |
+| (inverse) | `iFourierShift( denseVector )` | `ifftshift( a )` | `ifftshift( a )` |
 
 ### Filtering
 | Operation | Breeze | Matlab | Numpy |
