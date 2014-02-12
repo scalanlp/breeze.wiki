@@ -5,7 +5,7 @@ needs `import breeze.signal._`
 ### Basic Operations
 
 
-| Operation | Breeze | Matlab |Numpy |
+| Operation | Breeze | Numpy | Matlab  |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Convolve | `convolve( denseVector )` | `` | ``  |
 | Correlate | `correlate( denseVector )`  |  `` |  ``|
@@ -21,13 +21,13 @@ needs `import breeze.signal._`
 | 2D Inverse Fourier Transform | `iFourierTr( denseMatrix )`  | `ifft2( a )` |  `ifft2( a )` |
 
 ### Convenience Functions for DFT
-| Operation | Breeze | Matlab | Numpy |
+| Operation | Breeze | Numpy | Matlab |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Fourier frequencies | `fourierFreq( n, dt = (timestep) )` or `fourierFreq( n, fs = (sample freq) )` | `fftfreq(n, dt)` |  ---  |
 | Fourier shift | `fourierShift( denseVector )` | `fftshift( a )` | `fftshift( a )` |
 | (inverse) | `iFourierShift( denseVector )` | `ifftshift( a )` | `ifftshift( a )` |
 
 ### Filtering
-| Operation | Breeze | Matlab | Numpy |
+| Operation | Breeze | Numpy | Matlab | 
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Filter | `filter( denseVector, denseVector )` | `` | ``  |
