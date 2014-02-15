@@ -38,8 +38,8 @@ h3. Indexing and Slicing
 h3. Other Manipulation 
 
 |_. Operation |_. Breeze |_. Matlab |_. Numpy |
-| Reshaping | - | @reshape(a, n, m)@ | @a.reshape(3,2)@ |
-| Flatten matrix | @DenseVector(a.copy.data)@ (Makes copy)| @a(:)@ | @a.flatten()@ |
+| Reshaping | a.reshape(3, 2) | @reshape(a, 3, 2)@ | @a.reshape(3,2)@ |
+| Flatten matrix | @a.toDenseVector@ (Makes copy)| @a(:)@ | @a.flatten()@ |
 | Copy lower triangle | @lowerTriangular(a)@ | @tril(a)@ | @tril(a)@ |
 | Copy upper triangle | @upperTriangular(a)@ | @triu(a)@ | @triu(a)@ |
 | Create view of matrix diagonal | @diag(a)@ | NA | @diagonal(a)@ (Numpy >= 1.9)|
@@ -60,24 +60,24 @@ h3. Operations
 | Inplace addition | @a :+= 1.0@ | @a += 1@ | @a += 1@ |
 | Inplace elementwise multiplication | @a :*= 2.0@ | @a *= 2@ | @a *= 2@ |
 | Vector dot product | @dot(a,b)@ | @dot(a,b)@ | @dot(a,b)@ |
-| Elementwise sum | @a.sum@ (note @a.sum()@ doesn't work, here or below) or sum(a)| @sum(sum(a))@ | @a.sum()@ |
-| Elementwise max | @a.max@| @max(a)@ | @a.max()@ |
-| Elementwise argmax | @a.argmax@| @argmax(a)@ | @a.argmax()@ |
+| Elementwise sum | sum(a)| @sum(sum(a))@ | @a.sum()@ |
+| Elementwise max | max(a)| @max(a)@ | @a.max()@ |
+| Elementwise argmax | @argmax(a)@| @argmax(a)@ | @a.argmax()@ |
 | Ceiling | @ceil(a)@| @ceil(a)@ | @ceil(a)@ |
 | Floor | @floor(a)@| @floor(a)@ | @floor(a)@ |
 
 h3. Basic functions
 
 |_. Operation |_. Breeze |_. Matlab |_. Numpy |
-| Sum down each column (giving a row vector) | @sum(a, Axis._0)@ | @sum(a)@ | @sum(a,0)@ |
-| Sum across each row (giving a column vector) | @sum(a, Axis._1)@ | @sum(a')@ | @sum(a,1)@ |
+| Sum down each column (giving a row vector) | @sum(a, Axis._0)@ or @sum(a(*, ::))@ | @sum(a)@ | @sum(a,0)@ |
+| Sum across each row (giving a column vector) | @sum(a, Axis._1)@  or @sum(a(::, *))@ | @sum(a')@ | @sum(a,1)@ |
 | Linear solve | @a \ b@ | @a \ b@ | @linalg.solve(a,b)@ |
 | Transpose | @a.t@ | @a'@ | @a.T@ |
 | Determinant | @det(a)@ | @det(a)@ | @linalg.det(a)@ |
 | Inverse | @inv(a)@ | @inv(a)@ | @linalg.inv(a)@ |
 | Pseudoinverse | @pinv(a)@ | @pinv(a)@ | @linalg.pinv(a)@ |
 | Norm | @norm(a)@ | @norm(a)@ | @norm(a)@ |
-| Eigenvalues (Symmetric) | @eigsym(a, rightEigenvectors=false)@ | @[v,l] = eig(a)@ | @linalg.eig(a)[0]@ |
+| Eigenvalues (Symmetric) | @eigSym(a)@ | @[v,l] = eig(a)@ | @linalg.eig(a)[0]@ |
 | Eigenvalues | @val (er, ei, _) = eig(a)@ (Separate real & imaginary part)| @eig(a)@ | @linalg.eig(a)[0]@ |
 | Eigenvectors | @eig(a)._3@ | @[v,l] = eig(a)@ | @linalg.eig(a)[1]@ |
 | Singular values | @val (u,s,v) = svd(a)@ | @svd(a)@ | @linalg.svd(a)@ |
@@ -91,8 +91,8 @@ h3. Constants
 |_. Operation |_. Breeze |_. Matlab |_. Numpy |
 | Not a Number | @NaN@ or @nan@ | @NaN@ | @nan@ |
 | Infinity | @Inf@ or @inf@ | @Inf@ | @inf@ |
-| Pi | @math.Pi@ | @pi@ | @math.pi@ |
-| e | @math.E@ | @exp(1)@ | @math.e@ |
+| Pi | @Constants.Pi@ | @pi@ | @math.pi@ |
+| e | @Constants.E@ | @exp(1)@ | @math.e@ |
 
 h3. Signal Analysis
 
