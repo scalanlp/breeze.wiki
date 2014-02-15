@@ -59,9 +59,9 @@ h3. Operations
 | Elementwise comparison | @a :< b@ | @a < b@ (gives matrix of 1/0 instead of true/false)| @a < b@ |
 | Inplace addition | @a :+= 1.0@ | @a += 1@ | @a += 1@ |
 | Inplace elementwise multiplication | @a :*= 2.0@ | @a *= 2@ | @a *= 2@ |
-| Vector dot product | @dot(a,b)@ | @dot(a,b)@ | @dot(a,b)@ |
-| Elementwise sum | sum(a)| @sum(sum(a))@ | @a.sum()@ |
-| Elementwise max | max(a)| @max(a)@ | @a.max()@ |
+| Vector dot product | @a dot b@ | @dot(a,b)@ | @dot(a,b)@ |
+| Elementwise sum | @sum(a)@ | @sum(sum(a))@ | @a.sum()@ |
+| Elementwise max | @max(a)@| @max(a)@ | @a.max()@ |
 | Elementwise argmax | @argmax(a)@| @argmax(a)@ | @a.argmax()@ |
 | Ceiling | @ceil(a)@| @ceil(a)@ | @ceil(a)@ |
 | Floor | @floor(a)@| @floor(a)@ | @floor(a)@ |
