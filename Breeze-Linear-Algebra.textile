@@ -38,7 +38,7 @@ h3. Indexing and Slicing
 h3. Other Manipulation 
 
 |_. Operation |_. Breeze |_. Matlab |_. Numpy |
-| Reshaping | a.reshape(3, 2) | @reshape(a, 3, 2)@ | @a.reshape(3,2)@ |
+| Reshaping | @a.reshape(3, 2)@ | @reshape(a, 3, 2)@ | @a.reshape(3,2)@ |
 | Flatten matrix | @a.toDenseVector@ (Makes copy)| @a(:)@ | @a.flatten()@ |
 | Copy lower triangle | @lowerTriangular(a)@ | @tril(a)@ | @tril(a)@ |
 | Copy upper triangle | @upperTriangular(a)@ | @triu(a)@ | @triu(a)@ |
