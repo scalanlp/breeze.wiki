@@ -36,6 +36,7 @@ import breeze.numerics._
 | Column vector inline creation   | `val a = DenseVector(1,2,3,4)`                | `a = [1 2 3 4]`     | `a=array([1,2,3,4])`
 | Row vector inline creation      | `val a = DenseVector(1,2,3,4).t`              | `a = [1,2,3,4]'`    | `a = array([1,2,3]).reshape(-1,1)`
 
+
 ### Indexing and Slicing
 
 |Operation                 |Breeze                                           |Matlab       |Numpy
@@ -71,23 +72,38 @@ import breeze.numerics._
 |Elementwise addition                |`a + b`      |`a + b`                                              |`a + b`
 |Elementwise multiplication          |`a :* b`     |`a .* b`                                             |`a * b`
 |Elementwise comparison              |`a :< b`     |`a < b` (gives matrix of 1/0 instead of true/false)  |`a < b`
+|Elementwise equals                  |`a :== b`     |`a == b` (gives matrix of 1/0 instead of true/false)  |`a == b`
 |Inplace addition                    |`a :+= 1.0`  |`a += 1`                                             |`a += 1`
 |Inplace elementwise multiplication  |`a :*= 2.0`  |`a *= 2`                                             |`a *= 2`
 |Vector dot product                  |`a dot b`    |`dot(a,b)`                                           |`dot(a,b)`
-|Elementwise sum                     |`sum(a)`     |`sum(sum(a))`                                        |`a.sum()`
 |Elementwise max                     |`max(a)`     |`max(a)`                                             |`a.max()`
-|Elementwise argmax                  |`argmax(a)`  |`argmax(a)`                                          |`a.argmax()`
-|Ceiling                             |`ceil(a)`    |`ceil(a)`                                            |`ceil(a)`
-|Floor                               |`floor(a)`   |`floor(a)`                                           |`floor(a)`
+|Elementwise argmax                  |`argmax(a)`  |`[v i] = max(a); i`                                  |`a.argmax()`
 
-### Basic functions
+
+### Sum
+|Operation                                     |Breeze                                                       |Matlab            |Numpy
+|----------------------------------------------|-------------------------------------------------------------|------------------|---------------------
+|Elementwise sum                               |`sum(a)`                                                     |`sum(sum(a))`     | `a.sum()`
+|Sum down each column (giving a row vector)    |`sum(a, Axis._0)` or `sum(a(*, ::))`                         |`sum(a)`          |`sum(a,0)`
+|Sum across each row (giving a column vector)  |`sum(a, Axis._1)` or `sum(a(::, *))`                         |`sum(a')`         |`sum(a,1)`
+|Trace (sum of diagonal elements)              |`trace(a)`                                                   |`trace(a)`        |`a.trace()`
+|Cumulative sum                                |`accumulate(a)`                                              |`cumsum(a)`       |`a.cumsum()`
+
+### Boolean Operators
+|Operation                                     |Breeze                                                       |Matlab            |Numpy
+|----------------------------------------------|-------------------------------------------------------------|------------------|---------------------
+|Elementwise and                               |`a :& b`                                                     |`a && b`          | `a and b`
+|Elementwise or                                |`a :| b`                                                     |`a || b`          | `a or b`
+|Elementwise not                               |`!a`                                                         |`~a`          | `not a`
+|True if any element is nonzero                |`any(a)`                                                     |`any(a)`          | n/a
+|True if all elements are nonzero              |`all(a)`                                                     |`all(a)`          | n/a
+
+### Linear Algebra Functions
 
 |Operation                                     |Breeze                                                       |Matlab            |Numpy
 |----------------------------------------------|-------------------------------------------------------------|------------------|---------------------
-|Sum down each column (giving a row vector)    |`sum(a, Axis._0)` or `sum(a(*, ::))`                         |`sum(a)`          |`sum(a,0)`
-|Sum across each row (giving a column vector)  |`sum(a, Axis._1)` or `sum(a(::, *))`                         |`sum(a')`         |`sum(a,1)`
-|Linear solve                                  |`a  b`                                                      |`a  b`           |`linalg.solve(a,b)`
-|Transpose                                     |`a.t`                                                        |`a'`              |`a.T`
+|Linear solve                                  |`a  b`                                                       |`a  b`            |`linalg.solve(a,b)`
+|Transpose                                     |`a.t`                                                        |`a'`              |`a.conj.transpose()`
 |Determinant                                   |`det(a)`                                                     |`det(a)`          |`linalg.det(a)`
 |Inverse                                       |`inv(a)`                                                     |`inv(a)`          |`linalg.inv(a)`
 |Pseudoinverse                                 |`pinv(a)`                                                    |`pinv(a)`         |`linalg.pinv(a)`
@@ -101,6 +117,16 @@ import breeze.numerics._
 |Matrix rows                                   |`a.rows`                                                     |`size(a,1)`       |`a.shape[0]`
 |Matrix columns                                |`a.cols`                                                     |`size(a,2)`       |`a.shape[1]`
 
+
+### Rounding and Signs
+|Operation                           |Breeze       |Matlab                                               |Numpy
+|------------------------------------|-------------|-----------------------------------------------------|--------------
+|Round                               |`round(a)`   |`round(a)`                                            |`around(a)`
+|Ceiling                             |`ceil(a)`    |`ceil(a)`                                            |`ceil(a)`
+|Floor                               |`floor(a)`   |`floor(a)`                                           |`floor(a)`
+|Sign                                |`signum(a)`   |`sign(a)`                                           |`sign(a)`
+|Absolute Value                      |`abs(a)`   |`abs(a)`                                           |`abs(a)`
+
 ### Constants
 
 |Operation     |Breeze          |Matlab    |Numpy
@@ -109,6 +135,91 @@ import breeze.numerics._
 |Infinity      |`Inf` or `inf`  |`Inf`     |`inf`
 |Pi            |`Constants.Pi`  |`pi`      |`math.pi`
 |e             |`Constants.E`   |`exp(1)`  |`math.e`
+
+
+## Complex numbers
+
+If you make use of complex numbers, you will want to include a
+`breeze.math._` import. This declares a `i` variable, and provides
+implicit conversions from Scala’s basic types to complex types.
+
+|Operation       |Breeze          |Matlab    |Numpy
+|----------------|----------------|----------|-----------
+|Imaginary unit  | `i`            | `i`      | `z = 1j`
+|Complex numbers | `3 + 4 * i` or `Complex(3,4)`| `3 + 4i` | `z = 3 + 4j`
+|Absolute Value | `abs(z)` or `z.abs`   | `abs(z)` | `abs(z)`
+|Real Component |   `z.real`   | `real(z)` | `z.real`
+|Imaginary Component |   `z.conjugate`   | `conj(z)` | `z.conj()` or `z.conjugate()`
+
+## Numeric functions
+
+Breeze contains a fairly comprehensive set of special functions under
+the `Breeze.numerics._` import. These functions can be applied to single
+elements, vectors or matrices of Doubles. This includes versions of the
+special functions from `scala.math` that can be applied to vectors and
+matrices. Any function acting on a basic numeric type can “vectorized”,
+to a UFunc function, which can act elementwise on vectors and matrices:
+```scala
+val v = DenseVector(1.0,2.0,3.0)
+exp(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
+```
+
+UFuncs can also be used in-place on Vectors and Matrices:
+```scala
+val v = DenseVector(1.0,2.0,3.0)
+exp(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
+```
+
+### Trigonometry
+* `sin`, `sinh`, `asin`, `asinh`
+* `cos`, `cosh`, `acos`, `acosh`
+* `tan`, `tanh`, `atan`, `atanh`
+* `atan2`
+* `sinc(x) == sin(x)/x`
+* `sincpi(x) == sinc(x * Pi)`
+
+### Logarithm, Roots, and Exponentials
+* `log`, `exp` `log10` 
+* `log1p`, `expm1`
+* `sqrt`, `sbrt`
+* `pow`
+
+### Gamma Function and its cousins
+
+The [gamma function](http://en.wikipedia.org/wiki/Gamma_function) is the extension of the factorial function to the reals.
+Numpy needs `from scipy.special import *` for this and subsequent sections.
+
+|Operation                           |Breeze       |Matlab                           |Numpy
+|------------------------------------|-------------|--------------------------------|--------------
+|Gamma function                      |`exp(lgamma(a))`    |`gamma(a)`                |`gamma(a)`
+|log Gamma function                  |`lgamma(a)`         |`gammaln(a)`              |`gammaln(a)`
+|Incomplete gamma function           |`gammp(a, x)` |`gammainc(a, x)`          |`gammainc(a, x)`
+|Upper incomplete gamma function     |`gammq(a, x)` |`gammainc(a, x, tail)`          |`gammaincc(a, x)`
+|derivative of lgamma                |`digamma(a)`        |`psi(a)`                  |`polygamma(0, a)`
+|derivative of digamma               |`trigamma(a)`       |`psi(1, a)`               |`polygamma(1, a)`
+|nth derivative of digamma           | na                 |`psi(n, a)`               |`polygamma(n, a)`
+|Log [Beta function](http://en.wikipedia.org/wiki/Beta_function)| lbeta(a,b)  |`betaln(a, b)` |`betaln(a,b)`
+|Generalized Log [Beta function](http://en.wikipedia.org/wiki/Beta_function)| lbeta(a)  | na|na
+
+### Error Function
+
+The [error function](http://en.wikipedia.org/wiki/Error_function)...
+
+|Operation                           |Breeze       |Matlab                           |Numpy
+|------------------------------------|-------------|--------------------------------|--------------
+| error function                     |`erf(a)`    |`erf(a)`                 |`erf(a)`
+| 1 - erf(a)                         |`erfc(a)`   |`erfc(a)`                |`erfc(a)`
+| inverse error function             |`erfinv(a)`    |`erfinv(a)`                 |`erfinv(a)`
+| inverse erfc                       |`erfcinv(a)`   |`erfcinv(a)`                |`erfcinv(a)`
+
+### Other functions
+|Operation                           |Breeze       |Matlab                           |Numpy
+|------------------------------------|-------------|--------------------------------|--------------
+| logistic sigmoid                   |`sigmoid(a)`    | na                 | `expit(a)`
+| Indicator function                 |`I(a)`    | not needed                 | `where(cond, 1, 0)`
+
+
+
 
 ## Signal Analysis
 
@@ -187,20 +298,19 @@ sum(r(::, *))
 
 
 The UFunc trait is similar to numpy’s concept of ufuncs.  See [[UFunc]] for more information on Breeze UFuncs.
-
-## Complex numbers
-
-If you make use of complex numbers, you will want to include a
-`breeze.math._` import. This declares a `i` variable, and provides
-implicit conversions from Scala’s basic types to complex types.
-
 ## Casting and type safety
 
 
 Compared to Numpy and Matlab, Breeze requires you to be more explicit about the types of your variables. When you create a new vector for example, you must specify a type (such as in `DenseVector.zeros[Double](n)`) in cases where a type can not be inferred automatically. Automatic inference will occur when you create a vector by passing its initial values in (`DenseVector`). A common mistake is using integers for initialisation (i.e. `DenseVector`), which would give a matrix of integers instead of doubles. Both Numpy and Matlab would default to doubles instead.
 
 Breeze will not convert integers to doubles for you in most expressions. Simple operations like `a :+
-3` when `a` is a `DenseVector[Double]` will not compile.
+3` when `a` is a `DenseVector[Double]` will not compile. Breeze provides a convert function, which can be used to explicitly cast. You can also use `v.mapValues(_.toDouble)`.
+
+### Casting
+| Operation                       | Breeze                                        | Matlab              | Numpy
+| ------------------------------- | --------------------------------------------- | ------------------- | ------------------------------------
+| Convert to Int                  | `convert(a, Int)`                | `int(a)`     | `a.astype(int)`
+
 
 Performance
 -----------
