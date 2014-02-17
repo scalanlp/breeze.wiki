@@ -28,12 +28,12 @@ For **SBT**, Add these lines to your SBT project definition:
 libraryDependencies  ++= Seq(
             // other dependencies here
             // pick and choose:
-            "org.scalanlp" % "breeze_2.10" % "0.6"
+            "org.scalanlp" % "breeze_2.10" % "0.6.1"
 )
 
 resolvers ++= Seq(
             // other resolvers here
-            // if you want to use snapshot builds (currently 0.6-SNAPSHOT), use this.
+            // if you want to use snapshot builds (currently 0.7-SNAPSHOT), use this.
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/releases/"
 )
@@ -41,8 +41,6 @@ resolvers ++= Seq(
 
 //snapshots:
 libraryDependencies  ++= Seq(
-            // other dependencies here
-            // pick and choose:
             "org.scalanlp" %% "breeze" % "0.7-SNAPSHOT"
 )
 ```
