@@ -102,7 +102,7 @@ import breeze.numerics._
 
 |Operation                                     |Breeze                                                       |Matlab            |Numpy
 |----------------------------------------------|-------------------------------------------------------------|------------------|---------------------
-|Linear solve                                  |`a  b`                                                       |`a  b`            |`linalg.solve(a,b)`
+|Linear solve                                  |`a \ b`                                                       |`a \ b`            |`linalg.solve(a,b)`
 |Transpose                                     |`a.t`                                                        |`a'`              |`a.conj.transpose()`
 |Determinant                                   |`det(a)`                                                     |`det(a)`          |`linalg.det(a)`
 |Inverse                                       |`inv(a)`                                                     |`inv(a)`          |`linalg.inv(a)`
