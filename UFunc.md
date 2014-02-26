@@ -1,10 +1,143 @@
-A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html).
-Any function acting on a basic numeric type can be "vectorized", to a UFunc function, which can act elementwise on vectors and matrices.
+A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html). Any function acting on a basic numeric type can be "vectorized", to a UFunc function, which can act elementwise on vectors and matrices.
 
 ## Using UFuncs
 
+
+## Kinds of UFuncs
+
+There are (basically) three kinds of UFunc: Elementwise, Operator, and Reduction. They all are called "UFunc" but they do conceptually different things. We describe each in turn.
+
+### Elementwise UFunc
+
+The first kind of UFunc--elementwise UFuncs--is the most common. These are usually UFuncs that take one argument, and produce a result that is the result of applying the underlying function elementwise to all elements in the collection. For example:
+
+```scala
+import breeze.numerics._
+
+log(1.0)
+
+log(DenseVector(1.0, 2.0))
+
+log(Array(1.0, 2.0))
+
+log(DenseMatrix((1.0, 2.0))
+```
+
+Elementwise UFuncs usually inherit from `MappingUFunc`.
+
+### Operator UFuncs
+
+These are UFuncs that are usually not used directly. For example, `OpAdd` is an operator UFunc, but it's usually used as `a + b`, rather than `OpAdd(a, b)`. You're free to use it that way, if you really want to.
+
+### Reduction UFuncs
+
+These are UFuncs that conceptually "accumulate" collections into a smaller result. For instance, the `sum` UFunc predictably sums all elements together. Reduction UFuncs also work with [[broadcasting]]. 
+
 XXX
 
+## Provided UFuncs
+Currently supported UFuncs are listed below.
+
+### Elementwise UFuncs
+ All of these live in the breeze.numerics package object.
+* Functions from scala.math:
+  * exp
+  * log
+  * log1p
+  * sqrt
+  * sin
+  * cos
+  * tan
+  * asin
+  * acos
+  * atan
+  * sinh
+  * cosh
+  * tanh
+  * asinh
+  * acosh
+  * atanh
+  * toDegrees
+  * toRadians
+  * floor
+  * ceil
+  * round
+  * rint
+  * signum
+  * abs
+  * isOdd
+  * isEven
+* Special functions:
+  * lgamma: [the log gamma function](http://en.wikipedia.org/wiki/Gamma_function)
+  * digamma: the first derivative of lgamma. Basically x-.5 for x > 10.
+  * trigamma: the second derivative of lgamma
+  * erf: [the error function](http://en.wikipedia.org/wiki/Error_function)
+  * erc: 1-erf
+  * sigmoid: the sigmoid function from logistic regression/neural nets.
+  * I, the indicator function (1.0 if true, 0.0 if false)
+  * logI, the log of the indicator function
+
+### Operator UFuncs
+
+These are UFuncs that are usually called using infix or prefix syntax, which is listed with them.
+
+#### Basic arithmetic
+
+* `OpAdd`: `a + b`
+* `OpSub`: `a - b`
+* `OpMulScalar`: `a :* b`
+* `OpMulMatrix`: `a * b`
+* `OpDiv`: `a :/ b`
+* `OpSolveMatrixBy`: `a \ b`
+* `OpMod`: `a :% b`
+* `OpPow`: `a :^ b`
+* `OpMulInner`: `a dot b`
+* `OpNeg`: `-a`
+
+#### Equality and Comparison
+
+* `OpEq`: `a :== b`
+* `OpNe`: `a :!= b`
+* `OpLT`: `a :< b`
+* `OpLTE`: `a :<= b`
+* `OpGT`: `a :> b`
+* `OpGTE`: `a :>= b`
+
+#### Boolean Operations
+
+* `OpAnd`: `a :& b`
+* `OpOr`: `a :| b`
+* `OpXor`: `a :^^ b`
+* `OpNot`: `!a`
+
+## Reduction UFuncs
+
+* sum
+* product
+* mean
+* variance
+* stddev
+* meanAndVariance
+* softmax
+* any (returns true if any element is non-zero)
+* all (returns true if all elements are non-zero)
+* min
+* max
+* argmin
+* argmax
+* normalize
+
+### Linear Algebra UFuncs
+
+Most linear algebra methods are also UFuncs, mostly so that we can provide different implementations for sparse vs. dense matrices.
+
+* eig
+* svd
+* det
+* trace
+* LU
+* logdet
+* inv
 
 ## Implementing UFuncs
 
@@ -78,7 +211,13 @@ Another thing that's nice is that we can implicit functions to automatically add
 object log extends UFunc with MappingUFunc
 ```
 
+### InPlace implementations.
+
 That's the basics. There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations. They work analogously.
+
+TODO expand a little
+
+### Operators and 2-Place Impls.
 
 The next step is thinking more about Impl2's, which are especially important since they're the basis of the operator framework. All `BinaryOp`'s are now `UFunc.UImpl2`'s. So, for instance, to enable addition between two types `A` and `B`, you define an `OpAdd.Impl2`:
 ```scala
@@ -88,6 +227,8 @@ implicit object addAandB extends OpAdd.Impl2[A, B, Result] {
 ```
 
 Now, if `A` extends `NumericOps[A]`---or if `A` has a conversion to `NumericOps[A]`---then if we say `A + B`, this implicit will be used to do the addition. To do mutating operators, you create a `OpAdd.InPlaceImpl2[A, B]` implicit instead.
+
+### Using UFuncs in generic functions
 
 Finally, there's how to use UFunc Impls to create generic operations. This is the whole reason for why UFuncs work the way they do. Basically, we want to be able to generically define methods in terms of their pieces. So, for instance, it would be nice to be able to be able to define a method like `normalize` in terms of `norm` (and also division). UFuncs let us do this:
 
@@ -103,34 +244,6 @@ object normalize extends UFunc {
 
 With those few lines of code, we can now provide implementations of `normalize` for everything that can provide us with `norm` and division by Doubles. Pretty slick, eh?
 
-## Provided UFuncs
+### Super-Advanced: Abstracting over UFuncs
 
-Currently supported UFuncs are listed below. All of these live in the breeze.numerics package object.
-* Functions from scala.math:
-  * exp
-  * log
-  * log1p
-  * sqrt
-  * sin
-  * cos
-  * tan
-  * asin
-  * acos
-  * atan
-  * toDegrees
-  * toRadians
-  * floor
-  * ceil
-  * round
-  * rint
-  * signum
-  * abs
-* Special functions:
-  * lgamma: [the log gamma function](http://en.wikipedia.org/wiki/Gamma_function)
-  * digamma: the first derivative of lgamma. Basically x-.5 for x > 10.
-  * trigamma: the second derivative of lgamma
-  * erf: [the error function](http://en.wikipedia.org/wiki/Error_function)
-  * erc: 1-erf
-  * sigmoid: the sigmoid function from logistic regression/neural nets.
-  * I, the indicator function (1.0 if true, 0.0 if false)
-  * logI, the log of the indicator function
+TODO
