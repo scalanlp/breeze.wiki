@@ -1,5 +1,7 @@
 A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html). Any function acting on a basic numeric type can be "vectorized" to a UFunc function, which can act elementwise on vectors and matrices.
 
+The motivation for UFuncs is to support Breeze's extensibility. If you want to add a new vector type to Breeze, you can define a few methods and get access to nearly all of the UFuncs defined in Breeze. If, on the other hand, you are adding a new numeric type that supports operations like `log`, you can define UFunc implementations for those operations and then use UFuncs on collections of your data type.
+
 ## Using UFuncs
 
 UFuncs conceptually can be used like an ordinary function, but they're designed to function on arbitrary data types, and to be extended to new datatypes.
@@ -311,6 +313,62 @@ object normalize extends UFunc {
 ```
 
 With those few lines of code, we can now provide implementations of `normalize` for everything that can provide us with `norm` and division by Doubles. Pretty slick, eh?
+
+## Creating Reduction-type UFuncs
+
+Creating "reducing" UFuncs like "sum" or "mean" is a little trickier than creating `MappingUFunc`s. In particular, you should write an implementation that uses `CanTraverseValues`, which is a trait for collections that can be traversed or iterated over. It's basically like a marker that supports foreach, but it has extra methods that allow some implementations to be faster than they would be otherwise.
+
+```scala
+trait CanTraverseValues[From, A] {
+  /**Traverses all values from the given collection. */
+  def traverse(from: From, fn: ValuesVisitor[A]): Unit
+  def isTraversableAgain(from: From):Boolean
+}
+```
+
+The `traverse` method takes a `CanTraverseValues.ValuesVisitor[A]`, which is like a `Function1[A, Unit]`, but has a few extra (optional) methods:
+
+```scala
+  trait ValuesVisitor[@specialized A] {
+    def visit(a: A)
+    def visitArray(arr: Array[A]):Unit = visitArray(arr, 0, arr.length, 1)
+
+    def visitArray(arr: Array[A], offset: Int, length: Int, stride: Int):Unit = {
+      var i = 0
+      while(i < length) {
+        visit(arr(i * stride + offset))
+        i += 1
+      }
+    }
+    
+    // visit numZero values that all have value zeroValue
+    def zeros(numZero: Int, zeroValue: A)
+  }
+```
+
+All you have to define is `visit` and `zero`. However, if you want your UFunc to be as fast as possible, you can override `visitArray`. 
+
+OK, let's say we're implementing `sum`. That might look like this:
+
+```scala
+object sum extends UFunc {
+  implicit def sumFromTraverseDoubles[T](implicit traverse: CanTraverseValues[T, Double]): Impl[T, Double] = {
+    new Impl[T, Double] {
+      def apply(t: T): Double = {
+        var sum = 0.0
+        traverse.traverse(t, new ValuesVisitor[Double] {
+          def visit(a: Double) = {sum += a}
+          def zeros(count: Int, zeroValue: A) {}
+        })
+
+        sum
+      }
+    }
+  }
+}
+```
+
+(The actual `sum` uses the [[expand]] macro to define sum for all primitives, and it overrides visitArray for efficiency.)
 
 ### Super-Advanced: Abstracting over UFuncs
 
