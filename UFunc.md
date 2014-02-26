@@ -314,7 +314,7 @@ object normalize extends UFunc {
 
 With those few lines of code, we can now provide implementations of `normalize` for everything that can provide us with `norm` and division by Doubles. Pretty slick, eh?
 
-## Creating Reduction-type UFuncs
+### Creating Reduction-type UFuncs
 
 Creating "reducing" UFuncs like "sum" or "mean" is a little trickier than creating `MappingUFunc`s. In particular, you should write an implementation that uses `CanTraverseValues`, which is a trait for collections that can be traversed or iterated over. It's basically like a marker that supports foreach, but it has extra methods that allow some implementations to be faster than they would be otherwise.
 
