@@ -281,7 +281,7 @@ Another thing that's nice is that we can implicit functions to automatically add
 object log extends UFunc with MappingUFunc
 ```
 
-### InPlace implementations.
+### InPlace implementations
 
 That's the basics. There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations. They work analogously.
 
@@ -369,6 +369,21 @@ object sum extends UFunc {
 ```
 
 (The actual `sum` uses the [[expand]] macro to define sum for all primitives, and it overrides visitArray for efficiency.)
+
+### Enabling UFuncs for your collection type
+
+If you want a new collection type to work with UFuncs, you need to provide a few implicits:
+
+* `CanMapValues[From, FromElement, ToElement, To]` (for mapping UFuncs)
+* `CanZipMapValues[From, FromType, ToType, ToType]` (for supporting binary UFuncs)
+* `CanTransformValues[From, FromElement, FromElement]` (for inPlace, if your collection is mutable)
+* `CanTraverseValues[From, FromElement]` (for `sum` and its kin.)
+
+Matrix-y collections will also want to implement:
+* `CanCollapseAxis[From, Axis._0.type, ColumnType]`
+* `CanCollapseAxis[From, Axis._1.type, RowType]`
+
+These provide broadcasting and all their related goodness. 
 
 ### Super-Advanced: Abstracting over UFuncs
 
