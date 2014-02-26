@@ -1,10 +1,16 @@
 # This is out of date! UFuncs have changed substantially.
 
 A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html).
-Any function acting on a basic numeric type can be "vectorized", to a UFunc function, which can act elementwise on vectors and matrices:
+Any function acting on a basic numeric type can be "vectorized", to a UFunc function, which can act elementwise on vectors and matrices.
+
+## Using UFuncs
+
+XXX
 
 
-OK UFunc. First, let's start with the canonical way to make a UFunc. I'm going to use `log` as an example, for now.
+## Implementing UFuncs
+
+Let's start with the canonical way to make a UFunc. I'm going to use `log` as an example, for now.
 
 ```scala
 object log extends UFunc
