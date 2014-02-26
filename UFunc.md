@@ -1,23 +1,103 @@
 # This is out of date! UFuncs have changed substantially.
 
-A UFunc is a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html), though currently we only support unary functions. (Though see [[URFunc]] for some binary-type operations.) 
+A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html).
 Any function acting on a basic numeric type can be "vectorized", to a UFunc function, which can act elementwise on vectors and matrices:
+
+
+OK UFunc. First, let's start with the canonical way to make a UFunc. I'm going to use `log` as an example, for now.
+
 ```scala
-// Converting an existing function to a UFunc
-val sin_ufunc = breeze.generic.UFunc(math.sin _)
-// It is easy to create UFuncs inline
-val addone = breeze.generic.UFunc{(x : Double) => x + 1.0}
-// Example usage
-val slightlylarger = addone(DenseVector(1.0,2.0,3.0))
+object log extends UFunc
 ```
 
-UFuncs can also be used in-place on Vectors and Matrices:
+The basic idea behind a UFunc is that it's a marker for others to provide implementation via implicit parameters. Almost no functionality needs to be defined inside the object itself. UFuncs define several methods, most of which are named `apply` and those differ just in how many arguments they take. There's also `inPlace`, which I'll describe later. The simplest apply method takes 1 argument and an implicit implementation argument, and forwards the argument to the implicit.
+
 ```scala
-val v = DenseVector(1.0,2.0,3.0)
-exp.inPlace(v)
-println(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
+trait UFunc {
+  // ...
+  def apply[Arg1, Result](arg1: Arg1)(implicit impl: Impl[Arg1, Result]):Result = impl(arg1)
+  def apply[Arg1, Arg2, Result](arg1: Arg1, arg2: Arg2)(implicit impl: Impl2[Arg1, Arg2, Result]):Result = {
+    impl(arg1, arg2)
+  }
+}
 ```
 
+The Impl type looks a little scary, but it's actually not too bad. It's an alias for another trait, named `UFunc.UImpl`, defined inside the companion object to UFunc.
+
+```scala
+trait UFunc {
+  type Impl[Arg1, Result] = UFunc.UImpl[this.type, Arg1, Result]
+  // ...
+}
+
+object UFunc {
+  trait UImpl[Tag, Arg1, Result] {
+    def apply(arg1: Arg1):Result
+  }
+}
+```
+
+There are several different implementation traits, one for each arity (currently up to 3).  To define an implementation, you just need to put an implicit in scope. Anywhere that Scala will look for an implicit is fine (companion objects, etc.). One particularly convenient place to define it is inside the UFunc itself:
+
+```scala
+object log extends UFunc {
+   implicit object implDouble extends Impl[Double, Double] {
+     def apply(a: Double) = scala.math.log(a)
+   }
+}
+```
+
+Now, we can use it:
+
+```scala
+log(1.0) // == 0.0
+```
+
+One thing that's nice about this approach is that if we get a new type, we can just define a new Impl for it. For instance, in Complex's companion object, we define an implementation for the log of a Complex number.
+
+```scala
+object Complex {
+   
+    // ...
+   
+    implicit object implComplex extends log.Impl[Complex, Complex] {
+     def apply(a: Complex) = // ...
+   }
+}
+```
+
+Now, `log(Complex(1.0, 1.0))` works as well.
+
+Another thing that's nice is that we can implicit functions to automatically add operations for collections of things. There is a special class of UFuncs called "MappingUFuncs" that work elementwise over their input (e.g. sin, cos), rather than doing some kind of reduction or aggregation (e.g. sum, mean). `log` is a member of this class. MappingUFuncs automatically allow implementations for all Vector types, Arrays, Matrices, and Counters if the underlying value type has an implementation. Furthermore, all that's needed is a `CanMapValues` implicit to extend the UFunc to any new collection.
+
+```scala
+object log extends UFunc with MappingUFunc
+```
+
+That's the basics. There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations. They work analogously.
+
+The next step is thinking more about Impl2's, which are especially important since they're the basis of the operator framework. All `BinaryOp`'s are now `UFunc.UImpl2`'s. So, for instance, to enable addition between two types `A` and `B`, you define an `OpAdd.Impl2`:
+```scala
+implicit object addAandB extends OpAdd.Impl2[A, B, Result] {
+   def apply(a: A, b: B) = ???
+}
+```
+
+Now, if `A` extends `NumericOps[A]`---or if `A` has a conversion to `NumericOps[A]`---then if we say `A + B`, this implicit will be used to do the addition. To do mutating operators, you create a `OpAdd.InPlaceImpl2[A, B]` implicit instead.
+
+Finally, there's how to use UFunc Impls to create generic operations. This is the whole reason for why UFuncs work the way they do. Basically, we want to be able to generically define methods in terms of their pieces. So, for instance, it would be nice to be able to be able to define a method like `normalize` in terms of `norm` (and also division). UFuncs let us do this:
+
+```scala
+object normalize extends UFunc {
+  implicit def fromNormAndDivide[Arg](implicit normImpl: norm.Impl[Arg, Double], divImpl: OpDiv.Impl[Arg, Double, Arg]):Impl[Arg, Arg] = new Impl[Arg, Arg] {
+    def apply(a: Arg) = {
+       val normalizer = norm(a)
+       divImpl(a, normalizer) // we could instead require that Arg extend NumericOps and use /, but eh.
+    }
+}
+```
+
+With those few lines of code, we can now provide implementations of `normalize` for everything that can provide us with `norm` and division by Doubles. Pretty slick, eh?
 
 ## Provided UFuncs
 
