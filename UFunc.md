@@ -1,7 +1,62 @@
-A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html). Any function acting on a basic numeric type can be "vectorized", to a UFunc function, which can act elementwise on vectors and matrices.
+A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html). Any function acting on a basic numeric type can be "vectorized" to a UFunc function, which can act elementwise on vectors and matrices.
 
 ## Using UFuncs
 
+UFuncs conceptually can be used like an ordinary function, but they're designed to function on arbitrary data types, and to be extended to new datatypes.
+
+For example:
+```scala
+import breeze.numerics._
+
+scala> import breeze.numerics._
+import breeze.numerics._
+
+scala> log(1.0)
+res0: Double = 0.0
+
+scala> exp(1.0)
+res1: Double = 2.7182818284590455
+
+scala> import breeze.linalg._
+import breeze.linalg._
+
+scala> log(DenseVector(1.0))
+res3: breeze.linalg.DenseVector[Double] = DenseVector(0.0)
+
+scala> log(SparseVector(1.0))
+res4: breeze.linalg.SparseVector[Double] = SparseVector((0,0.0))
+
+scala> import breeze.math._
+
+scala> log(Complex.one)
+res5: breeze.math.Complex = 0.0 + 0.0i
+
+scala> log(Complex(1.0, 1.0))
+res6: breeze.math.Complex = 0.3465735902799727 + 0.7853981633974483i
+
+scala> log(DenseVector(Complex(1.0, 1.0)))
+res7: breeze.linalg.DenseVector[breeze.math.Complex] = DenseVector(0.3465735902799727 + 0.7853981633974483i)
+
+scala> sum(DenseVector.tabulate(100)(i => i))
+res8: Int = 4950
+
+scala> val mat = DenseMatrix.ones[Double](5, 5)
+mat: breeze.linalg.DenseMatrix[Double] =
+1.0  1.0  1.0  1.0  1.0
+1.0  1.0  1.0  1.0  1.0
+1.0  1.0  1.0  1.0  1.0
+1.0  1.0  1.0  1.0  1.0
+1.0  1.0  1.0  1.0  1.0
+
+scala> sum(mat)
+res9: Double = 25.0
+
+scala> sum(mat(::, * )) // sum of each column
+res10: breeze.linalg.DenseMatrix[Double] = 5.0  5.0  5.0  5.0  5.0
+
+scala> sum(mat(*, ::)) // sum of each row
+res11: breeze.linalg.DenseVector[Double] = DenseVector(5.0, 5.0, 5.0, 5.0, 5.0)
+```
 
 ## Kinds of UFuncs
 
@@ -27,13 +82,26 @@ Elementwise UFuncs usually inherit from `MappingUFunc`.
 
 ### Operator UFuncs
 
-These are UFuncs that are usually not used directly. For example, `OpAdd` is an operator UFunc, but it's usually used as `a + b`, rather than `OpAdd(a, b)`. You're free to use it that way, if you really want to.
+These are UFuncs that are usually not used directly. For example, `OpAdd` is an operator UFunc, but it's usually used as `a + b`, rather than `OpAdd(a, b)`. You're free to use it that way, if you really want to. In the next section, we list a bunch of them.
 
 ### Reduction UFuncs
 
-These are UFuncs that conceptually "accumulate" collections into a smaller result. For instance, the `sum` UFunc predictably sums all elements together. Reduction UFuncs also work with [[broadcasting]]. 
+These are UFuncs that conceptually "accumulate" collections into a smaller result. For instance, the `sum` UFunc predictably sums all elements together. Reduction UFuncs also work with [[broadcasting]]. Here are some example usages:
 
-XXX
+```scala
+val dm = DenseMatrix((1.0,2.0,3.0),
+                      (4.0,5.0,6.0))
+
+val res = dm(::, *) + DenseVector(3.0, 4.0)
+assert(res === DenseMatrix((4.0, 5.0, 6.0), (8.0, 9.0, 10.0)))
+
+res(::, *) := DenseVector(3.0, 4.0)
+assert(res === DenseMatrix((3.0, 3.0, 3.0), (4.0, 4.0, 4.0)))
+
+val m = DenseMatrix((1.0, 3.0), (4.0, 4.0))
+assert(mean(m(*, ::)) === DenseVector(2.0, 4.0))
+assert(mean(m(::, *)) === DenseMatrix((2.5, 3.5)))
+```
 
 ## Provided UFuncs
 Currently supported UFuncs are listed below.
