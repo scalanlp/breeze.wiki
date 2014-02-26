@@ -27,8 +27,10 @@ For **SBT**, Add these lines to your SBT project definition:
 ```scala
 libraryDependencies  ++= Seq(
             // other dependencies here
-            // pick and choose:
-            "org.scalanlp" % "breeze_2.10" % "0.6.1"
+            "org.scalanlp" % "breeze_2.10" % "0.7-SNAPSHOT",
+            // native libraries are not included by default. add this if you want them (as of 0.7-SNAPSHOT)
+            // native libraries greatly improve performance, but increase jar sizes.
+            "org.scalanlp" % "breeze-natives_2.10" % "0.7-SNAPSHOT"
 )
 
 resolvers ++= Seq(
