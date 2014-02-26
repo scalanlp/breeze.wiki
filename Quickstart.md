@@ -172,9 +172,9 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 | Inplace addition | ``a :+= 1.0`` | ``a += 1`` | ``a += 1`` |
 | Inplace elementwise multiplication | ``a :*= 2.0`` | ``a *= 2`` | ``a *= 2`` |
 | Vector dot product | ``a dot b`` | ``dot(a,b)`` | ``dot(a,b)`` |
-| Elementwise sum | ``a.sum`` (note ``a.sum()`` doesn't work, here or below) or sum(a)| ``sum(sum(a))`` | ``a.sum()`` |
+| Elementwise sum | ``sum(a)``| ``sum(sum(a))`` | ``a.sum()`` |
 | Elementwise max | ``a.max``| ``max(a)`` | ``a.max()`` |
-| Elementwise argmax | ``a.argmax``| ``argmax(a)`` | ``a.argmax()`` |
+| Elementwise argmax | ``argmax(a)``| ``argmax(a)`` | ``a.argmax()`` |
 | Ceiling | ``ceil(a)``| ``ceil(a)`` | ``ceil(a)`` |
 | Floor | ``floor(a)``| ``floor(a)`` | ``floor(a)`` |
 
