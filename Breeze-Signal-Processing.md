@@ -1,5 +1,6 @@
 needs `import breeze.signal._`  
-(features are new in v. 0.6)
+Note: many of these functions have extensive optional parameters in breeze. 
+See the ScalaDoc for each function for parameters and how to set them.
 
 
 ### Basic Operations
@@ -31,7 +32,8 @@ needs `import breeze.signal._`
 | Operation | Breeze | Numpy | Matlab | 
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Filter | `filter( denseVector, denseVector )` | `` | ``  |
-| (Bandpass) | `filterBP( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
-| (Bandstop) | `filterBS( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
-| (Lowpass) | `filterLP( denseVector, omega, taps = 512 )` | `` | ``  |
-| (Highpass) | `filterHP( denseVector, omega, taps = 512 )` | `` | ``  |
+| Bandpass Filter | `filterBP( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
+| Bandstop Filter | `filterBS( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
+| Lowpass Filter | `filterLP( denseVector, omega, taps = 512 )` | `` | ``  |
+| Highpass Filter | `filterHP( denseVector, omega, taps = 512 )` | `` | ``  |
+| Median Filter | `filterMedian( denseVector, windowLength )` | `` | ``  |
