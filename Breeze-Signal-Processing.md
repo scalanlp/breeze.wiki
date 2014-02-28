@@ -1,6 +1,6 @@
 needs `import breeze.signal._`  
 _Note: many of these functions have extensive optional parameters in breeze. 
-See the ScalaDoc for each function for parameters and how to set them._
+See the ScalaDoc for a description of each parameter._
 
 
 ### Basic Operations
