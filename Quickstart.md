@@ -1,4 +1,3 @@
-
 ## Using Breeze in your project:
 
 For **SBT**, Add these lines to your SBT project definition:
@@ -29,7 +28,7 @@ libraryDependencies  ++= Seq(
 
 Then run ```sbt update``` so SBT will download them from maven central.
 
-(Logging note: we use [SLF4J](http://www.slf4j.org/) for logging in Breeze, which means you can pick your own backend. By default, no logging information is emitted. You can easily add basic logging by adding the [SLF4J Simple](http://mvnrepository.com/artifact/org.slf4j/slf4j-simple/1.7.6) dependency to your `build.sbt` file.
+(Logging note: we use [SLF4J](http://www.slf4j.org/) for logging in Breeze, which means you can pick your own backend. By default, no logging information is emitted. You can easily add basic logging by adding the [SLF4J Simple](http://mvnrepository.com/artifact/org.slf4j/slf4j-simple/1.7.6) dependency to your `build.sbt` file.)
 
 ## Building Breeze
 
