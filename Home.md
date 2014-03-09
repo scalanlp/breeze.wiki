@@ -1,15 +1,16 @@
-Breeze is the new scientific computing library for Scala, supporting linear algebra, numerics, statistics, machine learning, and natural language processing. Breeze merges two formerly separate projects: ScalaNLP and Scalala. Scalala provides linear algebra and numerics, while ScalaNLP provides the rest. The Scalala portions are largely rewritten, with high performance being the priority. 
+Breeze is a scientific computing library for Scala, supporting linear algebra, numerics, optimization, signal processing, statistics and more. 
  
-# Support 
- * User Group: https://groups.google.com/forum/#!forum/scala-breeze
-
 # Documentation
  * You should probably start with [[QuickStart]].
  * For those with a Matlab or Numpy background, see the [[Breeze Linear Algebra]] quick reference.
  * [[FAQ]] 
  * A nascent [[UserGuide]] 
  * API documentation is available here: http://www.scalanlp.org/api/
- * Darren Wilkinson has written a ["brief introduction"](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/).
+ * Darren Wilkinson has written a [brief introduction](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/).
+
+# Support 
+ * [User Group](https://groups.google.com/forum/#!forum/scala-breeze)
+ * You can ask questions on [StackOverflow](http://stackoverflow.com/) using the tag [scala-breeze](http://stackoverflow.com/questions/tagged/scala-breeze)
 
 # Contributors
 
