@@ -1,23 +1,3 @@
-## Building Breeze
-
-You should not need to build Breeze yourself---instead see the next section---but in case you do, here are the steps:
-
-Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](https://github.com/sbt/sbt/).
-
-Set up sbt following their instructions, and then run sbt. The following targets are useful:
-
-*  `compile`        -- Builds the library
-*  `test`           -- Runs the unit tests
-*  `doc`            -- Builds scaladoc for the public API
-*  `publish-local`  -- Copies jars to local Ivy repository.
-*  `assembly`       -- Builds a distributable jar
-*  `console`        -- starts a scala repl
-
-**Note:** you might need more than the default amount of memory to get Breeze to build. The following environment variable is known to work well:
-
-```bash
-export SBT_OPTS="-Xmx3g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
-```
 
 ## Using Breeze in your project:
 
@@ -49,6 +29,28 @@ libraryDependencies  ++= Seq(
 
 Then run ```sbt update``` so SBT will download them from maven central.
 
+(Logging note: we use [SLF4J](http://www.slf4j.org/) for logging in Breeze, which means you can pick your own backend. By default, no logging information is emitted. You can easily add basic logging by adding the [SLF4J Simple](http://mvnrepository.com/artifact/org.slf4j/slf4j-simple/1.7.6) dependency to your `build.sbt` file.
+
+## Building Breeze
+
+You should not need to build Breeze yourself---instead see the next section---but in case you do, here are the steps:
+
+Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](https://github.com/sbt/sbt/).
+
+Set up sbt following their instructions, and then run sbt. The following targets are useful:
+
+*  `compile`        -- Builds the library
+*  `test`           -- Runs the unit tests
+*  `doc`            -- Builds scaladoc for the public API
+*  `publish-local`  -- Copies jars to local Ivy repository.
+*  `assembly`       -- Builds a distributable jar
+*  `console`        -- starts a scala repl
+
+**Note:** you might need more than the default amount of memory to get Breeze to build. The following environment variable is known to work well:
+
+```bash
+export SBT_OPTS="-Xmx3g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
+```
 # Breeze
 
 Breeze is modeled on Scalala, and so if you're familiar with it, you'll be familiar with Breeze. First,  import the linear algebra package:
