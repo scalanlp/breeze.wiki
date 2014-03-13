@@ -1,6 +1,9 @@
 Scala `breeze` constant values are taken from [The NIST Reference on Constants, Units and Uncertainty (2010)](http://physics.nist.gov/cuu/index.html), and are in SI units. Selected constants are available directly, the other NIST constants are available via database search.
+
 ##Accessing CODATA2010 constants
+
 ```import breeze.constants._```
+
 Regex versions of the function will return a Vector of a Tuple2 of the matched value names and value. (i.e. `val values: Vector[(String, Double)] = Database.value(regex)`)
 
 |             | Breeze        | Scipy  | 
