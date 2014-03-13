@@ -56,7 +56,6 @@ Regex versions of the function will return a Vector of a Tuple2 of the matched v
 | [Planck constant](http://physics.nist.gov/cgi-bin/cuu/Value?h) | `PlanckConstant` or `h` | `h` | 
 |  h bar === h/(2 Pi) | `hBar` | `hbar` | 
 | [elementary charge](http://physics.nist.gov/cgi-bin/cuu/Value?e) | `ElementaryCharge` or `e` | `e` | 
-
 | [electron mass](http://physics.nist.gov/cgi-bin/cuu/Value?me) | `ElectronMass` | `m_e` | 
 | [proton mass](http://physics.nist.gov/cgi-bin/cuu/Value?mp) | `ProtonMass` | `m_p` | 
 | [neutron mass](http://physics.nist.gov/cgi-bin/cuu/Value?mn) | `NeutronMass` | `m_n` | 
