@@ -172,16 +172,18 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 | Elementwise comparison | ``a :< b`` | ``a < b`` (gives matrix of 1/0 instead of true/false)| ``a < b`` |
 | Inplace addition | ``a :+= 1.0`` | ``a += 1`` | ``a += 1`` |
 | Inplace elementwise multiplication | ``a :*= 2.0`` | ``a *= 2`` | ``a *= 2`` |
-| Vector dot product | ``a dot b`` | ``dot(a,b)`` | ``dot(a,b)`` |
+| Vector dot product | ``a dot b``,``a.t * b``<sup>†</sup> | ``dot(a,b)`` | ``dot(a,b)`` |
 | Elementwise sum | ``sum(a)``| ``sum(sum(a))`` | ``a.sum()`` |
 | Elementwise max | ``a.max``| ``max(a)`` | ``a.max()`` |
 | Elementwise argmax | ``argmax(a)``| ``argmax(a)`` | ``a.argmax()`` |
 | Ceiling | ``ceil(a)``| ``ceil(a)`` | ``ceil(a)`` |
 | Floor | ``floor(a)``| ``floor(a)`` | ``floor(a)`` |
 
+†: new in 0.7-SNAPSHOT 
+
 ## Broadcasting
 
-Sometimes we want to apply an operation to every row or column of a matrix, as a unit. For instance, you might want to compute the mean of each row, or add a vector to every column. Adapting a matrix so that operations can be applied columnwise or rowwise is called **broadcasting**. Languages like R and numpy automatically and implicitly do broadcasting, meaning they won't stop you if you accidentally add a matrix and a vector. In Breeze, you have to signal your intent using the broadcasting operator `*`. The `*` is meant to evoke "foreach" visually. Here are some examples:
+Sometimes we want to apply an operation to every row or column of a matrix, as a unit. For instance, you might want to compute the mean of each row, or add a vector to every column. Adapting a matrix so that operations can be applied column-wise or row-wise is called **broadcasting**. Languages like R and numpy automatically and implicitly do broadcasting, meaning they won't stop you if you accidentally add a matrix and a vector. In Breeze, you have to signal your intent using the broadcasting operator `*`. The `*` is meant to evoke "foreach" visually. Here are some examples:
 
 ```scala
     val dm = DenseMatrix((1.0,2.0,3.0),
@@ -200,7 +202,7 @@ Sometimes we want to apply an operation to every row or column of a matrix, as a
 
 ## breeze.stats.distributions
 
-Breeze also provides a fairly large number of probability distributions built in. These come with access to either probability density function (for discrete distributions) or pdf functions (for continuous distributions). Many distributions also have methods for giving the mean and the variance.
+Breeze also provides a fairly large number of probability distributions. These come with access to either probability density function (for discrete distributions) or pdf functions (for continuous distributions). Many distributions also have methods for giving the mean and the variance.
 
 
 ```scala
