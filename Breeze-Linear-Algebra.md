@@ -77,10 +77,11 @@ import breeze.numerics._
 |Elementwise equals                  |`a :== b`     |`a == b` (gives matrix of 1/0 instead of true/false)  |`a == b`
 |Inplace addition                    |`a :+= 1.0`  |`a += 1`                                             |`a += 1`
 |Inplace elementwise multiplication  |`a :*= 2.0`  |`a *= 2`                                             |`a *= 2`
-|Vector dot product                  |`a dot b`    |`dot(a,b)`                                           |`dot(a,b)`
+|Vector dot product                  |`a dot b`, `a.t * b`<sup>†</sup>    |`dot(a,b)`                                           |`dot(a,b)`
 |Elementwise max                     |`max(a)`     |`max(a)`                                             |`a.max()`
 |Elementwise argmax                  |`argmax(a)`  |`[v i] = max(a); i`                                  |`a.argmax()`
 
+†: new in 0.7-SNAPSHOT
 
 ### Sum
 |Operation                                     |Breeze                                                       |Matlab            |Numpy
