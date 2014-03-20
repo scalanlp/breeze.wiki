@@ -6,15 +6,15 @@ For **SBT**, Add these lines to your SBT project definition:
 ```scala
 libraryDependencies  ++= Seq(
             // other dependencies here
-            "org.scalanlp" % "breeze_2.10" % "0.7-SNAPSHOT",
-            // native libraries are not included by default. add this if you want them (as of 0.7-SNAPSHOT)
+            "org.scalanlp" % "breeze_2.10" % "0.7",
+            // native libraries are not included by default. add this if you want them (as of 0.7)
             // native libraries greatly improve performance, but increase jar sizes.
-            "org.scalanlp" % "breeze-natives_2.10" % "0.7-SNAPSHOT"
+            "org.scalanlp" % "breeze-natives_2.10" % "0.7"
 )
 
 resolvers ++= Seq(
             // other resolvers here
-            // if you want to use snapshot builds (currently 0.7-SNAPSHOT), use this.
+            // if you want to use snapshot builds (currently 0.8-SNAPSHOT), use this.
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/releases/"
 )
@@ -22,7 +22,7 @@ resolvers ++= Seq(
 
 //snapshots:
 libraryDependencies  ++= Seq(
-            "org.scalanlp" %% "breeze" % "0.7-SNAPSHOT"
+            "org.scalanlp" %% "breeze" % "0.8-SNAPSHOT"
 )
 ```
 
@@ -65,9 +65,11 @@ scala> val x = DenseVector.zeros[Double](5)
 x: breeze.linalg.DenseVector[Double] = DenseVector(0.0, 0.0, 0.0, 0.0, 0.0)
 ```
 
-Here we make a column vector of zeros of type Double.  And there are other ways we could create the vector - such as with a literal `DenseVector(1,2,3)` or with a call to `fill` or `tabulate`. **Unlike Scalala, all Vectors are column vectors.** Row vectors are represented as matrices.
+Here we make a column vector of zeros of type Double.  And there are other ways we could create the vector - such as with a literal `DenseVector(1,2,3)` or with a call to `fill` or `tabulate`.  The vector is "dense" because it is backed by an Array[Double], but could as well have created a `SparseVector.zeros[Double](5)`, which would not allocate memory for zeros. 
 
-The vector object supports accessing and updating data elements by their index in `0` to `x.length-1`.  The vector is "dense" because it is backed by an Array[Double], but could as well have created a `SparseVector.zeros[Double](5)`, which would not allocate memory for zeros.
+ **Unlike Scalala, all Vectors are column vectors.** Row vectors are represented as `Transpose[Vector[T]]`.
+
+The vector object supports accessing and updating data elements by their index in `0` to `x.length-1`. (Like Numpy, negative indices are supported, with the semantics that if for an index `i < 0`, `x(i) == x(x.length + i)`.
 
 ```scala
 scala> x(0)
@@ -140,9 +142,8 @@ scala> m := x
                 ^
 
 scala> m := DenseMatrix.zeros[Int](3,3)
-java.lang.IllegalArgumentException: requirement failed: Matrixs must have same number of row
+java.lang.IllegalArgumentException: requirement failed: Matrices must have same number of row
 ```
-
 
 Sub-matrices can be sliced and updated, and literal matrices can be specified using a simple tuple-based syntax. **Unlike Scalala, only range slices are supported, and only the columns (or rows for a transposed matrix) can have a Range step size different form 1.**
 
@@ -179,7 +180,7 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 | Ceiling | ``ceil(a)``| ``ceil(a)`` | ``ceil(a)`` |
 | Floor | ``floor(a)``| ``floor(a)`` | ``floor(a)`` |
 
-†: new in 0.7-SNAPSHOT 
+†: new in 0.7
 
 ## Broadcasting
 
@@ -218,7 +219,7 @@ Breeze also provides a fairly large number of probability distributions. These c
   scala> val doublePoi = for(x <- poi) yield x.toDouble; // meanAndVariance requires doubles, but Poisson samples over Ints
   doublePoi: java.lang.Object with breeze.stats.distributions.Rand[Double] = breeze.stats.distributions.Rand$$anon$2@2c98070c
 
-  scala> breeze.stats.DescriptiveStats.meanAndVariance(doublePoi.samples.take(1000));
+  scala> breeze.stats.meanAndVariance(doublePoi.samples.take(1000));
   res29: (Double, Double) = (3.018,2.9666426426426447)
 
   scala> (poi.mean,poi.variance)
@@ -270,8 +271,6 @@ res2: breeze.linalg.DenseVector[Double] = DenseVector(0.0, -6.0, -4.0)
 
 scala>  f.calculate(DenseVector(0,0))
 res3: (Double, breeze.linalg.DenseVector[Double]) = (18.0,DenseVector(-6.0, -6.0))
-
-
 ```
 
 
