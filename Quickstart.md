@@ -186,7 +186,10 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 
 Sometimes we want to apply an operation to every row or column of a matrix, as a unit. For instance, you might want to compute the mean of each row, or add a vector to every column. Adapting a matrix so that operations can be applied column-wise or row-wise is called **broadcasting**. Languages like R and numpy automatically and implicitly do broadcasting, meaning they won't stop you if you accidentally add a matrix and a vector. In Breeze, you have to signal your intent using the broadcasting operator `*`. The `*` is meant to evoke "foreach" visually. Here are some examples:
 
+
 ```scala
+    import breeze.stats.mean
+
     val dm = DenseMatrix((1.0,2.0,3.0),
                          (4.0,5.0,6.0))
 
