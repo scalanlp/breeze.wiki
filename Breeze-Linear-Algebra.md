@@ -87,8 +87,8 @@ import breeze.numerics._
 |Operation                                     |Breeze                                                       |Matlab            |Numpy
 |----------------------------------------------|-------------------------------------------------------------|------------------|---------------------
 |Elementwise sum                               |`sum(a)`                                                     |`sum(sum(a))`     | `a.sum()`
-|Sum down each column (giving a row vector)    |`sum(a, Axis._0)` or `sum(a(*, ::))`                         |`sum(a)`          |`sum(a,0)`
-|Sum across each row (giving a column vector)  |`sum(a, Axis._1)` or `sum(a(::, *))`                         |`sum(a')`         |`sum(a,1)`
+|Sum down each column (giving a row vector)    |`sum(a, Axis._0)` or `sum(a(::, *))`                         |`sum(a)`          |`sum(a,0)`
+|Sum across each row (giving a column vector)  |`sum(a, Axis._1)` or `sum(a(*, ::))`                         |`sum(a')`         |`sum(a,1)`
 |Trace (sum of diagonal elements)              |`trace(a)`                                                   |`trace(a)`        |`a.trace()`
 |Cumulative sum                                |`accumulate(a)`                                              |`cumsum(a)`       |`a.cumsum()`
 
