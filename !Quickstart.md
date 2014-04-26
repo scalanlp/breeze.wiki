@@ -1,4 +1,4 @@
-## Using Breeze
+## Installation
 ### SBT (0.10.x or later)
 
 For **SBT**, add these lines to your SBT project definition:
