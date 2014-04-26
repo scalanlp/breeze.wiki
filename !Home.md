@@ -20,7 +20,7 @@ console
 
 And let's play with Breeze!
 
-<<TODO>>
+TODO TODO TODO
 
 Ready for more? See our [[quickstart]] and [this introduction](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/)!
 
