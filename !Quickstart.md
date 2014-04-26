@@ -42,9 +42,13 @@ Maven looks like this:
 </dependency>
 ```
 
-## Building Breeze
+### Other build tools
 
-You should not need to build Breeze yourself---instead see the next section---but in case you do, here are the steps:
+http://mvnrepository.com/artifact/org.scalanlp/breeze-math_2.10/0.6.1 (as an example) is a great resource for finding other configuration examples for other build tools.
+
+### Building Breeze
+
+You should not need to build Breeze yourself -- instead see the next section -- but in case you do, here are the steps:
 
 Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](https://github.com/sbt/sbt/).
 
