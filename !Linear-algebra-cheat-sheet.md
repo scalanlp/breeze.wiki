@@ -225,10 +225,12 @@ The [error function](http://en.wikipedia.org/wiki/Error_function)...
 | inverse erfc                       |`erfcinv(a)`   |`erfcinv(a)`                |`erfcinv(a)`
 
 ### Other functions
+
 |Operation                           |Breeze       |Matlab                           |Numpy
 |------------------------------------|-------------|--------------------------------|--------------
 | logistic sigmoid                   |`sigmoid(a)`    | na                 | `expit(a)`
 | Indicator function                 |`I(a)`    | not needed                 | `where(cond, 1, 0)`
+| Polynominal evaluation             |`polyval(coef,x)` | | 
 
 ## Signal Analysis
 
