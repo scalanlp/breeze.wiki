@@ -1,34 +1,46 @@
-## Using Breeze in your project:
+## Using Breeze
+### SBT (0.10.x or later)
 
-For **SBT**, Add these lines to your SBT project definition:
-
-* For SBT versions 0.10.x or later
+For **SBT**, add these lines to your SBT project definition:
 ```scala
 libraryDependencies  ++= Seq(
             // other dependencies here
-            "org.scalanlp" % "breeze_2.10" % "0.7",
+            "org.scalanlp" % "breeze_2.10" % "0.8-SNAPSHOT",
             // native libraries are not included by default. add this if you want them (as of 0.7)
             // native libraries greatly improve performance, but increase jar sizes.
-            "org.scalanlp" % "breeze-natives_2.10" % "0.7"
+            "org.scalanlp" % "breeze-natives_2.10" % "0.8-SNAPSHOT",
 )
 
 resolvers ++= Seq(
             // other resolvers here
             // if you want to use snapshot builds (currently 0.8-SNAPSHOT), use this.
             "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
-            "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/releases/"
+            "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 )
-
 
 //snapshots:
-libraryDependencies  ++= Seq(
+libraryDependencies ++= Seq(
             "org.scalanlp" %% "breeze" % "0.8-SNAPSHOT"
 )
+
+// Scala 2.9.2 is still supported for 0.2.1, but is dropped afterwards.
+// Don't use an earlier version of 2.10, you will probably get weird compiler crashes.
+scalaVersion := "2.10.3"
 ```
 
 Then run ```sbt update``` so SBT will download them from maven central.
 
-(Logging note: we use [SLF4J](http://www.slf4j.org/) for logging in Breeze, which means you can pick your own backend. By default, no logging information is emitted. You can easily add basic logging by adding the [SLF4J Simple](http://mvnrepository.com/artifact/org.slf4j/slf4j-simple/1.7.6) dependency to your `build.sbt` file.)
+### Maven
+
+Maven looks like this:
+
+```xml
+<dependency>
+  <groupId>org.scalanlp</groupId>
+	<artifactId>breeze_2.10</artifactId>
+	<version>0.6.1</version>
+</dependency>
+```
 
 ## Building Breeze
 
@@ -50,7 +62,7 @@ Set up sbt following their instructions, and then run sbt. The following targets
 ```bash
 export SBT_OPTS="-Xmx3g -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
 ```
-# Breeze
+## Breeze
 
 Breeze is modeled on Scalala, and so if you're familiar with it, you'll be familiar with Breeze. First,  import the linear algebra package:
 
@@ -162,7 +174,7 @@ res13: breeze.linalg.DenseMatrix[Int] =
 1   2   3  4  5  
 ```
 
-## Operators
+### Operators
 
 All Tensors support a set of operators, similar to those used in Matlab or Numpy. See [[Breeze Linear Algebra]] for a list of most of the operators and various operations. Some of the basic ones are reproduced here, to give you an idea.
 
@@ -182,7 +194,7 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 
 †: new in 0.7
 
-## Broadcasting
+### Broadcasting
 
 Sometimes we want to apply an operation to every row or column of a matrix, as a unit. For instance, you might want to compute the mean of each row, or add a vector to every column. Adapting a matrix so that operations can be applied column-wise or row-wise is called **broadcasting**. Languages like R and numpy automatically and implicitly do broadcasting, meaning they won't stop you if you accidentally add a matrix and a vector. In Breeze, you have to signal your intent using the broadcasting operator `*`. The `*` is meant to evoke "foreach" visually. Here are some examples:
 
@@ -204,7 +216,7 @@ Sometimes we want to apply an operation to every row or column of a matrix, as a
     assert(mean(m(::, *)) === DenseMatrix((2.5, 3.5)))
 ```
 
-## breeze.stats.distributions
+### breeze.stats.distributions
 
 Breeze also provides a fairly large number of probability distributions. These come with access to either probability density function (for discrete distributions) or pdf functions (for continuous distributions). Many distributions also have methods for giving the mean and the variance.
 
@@ -232,7 +244,7 @@ Breeze also provides a fairly large number of probability distributions. These c
 
 TODO: exponential families
 
-## breeze.optimize
+### breeze.optimize
 
 Breeze's optimization package includes several convex optimization routines and a simple linear program solver. Convex optimization routines typically take a
 DiffFunction[T], which is a Function1 extended to have a gradientAt method, which returns the gradient at a particular point. Most routines will require
@@ -335,7 +347,7 @@ convergence check. Finally, useStochastic determines whether or not batch functi
 
 OptParams can be controlled using breeze.config.Configuration, which we described earlier.
 
-## breeze.optimize.linear
+### breeze.optimize.linear
 
 We provide a DSL for solving linear programs, along with two methods for solving them. (I recommend InteriorPoint.) This package isn't industrial strength yet by any means, but it's good for simple problems. The DSL is pretty simple:
 
@@ -361,7 +373,7 @@ We also have specialized routines for bipartite matching (KuhnMunkres and Compet
 
 
 
-# Breeze-Viz
+## Breeze-Viz
 
 **This API is highly experimental. It may change greatly. **
 
@@ -402,9 +414,9 @@ f2.saveas("image.png")
 ```
 ![two plots](http://scalanlp.org/examples/image.png)
 
-# Breeze-Core
+## Breeze-Core
 
-## Configuration
+### Configuration
 
 breeze.config.Configuration is a general mechanism for handling
 program configuration. It relies on reflection and bytecode munging
@@ -437,7 +449,7 @@ To specify the arguments, you can use command line arguments like ```--opt.batch
 
 Sequences are supported by using `--name.0 <value> --name.1 <value1>` etc.
 
-## breeze.serialization
+### breeze.serialization
 
 I'd like to outsource this package to someone else's library. This is a type-class oriented approach to writing and reading data. The idea is to provide a ReadWritable typeclass implicit for writing. For instance, DenseVector's ReadWritable instance looks like:
 
