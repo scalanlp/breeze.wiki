@@ -19,6 +19,11 @@ import breeze.linalg._
 import breeze.numerics._
 ```
 
+The `breeze.numerics` package object defines a few constants for convenience:
+
+* `Inf` and `inf`: Infinity as a Double.
+* `NaN` and `nan`: NaN as a Double.
+
 ### Creation
 
 | Operation                       | Breeze                                        | Matlab          | Numpy
