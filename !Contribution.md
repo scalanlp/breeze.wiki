@@ -1,5 +1,3 @@
-# Contributors
-
 We need your help! Here's how you can contribute:
   * Take a look at the [Issues page](https://github.com/scalanlp/breeze/issues), especially those with the #helpwanted tag. Implement any of these.
   * File bugs or feature requests. Asking questions on the mailing list is great too. If you're confused by something, it means we need to add a new feature or document an existing one better.
@@ -8,7 +6,7 @@ We need your help! Here's how you can contribute:
   * Contribute examples that use Breeze to the [Breeze Examples repository](https://github.com/dlwh/breeze-examples)
   * Tackle a bigger project! Want to make a GPU vector library? Want to rework the visualization component? We'd love to have you join us!
 
-# Project ideas (Google Summer of Code)
+## Project ideas (Google Summer of Code)
 
 Students with strong backgrounds / interests in statistics and natural language processing are encouraged to submit improvements to breeze. This list will form the basis of our participation in the next Google Summer of Code, so taking on a few of these in the meantime is an excellent way to prepare to participate.
 
@@ -26,7 +24,7 @@ You are also welcome to come up with your own project, so long as it fits with B
 
 Contact difranco or dlwh on github if you're interested and we'll discuss further.
 
-# expand macro
+## expand macro
 
 expand is a macro annotation that is used for code generation in Breeze.
 
@@ -93,10 +91,10 @@ def bar_Int = 3 + 4
 
 I should note that the declared type of an `@sequenced` parameter does not matter at all. I could have declared `op`'s type to be BLAH, and everything would have worked fine. I usually declare it to be something reasonable in code (like in the examples), as a kind of skeuomorphism. 
 
-## expand and @specialized
+### expand and @specialized
 
 As for the relationship between @expand and @specialized: They overlap but they both can coexist. @expand tries to do much less than @specialized, which is to say, expand doesn't try to make the specialized classes inherit from the non-specialized; it just does name mangling and code generation. It also (currently) only works on defs. I'll probably extend it to classes at some point.
 
-## @expand-ing arity
+### @expand-ing arity
 
 Another future direction for expand or an expand-like macro is to make it generate classes and methods for variable arity's (e.g. things like TupleN)
