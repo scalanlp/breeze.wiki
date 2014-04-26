@@ -75,3 +75,5 @@ At this stage, this is a HashMap that may have collisions, and that's okay -- we
    - can all be nativized but it's a pain.
 - Native BLAS: [jblas](http://mikiobraun.github.io/jblas/)
 - csv: [opencsv](http://opencsv.sourceforge.net/)
+
+(Logging note: we use [SLF4J](http://www.slf4j.org/) for logging in Breeze, which means you can pick your own backend. By default, no logging information is emitted. You can easily add basic logging by adding the [SLF4J Simple](http://mvnrepository.com/artifact/org.slf4j/slf4j-simple/1.7.6) dependency to your `build.sbt` file.)
