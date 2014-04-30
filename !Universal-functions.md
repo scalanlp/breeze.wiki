@@ -1,159 +1,140 @@
-A UFunc is conceptually a Universal Function that can operate on scalars, Vectors, Matrices, Counters, you name it. They're much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html). Any function acting on a basic numeric type can be "vectorized" to a UFunc function, which can act elementwise on vectors and matrices.
+An UFunc (Universal Function) is conceptually a function that can operate on scalars, vectors, matrices, counters and, with little effort, your own collection types. It's much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html).
 
-The motivation for UFuncs is to support Breeze's extensibility. If you want to add a new vector type to Breeze, you can define a few methods and get access to nearly all of the UFuncs defined in Breeze. If, on the other hand, you are adding a new numeric type that supports operations like `log`, you can define UFunc implementations for those operations and then use UFuncs on collections of your data type.
+UFuncs makes Breeze very extensible. With little effort, you can add new collection type (e.g. Vector) and reuse all builtin UFuncs. Or if you want to add a new numeric type that supports operations like `log`, you can define UFunc implementations for those operations and then use UFuncs on collections of your data type.
 
-## Using UFuncs
+All code snippets at this page assume that you have imported necessary packages:
 
-UFuncs conceptually can be used like an ordinary function, but they're designed to function on arbitrary data types, and to be extended to new datatypes.
-
-For example:
 ```scala
-import breeze.numerics._
-
-scala> import breeze.numerics._
-import breeze.numerics._
-
-scala> log(1.0)
-res0: Double = 0.0
-
-scala> exp(1.0)
-res1: Double = 2.7182818284590455
-
-scala> import breeze.linalg._
 import breeze.linalg._
+import breeze.math._
+import breeze.numerics._
+```
 
-scala> log(DenseVector(1.0))
-res3: breeze.linalg.DenseVector[Double] = DenseVector(0.0)
+There are three UFunc types: element-wise UFuncs (like `log`), operators UFuncs (e.g. `a+b`) and reduction UFuncs (like `sum`).
 
-scala> log(SparseVector(1.0))
-res4: breeze.linalg.SparseVector[Double] = SparseVector((0,0.0))
+### Elementwise UFuncs
 
-scala> import breeze.math._
+The most common UFuncs, usually inheriting from `MappingUFunc`. They usually take one scalar or collection and apply the underlying function to the scalar or elementwise to all elements in the collection:
 
-scala> log(Complex.one)
-res5: breeze.math.Complex = 0.0 + 0.0i
+```scala
+scala> log(1.0)
+Double = 0.0
 
 scala> log(Complex(1.0, 1.0))
-res6: breeze.math.Complex = 0.3465735902799727 + 0.7853981633974483i
+breeze.math.Complex = 0.3465735902799727 + 0.7853981633974483i
 
-scala> log(DenseVector(Complex(1.0, 1.0)))
-res7: breeze.linalg.DenseVector[breeze.math.Complex] = DenseVector(0.3465735902799727 + 0.7853981633974483i)
+scala> log(Array(1.0, 2.0))
+Array[Double] = Array(0.0, 0.6931471805599453)
 
-scala> sum(DenseVector.tabulate(100)(i => i))
-res8: Int = 4950
-
-scala> val mat = DenseMatrix.ones[Double](5, 5)
-mat: breeze.linalg.DenseMatrix[Double] =
-1.0  1.0  1.0  1.0  1.0
-1.0  1.0  1.0  1.0  1.0
-1.0  1.0  1.0  1.0  1.0
-1.0  1.0  1.0  1.0  1.0
-1.0  1.0  1.0  1.0  1.0
-
-scala> sum(mat)
-res9: Double = 25.0
-
-scala> sum(mat(::, * )) // sum of each column
-res10: breeze.linalg.DenseMatrix[Double] = 5.0  5.0  5.0  5.0  5.0
-
-scala> sum(mat(*, ::)) // sum of each row
-res11: breeze.linalg.DenseVector[Double] = DenseVector(5.0, 5.0, 5.0, 5.0, 5.0)
+scala> log(DenseMatrix((1.0, 2.0), (3.0, 4.0)))
+breeze.linalg.DenseMatrix[Double] =
+0.0                 0.6931471805599453
+1.0986122886681098  1.3862943611198906
 ```
-
-Most of UFuncs are defined in `breeze.linalg` module as well as `breeze.numerics`.
-
-## Kinds of UFuncs
-
-There are (basically) three kinds of UFunc: Elementwise, Operator, and Reduction. They all are called "UFunc" but they do conceptually different things. We describe each in turn.
-
-### Elementwise UFunc
-
-The first kind of UFunc--elementwise UFuncs--is the most common. These are usually UFuncs that take one argument, and produce a result that is the result of applying the underlying function elementwise to all elements in the collection. For example:
-
-```scala
-import breeze.numerics._
-
-log(1.0)
-
-log(DenseVector(1.0, 2.0))
-
-log(Array(1.0, 2.0))
-
-log(DenseMatrix((1.0, 2.0))
-```
-
-Elementwise UFuncs usually inherit from `MappingUFunc`.
 
 ### Operator UFuncs
 
-These are UFuncs that are usually not used directly. For example, `OpAdd` is an operator UFunc, but it's usually used as `a + b`, rather than `OpAdd(a, b)`. You're free to use it that way, if you really want to. In the next section, we list a bunch of them.
+These are UFuncs that are usually not used directly. For example, `OpAdd` is an operator UFunc, but it's usually used as `a + b`, rather than `OpAdd(a, b)`.
+
+```scala
+scala> val a = DenseVector(1.0, 2.0)
+
+scala> val b = DenseVector(3.0, 4.0)
+
+scala> a + b // binary operator
+breeze.linalg.DenseVector[Double] = DenseVector(4.0, 6.0)
+
+scala> operators.OpAdd(a, b)
+breeze.linalg.DenseVector[Double] = DenseVector(4.0, 6.0)
+
+scala> -a // unary operator
+breeze.linalg.DenseVector[Double] = DenseVector(-1.0, -2.0)
+
+scala> operators.OpNeg(a)
+breeze.linalg.DenseVector[Double] = DenseVector(-1.0, -2.0)
+```
 
 ### Reduction UFuncs
 
-These are UFuncs that conceptually "accumulate" collections into a smaller result. For instance, the `sum` UFunc predictably sums all elements together. Reduction UFuncs also work with [[broadcasting]]. Here are some example usages:
+These are UFuncs that conceptually "accumulate" collections into a smaller result. For instance, the `sum` UFunc predictably sums all elements together. Reduction UFuncs also work with [[broadcasting]].
 
-```scala
-val dm = DenseMatrix((1.0,2.0,3.0),
-                      (4.0,5.0,6.0))
+```
+scala> val mat = DenseMatrix((1.0, 2.0, 3.0),
+                             (4.0, 5.0, 6.0))
 
-val res = dm(::, *) + DenseVector(3.0, 4.0)
-assert(res === DenseMatrix((4.0, 5.0, 6.0), (8.0, 9.0, 10.0)))
+scala> sum(mat)
+Double = 21.0
 
-res(::, *) := DenseVector(3.0, 4.0)
-assert(res === DenseMatrix((3.0, 3.0, 3.0), (4.0, 4.0, 4.0)))
+scala> sum(mat(::, *)) // sum of each column
+breeze.linalg.DenseMatrix[Double] = 5.0 7.0 9.0
 
-val m = DenseMatrix((1.0, 3.0), (4.0, 4.0))
-assert(mean(m(*, ::)) === DenseVector(2.0, 4.0))
-assert(mean(m(::, *)) === DenseMatrix((2.5, 3.5)))
+scala> mat(*, ::) + DenseVector(10.0, 20.0, 30.0)
+breeze.linalg.DenseMatrix[Double] =
+11.0  22.0  33.0
+14.0  25.0  36.0
+
+scala> val mat = DenseMatrix.ones[Double](3, 3)
+breeze.linalg.DenseMatrix[Double] =
+1.0  1.0  1.0
+1.0  1.0  1.0
+1.0  1.0  1.0
+
+scala> mat(::, *) := DenseVector(10.0, 20.0)
+
+scala> mat
+breeze.linalg.DenseMatrix[Double] =
+10.0  10.0  10.0
+20.0  20.0  20.0
 ```
 
 ## Provided UFuncs
-Currently supported UFuncs are listed below.
 
 ### Elementwise UFuncs
- All of these live in the breeze.numerics package object.
+
+All of these live in the breeze.numerics package object.
+
 * Functions from scala.math:
-  * `exp`: Returns e^x
+
+  * `exp`: Returns `e^x`.
   * `log`: Returns the natural logarithm of x.
-  * `log1p`: Returns the natural logarithm of 1 + x. This is more accurate than log(1 + x) for x < 1.
+  * `log1p`: Returns `log(1 + x)`. This is more accurate than explicit `log(1 + x)` for x < 1.
   * `sqrt`: Square root.
-  * `sin`: Trigonometric sine in radians.
-  * `cos`: Trigonometric cosine in radians.
-  * `tan`: Trigonometric tangent in radians.
-  * `asin`: Trigonometric inverse sine from radians.
-  * `acos`: Trigonometric inverse cosine from radians.
-  * `atan`: Trigonometric inverse tangent from radians.
-  * `sinh`
-  * `cosh`
-  * `tanh`
-  * `asinh`
-  * `acosh`
-  * `atanh`
+  * `sin`, `cos`, `tan`, `asin`, `acos`, `atan`: Trigonometric functions using radians.
+  * `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`: Hyperbolic functions using radians.
   * `toDegrees`: Converts radians to degrees.
   * `toRadians`: Converts degrees to radians.
   * `floor`: Rounds numbers to the next lowest integer.
   * `ceil`: Rounds numbers to the next highest integer.
   * `round`: Rounds numbers.
   * `rint`: Rounds numbers and returns a Double.
-  * `signum`: Returns the sign of the value(s) as ±1, ±0, or NaN.
-  * `abs`: Returns the absolute value of the argument(s).
-  * `isOdd`
-  * `isEven`
+  * `signum`: Returns the sign of the value(s) as ±1, ±0 or NaN.
+  * `abs`: Returns the absolute value of the argument.
+  * `isOdd`: Returns true if the argument is equal to 1 modulo 2.
+  * `isEven`: Returns true if the number is divisible by two.
+
 * Gamma function:
+
   * `lgamma`: The natural logarithm of [the Gamma function](http://en.wikipedia.org/wiki/Gamma_function), which is the natural generalization of factorial to all real numbers.
   * `lgamma(a: Double, x: Double)`: returns the log of the [Incomplete Gamma Function](http://en.wikipedia.org/wiki/Incomplete_gamma_function).
   * `digamma`: the first derivative of `lgamma`. `exp(digamma(x)) ≈ x - .5` for `x > 10`.
   * `trigamma`: the second derivative of `lgamma`
   * `gammp(a: Double, x: Double)`: returns the [lower regularized incomplete gamma function](http://en.wikipedia.org/wiki/Incomplete_gamma_function#Regularized_Gamma_functions_and_Poisson_random_variables]
+
 * [Error function](http://en.wikipedia.org/wiki/Error_function) and variants, commonly used as the CDF of the [[Gaussian distribution|Gaussian]].
-  * `erf`: [the error function](http://en.wikipedia.org/wiki/Error_function)
-  * `erfi`: the imaginary error function with real arguments.`erfi(x) = -i erf(i * x)`
-  * `erc`: 1-erf
-  * `erfc`: 1-erf
+
+  * `erf`: [the error function](http://en.wikipedia.org/wiki/Error_function).
+  * `erfi`: The imaginary error function with real arguments. `erfi(x) = -i erf(i * x)`.
+  * `erfc`: Equals `1 - erf`.
+  * `erfinv`: Returns the inverse `erf`.
+  * `erfcinv`: Returns the inverse `erfc`.
+
 * Bessel function:
-  * `i0`: [the modified Bessel function of the first kind](http://en.wikipedia.org/wiki/Bessel_function#Modified_Bessel_functions_:_I.CE.B1.2C_K.CE.B1) with parameter α = 0. 
-  * `i1`: [the modified Bessel function of the first kind](http://en.wikipedia.org/wiki/Bessel_function#Modified_Bessel_functions_:_I.CE.B1.2C_K.CE.B1) with parameter α = 1. 
+
+  * `Bessel.i0`: [the modified Bessel function of the first kind](http://en.wikipedia.org/wiki/Bessel_function#Modified_Bessel_functions_:_I.CE.B1.2C_K.CE.B1) with parameter α = 0.
+  * `Bessel.i1`: [the modified Bessel function of the first kind](http://en.wikipedia.org/wiki/Bessel_function#Modified_Bessel_functions_:_I.CE.B1.2C_K.CE.B1) with parameter α = 1.
+
 * Special and utility functions:
+
   * `sigmoid`: the sigmoid function from logistic regression/neural nets. `1/(1+exp(-x))`
   * `I`: the indicator function (1.0 if true, 0.0 if false)
   * `logI`: the log of the indicator function `logI(true) == 0.0`, `logI(false) == -inf`
@@ -161,65 +142,70 @@ Currently supported UFuncs are listed below.
 
 ### Operator UFuncs
 
-These are UFuncs that are usually called using infix or prefix syntax, which is listed with them.
+These are UFuncs that are usually called using infix or prefix syntax, which is listed with them. Some of these functions support in-place version, i.e. you can write `a :+= b` instead of `a := a + b`.
 
-#### Basic arithmetic
+*  Basic arithmetic
 
-* `OpAdd`: `a + b`
-* `OpSub`: `a - b`
-* `OpMulScalar`: `a :* b`
-* `OpMulMatrix`: `a * b`
-* `OpDiv`: `a :/ b`
-* `OpSolveMatrixBy`: `a \ b`
-* `OpMod`: `a :% b`
-* `OpPow`: `a :^ b`
-* `OpMulInner`: `a dot b`
-* `OpNeg`: `-a`
+  * `OpAdd`: `a + b`, `a :+= b`
+  * `OpSub`: `a - b`, `a :-= b`
+  * `OpMulScalar`: `a :* b`, `a :*= b`
+  * `OpMulMatrix`: `a * b`
+  * `OpDiv`: `a :/ b`, `a :/= b`
+  * `OpSolveMatrixBy`: `a \ b`
+  * `OpMod`: `a :% b`, `a :%= b`
+  * `OpPow`: `a :^ b`, `a :^= b`
+  * `OpMulInner`: `a dot b`
+  * `OpNeg`: `-a`
 
-#### Equality and Comparison
+* Equality and Comparison
 
-* `OpEq`: `a :== b`
-* `OpNe`: `a :!= b`
-* `OpLT`: `a :< b`
-* `OpLTE`: `a :<= b`
-* `OpGT`: `a :> b`
-* `OpGTE`: `a :>= b`
+  * `OpEq`: `a :== b`
+  * `OpNe`: `a :!= b`
+  * `OpLT`: `a :< b`
+  * `OpLTE`: `a :<= b`
+  * `OpGT`: `a :> b`
+  * `OpGTE`: `a :>= b`
 
-#### Boolean Operations
+* Boolean Operations
 
-* `OpAnd`: `a :& b`
-* `OpOr`: `a :| b`
-* `OpXor`: `a :^^ b`
-* `OpNot`: `!a`
+  * `OpAnd`: `a :& b`
+  * `OpOr`: `a :| b`
+  * `OpXor`: `a :^^ b`
+  * `OpNot`: `!a`
 
-## Reduction UFuncs
+* Assignment Operations
 
-* `sum`
-* `product`
-* `mean`
-* `variance`
-* `stddev`
-* `meanAndVariance`
-* `softmax`
-* `any`: returns true if any element is non-zero
-* `all`: returns true if all elements are non-zero
-* `min`
-* `max`: fast implementation max. For performance critical loops where `arr.max` is too slow.
-* `argmin`
-* `argmax`
-* `normalize`
+  * `OpSet`: `A := B`
 
-### Linear Algebra UFuncs
+### Reduction UFuncs
 
-Most linear algebra methods are also UFuncs, mostly so that we can provide different implementations for sparse vs. dense matrices.
+* Basic UFuncs:
 
-* `eig`
-* `svd`
-* `det`
-* `trace`
-* `LU`
-* `logdet`
-* `inv`
+  * `sum`: Returns `a(1) + ... + a(n)`.
+  * `product`: Returns `a(1) * ... * a(n)`.
+  * `softmax`: TODO.
+  * `any`: Returns true if any element is non-zero.
+  * `all`: Returns true if all elements are non-zero.
+  * `min`, `max`: Fast implementation for performance critical loops where `arr.max`/`arr.min` is too slow.
+  * `argmin`, `argmax`: Returns the index (key) of the minimum/maximum element.
+  * `normalize`: Normalizes the argument such that its norm is 1.0. Returns value if value's norm is 0.
+
+* Linear algebra UFuncs:
+
+  * `det`: Returns [the determinant](http://en.wikipedia.org/wiki/Determinant) of the given real matrix.
+  * `eig`: Returns triple: vector of real and imaginary parts of [the eigenvalues](http://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors) as well as matrix of [the corresponding eigenvalues](http://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors).
+  * `inv`: Returns the inverse of a given real matrix. Raises `MatrixSingularException` when the matrix is not invertible.
+  * `logdet`: Computes the log of [the determinant](http://en.wikipedia.org/wiki/Determinant) of the given real matrix and returns a pair consisting of determinant sign (1.0 or -1.0) and the computed logarithm.
+  * `LU`: Computes the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of the given real M-by-N matrix `X` such that `X = P * L * U` where `P` is a permutation matrix (row exchanges). Returns a tuple consisting of a matrix `A` and an integer array `P`. The upper triangular portion of `A` resembles `U` whereas the lower one resembles `L`. The diagonal elements are all `1`. For `0 <= i < M`, each element `P(i)` denotes whether row `i` of the matrix `X` was exchanged with row `P(i-1)` during computation
+  * `svd`: Computes [singular value decomposition](http://en.wikipedia.org/wiki/Singular_value_decomposition) of given M-by-N matrix and returns an M-by-M matrix `U`, a vector of singular values, and a N-by-N matrix `V'`.
+  * `trace`: Returns sum of diagonal elements.
+
+* Statistical UFuncs (you have to import `breeze.stats._`!):
+
+  * `mean`: Returns arithmetic mean (sum divided by number of elements)
+  * `variance`: Returns [variance](http://en.wikipedia.org/wiki/Variance)
+  * `stddev`: Returns [standard deviation](http://en.wikipedia.org/wiki/Standard_deviation), i.e. square root of variance
+  * `meanAndVariance`: Returns an object with `mean`, `variance` and `count` fields. The last field is the number of elements.
 
 ## Implementing UFuncs
 
@@ -276,9 +262,9 @@ One thing that's nice about this approach is that if we get a new type, we can j
 
 ```scala
 object Complex {
-   
+
     // ...
-   
+
     implicit object implComplex extends log.Impl[Complex, Complex] {
      def apply(a: Complex) = // ...
    }
@@ -352,13 +338,13 @@ The `traverse` method takes a `CanTraverseValues.ValuesVisitor[A]`, which is lik
         i += 1
       }
     }
-    
+
     // visit numZero values that all have value zeroValue
     def zeros(numZero: Int, zeroValue: A)
   }
 ```
 
-All you have to define is `visit` and `zero`. However, if you want your UFunc to be as fast as possible, you can override `visitArray`. 
+All you have to define is `visit` and `zero`. However, if you want your UFunc to be as fast as possible, you can override `visitArray`.
 
 OK, let's say we're implementing `sum`. That might look like this:
 
@@ -395,7 +381,7 @@ Matrix-y collections will also want to implement:
 * `CanCollapseAxis[From, Axis._0.type, ColumnType]`
 * `CanCollapseAxis[From, Axis._1.type, RowType]`
 
-These provide broadcasting and all their related goodness. 
+These provide broadcasting and all their related goodness.
 
 ### Super-Advanced: Abstracting over UFuncs
 
