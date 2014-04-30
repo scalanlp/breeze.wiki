@@ -91,9 +91,9 @@ breeze.linalg.DenseMatrix[Double] =
 
 ### Elementwise UFuncs
 
-All of these live in the breeze.numerics package object.
+All of these live in the `breeze.numerics` package object.
 
-* Functions from scala.math:
+* Functions from `scala.math`:
 
   * `exp`: Returns `e^x`.
   * `log`: Returns the natural logarithm of x.
@@ -118,7 +118,7 @@ All of these live in the breeze.numerics package object.
   * `lgamma(a: Double, x: Double)`: returns the log of the [Incomplete Gamma Function](http://en.wikipedia.org/wiki/Incomplete_gamma_function).
   * `digamma`: the first derivative of `lgamma`. `exp(digamma(x)) ≈ x - .5` for `x > 10`.
   * `trigamma`: the second derivative of `lgamma`
-  * `gammp(a: Double, x: Double)`: returns the [lower regularized incomplete gamma function](http://en.wikipedia.org/wiki/Incomplete_gamma_function#Regularized_Gamma_functions_and_Poisson_random_variables]
+  * `gammp(a: Double, x: Double)`: returns the [lower regularized incomplete gamma function](http://en.wikipedia.org/wiki/Incomplete_gamma_function#Regularized_Gamma_functions_and_Poisson_random_variables)
 
 * [Error function](http://en.wikipedia.org/wiki/Error_function) and variants, commonly used as the CDF of the [[Gaussian distribution|Gaussian]].
 
