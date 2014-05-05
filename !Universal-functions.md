@@ -146,7 +146,9 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 `A := B` is an "assignment" operator named `OpSet`. It alters `A` in such way that it's the same as `B`. Note, that this is not an usual assignment (`=`) so `A` still points to the same object. Only the content of `A` is mutually altered.
 
-`:` at the beginning of an operator means that the operation is elementwise. For example, `:*` is elementwise multiplication, like Matlab's `.*`.
+`:` at the beginning of an operator means that the operation is elementwise. For example, `:*` is elementwise multiplication, like Matlab's `.*`. 
+
+Not all operators are defined for all Tensors, or for all value types. (Some reasonable things are missing. We are adding them as necessary.) Undefined operators is a compile time, not runtime, error.
 
 #### Basic Arithmetic
 
