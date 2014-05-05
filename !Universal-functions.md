@@ -150,13 +150,13 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 | name              | example                 | in-place use          |
 |:-----------------:|:-----------------------:|:---------------------:|
-| `OpAdd`           | `a + b`                 | `a :+= b`             |
-| `OpSub`           | `a - b`                 | `a :-= b`             |
+| `OpAdd`           | `a + b`, `a :+ b`       | `a += b`, `a :+= b`   |
+| `OpSub`           | `a - b`, `a :- b`       | `a -= b`, `a :-= b`   |
+| `OpMulMatrix`     | `a * b`                 | `a *= b`              |
 | `OpMulScalar`     | `a :* b`                | `a :*= b`             |
-| `OpMulMatrix`     | `a * b`                 | -                     |
-| `OpDiv`           | `a :/ b`                | `a :/= b`             |
+| `OpDiv`           | `a / b`, `a :/ b`       | `a /= b`, `a :/= b`   |
 | `OpSolveMatrixBy` | `a \ b`                 | -                     |
-| `OpMod`           | `a :% b`                | `a :%= b`             |
+| `OpMod`           | `a % b`, `a :% b`       | `a %= b`, `a :%= b    |
 | `OpPow`           | `a :^ b`                | `a :^= b`             |
 | `OpMulInner`      | `a dot b`               | -                     |
 | `OpNeg`           | `-a`                    | -                     |  
@@ -169,9 +169,12 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 #### Boolean Operations
 
-| `OpAnd`  | `OpOr`                   | `OpXor`   | `OpNot` |
-|:--------:|:------------------------:|:---------:|:-------:|
-| `a :& b` | <code>a :&#124; b</code> | `a :^^ b` | `!a`    |
+| `OpAnd`   | `OpOr`                    | `OpXor`    | `OpNot` |
+|:---------:|:-------------------------:|:----------:|:-------:|
+| `a & b`   | <code>a &#124; b</code>   | `a ^^ b`   | `!a`    |
+| `a :& b`  | <code>a :&#124; b</code>  | `a :^^ b`  |         |
+| `a &= b`  | <code>a &#124;= b</code>  | `a ^^= b`  |         |
+| `a :&= b` | <code>a :&#124;= b</code> | `a :^^= b` |         |
 
 ### Reduction UFuncs
 
