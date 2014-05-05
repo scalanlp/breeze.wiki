@@ -275,15 +275,15 @@ Another thing that's nice is that we can implicit functions to automatically add
 object log extends UFunc with MappingUFunc
 ```
 
-### InPlace implementations
+There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations and they work analogously:
 
-That's the basics. There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations. They work analogously.
+```scala
+TODO
+```
 
-TODO expand a little
+### Operators
 
-### Operators and 2-Place Impls.
-
-The next step is thinking more about Impl2's, which are especially important since they're the basis of the operator framework. All `BinaryOp`'s are now `UFunc.UImpl2`'s. So, for instance, to enable addition between two types `A` and `B`, you define an `OpAdd.Impl2`:
+The next step is thinking more about operators. For instance, to enable addition between two types `A` and `B`, you define an `OpAdd.Impl2`:
 
 ```scala
 implicit object addAandB extends OpAdd.Impl2[A, B, Result] {
@@ -294,9 +294,11 @@ implicit object addAandB extends OpAdd.Impl2[A, B, Result] {
 Now, if `A` extends `NumericOps[A]`---or if `A` has a conversion to `NumericOps[A]`---then if we say `A + B`, this implicit will be used to do the addition. To do mutating operators, you create a `OpAdd.InPlaceImpl2[A, B]` implicit instead:
 ```scala
 implicit object addAandB extends OpAdd.InPlaceImpl2[A, B] {
-   def apply(a: A, b: B) { ... }
+   def apply(a: A, b: B) { ... /* alter a */ }
 }
 ```
+
+Note that if you want to support unary operators, you need to implement `Impl1` instead of `Impl2`.
 
 ### Creating Reduction-type UFuncs
 
