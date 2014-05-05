@@ -146,7 +146,6 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 *  Basic arithmetic
 
-| ----------------- | ----------------------- | --------------------- |
 | name              | example                 | in-place use          |
 |:-----------------:|:-----------------------:|:---------------------:|
 | `OpAdd`           | `a + b`                 | `a :+= b`             |
