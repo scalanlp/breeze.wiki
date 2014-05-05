@@ -24,6 +24,32 @@ You are also welcome to come up with your own project, so long as it fits with B
 
 Contact difranco or dlwh on github if you're interested and we'll discuss further.
 
+## Contributors
+
+(c) David Hall, 2009 -
+
+Portions (c) Daniel Ramage, 2009 - 2011
+
+* Jason Zaugg (@retronym)
+* Alexander Lehmann (@afwlehmann)
+* Jonathan Merritt (@lancelet)
+* Keith Stevens (@fozziethebeat)
+* Jason Baldridge (@jasonbaldridge)
+* Timothy Hunter (@tjhunter)
+* Dave DeCaprio (@DaveDeCaprio)
+* Daniel Duckworth (@duckworthd)
+* Eric Christiansen (@emchristiansen)
+* Marc Millstone (@splittingfield)
+* Mérő László (@laci37)
+* Alexey Noskov (@alno)
+* Devon Bryant (@devonbryant)
+* Kentaroh Takagaki (@ktakagaki)
+* Sam Halliday (@fommil)
+* Chris Stucchio (@stucchio)
+* Xiangrui Meng (@mengxr)
+
+and others (contact [David Hall](https://github.com/dlwh) if you've contributed code and aren't listed).
+
 ## expand macro
 
 expand is a macro annotation that is used for code generation in Breeze.
