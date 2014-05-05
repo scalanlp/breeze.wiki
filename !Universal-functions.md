@@ -172,8 +172,8 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 * Boolean Operations
 
-| -------- | -------- | --------- | ------- |
 | `OpAnd`  | `OpOr`   | `OpXor`   | `OpNot` |
+|:--------:|:--------:|:---------:|:-------:|
 | `a :& b` | `a :| b` | `a :^^ b` | `!a`    |
 
   * `OpAnd`: `a :& b`
