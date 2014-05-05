@@ -146,7 +146,7 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 `A := B` is an "assignment" operator named `OpSet`. It alters `A` in such way that it's the same as `B`. Note, that this is not an usual assignment (`=`) so `A` still points to the same object. Only the content of `A` is mutually altered.
 
-#### Basic arithmetic
+#### Basic Arithmetic
 
 | name              | example                 | in-place usage        |
 |:-----------------:|:-----------------------:|:---------------------:|
@@ -161,7 +161,7 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 | `OpMulInner`      | `a dot b`               | -                     |
 | `OpNeg`           | `-a`                    | -                     |  
 
-#### Equality and Comparison
+#### Element-wise Equality and Comparison
 
 | `OpEq`    | `OpNe`    | `OpLT`   | `OpLTE`   | `OpGT`   | `OpGTE`   |
 |:---------:|:---------:|:--------:|:---------:|:--------:|:---------:|
