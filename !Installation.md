@@ -69,11 +69,11 @@ http://mvnrepository.com/artifact/org.scalanlp/breeze-math_2.10/0.6.1 (as an exa
 
 ## Building Breeze
 
-You should not need to build Breeze yourself -- instead see the next section -- but in case you do, here are the steps:
+You should not need to build Breeze yourself but in the case you do, here are the steps:
 
 Breeze is [hosted on github](https://github.com/scalanlp/breeze) and is built with [sbt](https://github.com/sbt/sbt/).
 
-Set up sbt following their instructions, and then run sbt. The following targets are useful:
+Set up `sbt` following their instructions, and then run `sbt`. The following targets are useful:
 
 *  `compile`        -- Builds the library
 *  `test`           -- Runs the unit tests
