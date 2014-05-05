@@ -153,33 +153,25 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 | `OpAdd`           | `a + b`                 | `a :+= b`             |
 | `OpSub`           | `a - b`                 | `a :-= b`             |
 | `OpMulScalar`     | `a :* b`                | `a :*= b`             |
-| `OpMulMatrix`     | `a * b`                 |                       |
+| `OpMulMatrix`     | `a * b`                 | -                     |
 | `OpDiv`           | `a :/ b`                | `a :/= b`             |
-| `OpSolveMatrixBy` | `a \ b`                 |                       |
+| `OpSolveMatrixBy` | `a \ b`                 | -                     |
 | `OpMod`           | `a :% b`                | `a :%= b`             |
 | `OpPow`           | `a :^ b`                | `a :^= b`             |
-| `OpMulInner`      | `a dot b`               |                       |
-| `OpNeg`           | `-a`                    |                       |  
+| `OpMulInner`      | `a dot b`               | -                     |
+| `OpNeg`           | `-a`                    | -                     |  
 
 * Equality and Comparison
 
-  * `OpEq`: `a :== b`
-  * `OpNe`: `a :!= b`
-  * `OpLT`: `a :< b`
-  * `OpLTE`: `a :<= b`
-  * `OpGT`: `a :> b`
-  * `OpGTE`: `a :>= b`
+| `OpEq`    | `OpNe`    | `OpLT`   | `OpLTE`   | `OpGT`   | `OpGTE`   |
+|:---------:|:---------:|:--------:|:---------:|:--------:|:---------:|
+| `a :== b` | `a :!= b` | `a :< b` | `a :<= b` | `a :> b` | `a :>= b` |
 
 * Boolean Operations
 
-| `OpAnd`  | `OpOr`        | `OpXor`   | `OpNot` |
-|:--------:|:-------------:|:---------:|:-------:|
+| `OpAnd`  | `OpOr`                   | `OpXor`   | `OpNot` |
+|:--------:|:------------------------:|:---------:|:-------:|
 | `a :& b` | <code>a :&#124; b</code> | `a :^^ b` | `!a`    |
-
-  * `OpAnd`: `a :& b`
-  * `OpOr`: `a :| b`
-  * `OpXor`: `a :^^ b`
-  * `OpNot`: `!a`
 
 ### Reduction UFuncs
 
