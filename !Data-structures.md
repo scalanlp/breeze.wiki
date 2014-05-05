@@ -156,7 +156,7 @@ Tensors have a lot of methods defined on them, mostly from their parent traits [
 
 Tensors are a lot like a scala `Map[K, V]` that support numeric operations. One important way they differ is that there is no automatic `foreach` or `map` method. Instead, you must explicitly ask for `tensor.keys`, `tensor.values`, or `tensor.pairs` to iterate through the keys, values, and pairs respectively.
 
-Below is an overview of the methods and what they mean. Here, `t` and `t2' are Tensors, `k` is a key type, `v` is a scalar value type, and `u` is either a Tensor or a scalar value type.
+Below is an overview of the methods and what they mean. Here, `t` and `t2` are Tensors, `k` is a key type, `v` is a scalar value type, and `u` is either a Tensor or a scalar value type.
 
 ### Accessing and Iterating
 
