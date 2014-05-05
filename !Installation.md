@@ -12,9 +12,9 @@ console
 
 That's all! Now, you can go to [quickstart](TODO) or read the instruction for recommended installation way:
 
-## Recommended installation (using SBT 0.10.x or later)
+## Recommended installation
 
-For **SBT**, add these lines to your SBT project definition:
+We assume, that you have installed `SBT` 0.10.x or later. Add these lines to your SBT project definition:
 
 ```scala
 libraryDependencies  ++= Seq(
