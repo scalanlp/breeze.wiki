@@ -1,4 +1,4 @@
-## Fast installation (SBT 0.10.x or later)
+## Fast installation
 
 If you want to only feel Breeze and give it a chance and you don't want to bother with installation, run `sbt`, configure a new project and run interactive console:
 
@@ -14,13 +14,7 @@ console
 
 That's all! Now, you can go to [quickstart](TODO).
 
-If you want to get the trunk version instead of the latest release, add the following code before last line (`console`):
-
-```scala
-set libraryDependencies += "org.scalanlp" %% "breeze" % "0.8-SNAPSHOT"
-```
-
-## SBT (0.10.x or later)
+## Installation using SBT 0.10.x or later (recommended)
 
 For **SBT**, add these lines to your SBT project definition:
 ```scala
@@ -39,7 +33,7 @@ resolvers ++= Seq(
             "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 )
 
-//snapshots:
+// add these lines to get the snaphost instead of the latest release
 libraryDependencies ++= Seq(
             "org.scalanlp" %% "breeze" % "0.8-SNAPSHOT"
 )
@@ -49,7 +43,7 @@ libraryDependencies ++= Seq(
 scalaVersion := "2.10.3"
 ```
 
-Then run ```sbt update``` so SBT will download them from maven central.
+Then run `sbt update` so SBT will download them from maven central.
 
 ## Maven
 
