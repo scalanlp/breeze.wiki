@@ -174,7 +174,7 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 | `OpAnd`  | `OpOr`        | `OpXor`   | `OpNot` |
 |:--------:|:-------------:|:---------:|:-------:|
-| `a :& b` | `a :&#124; b` | `a :^^ b` | `!a`    |
+| `a :& b` | <code>a :&#124; b</code> | `a :^^ b` | `!a`    |
 
   * `OpAnd`: `a :& b`
   * `OpOr`: `a :| b`
