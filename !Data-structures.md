@@ -2,6 +2,59 @@ Breeze has three basic kinds of data structures: vectors, matrices and counters.
 
 Most of the time you will need only [DenseVector](TODO) and [DenseMatrix](TODO).
 
+## Tensor Methods
+
+Tensors have a lot of methods defined on them, mostly from their parent traits [[NumericOps]] and [[QuasiTensor]]. The former defines [[operators]] that you use for adding, multiplication, etc. The latter defines operations relevant to selecting elements from the tensor.
+
+Tensors are a lot like a scala `Map[K, V]` that support numeric operations. One important way they differ is that there is no automatic `foreach` or `map` method. Instead, you must explicitly ask for `tensor.keys`, `tensor.values`, or `tensor.pairs` to iterate through the keys, values, and pairs respectively.
+
+Below is an overview of the methods and what they mean. Here, `t` and `t2` are Tensors, `k` is a key type, `v` is a scalar value type, and `u` is either a Tensor or a scalar value type.
+
+### Accessing and Iterating
+
+|Method| Meaning |
+|:----:|:--------|
+| `t(k)` | returns the value associated with `k` |
+| `t(k) = v` | sets the index `k`'s value to `v`.
+| `t.size` | returns the logical size of the tensor.
+| `t.activeSize` | returns the number of elements that have storage allocated in this tensor.
+| `t.keys` | returns a [[TensorKeys]] object for this tensor.
+| `t.values` | returns a [[TensorValues]] object for this tensor.
+| `t.pairs` | returns a [[TensorPairs]] object for this tensor.
+| `t.active.keys` | returns a [[TensorKeys]] object for this tensor, selecting only elements with storage in this tensor.
+| `t.active.values` | returns a [[TensorValues]] object for this tensor, selecting only elements with storage in this tensor.
+| `t.active.pairs` | returns a [[TensorPairs]] object for this tensor, selecting only elements with storage in this tensor.
+| `t.iterator` | iterates through all pairs `(k, v)`. |
+| `t.pairs` | returns a [[TensorPairs]] object offering methods like foreach and map
+| `t.keysIterator` | iterates through all keys `k`. |
+| `t.valuesIterator` | iterates through all values `v`. |
+| `t.activeIterator` | iterates through all pairs `(k, v)` that are stored in this tensor. Others are presumed to be zero.
+| `t.activeKeysIterator` | iterates through all keys `k` with values that are stored in this tensor. Others are presumed to be zero.
+| `t.activeValuesIterator` | iterates through all values `v` that are stored in this tensor. Others are presumed to be zero.
+| `t.keySet` | returns the set of keys in this tensor |
+
+### Higher-Order Methods (like `foreach` and `map`)
+
+|Method| Meaning |
+|:----:|:--------|
+`t.foreachPair(f)` | foreach applied to all pairs.
+`t.pairs.foreach(f)` | same as the above.
+`t.foreachKey(f)` | foreach applied to all keys.
+`t.keys.foreach(f)` | same as the above.
+`t.foreachValue(f)` | foreach applied to all values.
+`t.values.foreach(f)` | same as the above.
+`t.mapPairs(f)` | map applied to all pairs.
+`t.pairs.map(f)` | same as the above.
+`t.mapKeys(f)` | map applied to all keys.
+`t.keys.map(f)` | same as the above.
+`t.mapValues(f)` | map applied to all values.
+`t.values.foreach(f)` | same as the above.
+`t.findAll(f)` | returns all indices `k` whose value satisfies a predicate.
+
+### Reduction and operators
+
+See [UFunc wiki page]() for full list of operators and reduction UFuncs.
+
 ## Tensor hierarchy
 
 The built-in `Tensor` hierarchy looks something like this:
@@ -149,56 +202,3 @@ val m = Counter2((4,"b", -1), (5,"b", -2) ) // Counter2(5 -> Counter(b -> -2), 4
 m(5, ::) //  Counter(b -> -2)
 m(::, "b") // Counter(5 -> -2, 4 -> -1)
 ```
-
-## Tensor Methods
-
-Tensors have a lot of methods defined on them, mostly from their parent traits [[NumericOps]] and [[QuasiTensor]]. The former defines [[operators]] that you use for adding, multiplication, etc. The latter defines operations relevant to selecting elements from the tensor.
-
-Tensors are a lot like a scala `Map[K, V]` that support numeric operations. One important way they differ is that there is no automatic `foreach` or `map` method. Instead, you must explicitly ask for `tensor.keys`, `tensor.values`, or `tensor.pairs` to iterate through the keys, values, and pairs respectively.
-
-Below is an overview of the methods and what they mean. Here, `t` and `t2` are Tensors, `k` is a key type, `v` is a scalar value type, and `u` is either a Tensor or a scalar value type.
-
-### Accessing and Iterating
-
-|Method| Meaning |
-|:----:|:--------|
-| `t(k)` | returns the value associated with `k` |
-| `t(k) = v` | sets the index `k`'s value to `v`.
-| `t.size` | returns the logical size of the tensor.
-| `t.activeSize` | returns the number of elements that have storage allocated in this tensor.
-| `t.keys` | returns a [[TensorKeys]] object for this tensor.
-| `t.values` | returns a [[TensorValues]] object for this tensor.
-| `t.pairs` | returns a [[TensorPairs]] object for this tensor.
-| `t.active.keys` | returns a [[TensorKeys]] object for this tensor, selecting only elements with storage in this tensor.
-| `t.active.values` | returns a [[TensorValues]] object for this tensor, selecting only elements with storage in this tensor.
-| `t.active.pairs` | returns a [[TensorPairs]] object for this tensor, selecting only elements with storage in this tensor.
-| `t.iterator` | iterates through all pairs `(k, v)`. |
-| `t.pairs` | returns a [[TensorPairs]] object offering methods like foreach and map
-| `t.keysIterator` | iterates through all keys `k`. |
-| `t.valuesIterator` | iterates through all values `v`. |
-| `t.activeIterator` | iterates through all pairs `(k, v)` that are stored in this tensor. Others are presumed to be zero.
-| `t.activeKeysIterator` | iterates through all keys `k` with values that are stored in this tensor. Others are presumed to be zero.
-| `t.activeValuesIterator` | iterates through all values `v` that are stored in this tensor. Others are presumed to be zero.
-| `t.keySet` | returns the set of keys in this tensor |
-
-### Higher-Order Methods (like `foreach` and `map`)
-
-|Method| Meaning |
-|:----:|:--------|
-`t.foreachPair(f)` | foreach applied to all pairs.
-`t.pairs.foreach(f)` | same as the above.
-`t.foreachKey(f)` | foreach applied to all keys.
-`t.keys.foreach(f)` | same as the above.
-`t.foreachValue(f)` | foreach applied to all values.
-`t.values.foreach(f)` | same as the above.
-`t.mapPairs(f)` | map applied to all pairs.
-`t.pairs.map(f)` | same as the above.
-`t.mapKeys(f)` | map applied to all keys.
-`t.keys.map(f)` | same as the above.
-`t.mapValues(f)` | map applied to all values.
-`t.values.foreach(f)` | same as the above.
-`t.findAll(f)` | returns all indices `k` whose value satisfies a predicate.
-
-### Reduction and operators
-
-See [UFunc wiki page]() for full list of operators and reduction UFuncs.
