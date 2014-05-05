@@ -207,21 +207,6 @@ Below is an overview of the methods and what they mean. Here, `t` and `t2' are T
 `t.values.foreach(f)` | same as the above.
 `t.findAll(f)` | returns all indices `k` whose value satisfies a predicate.
 
-### Reductions
+### Reduction and operators
 
-|Method| Meaning |
-|:----:|:--------|
-| `t.sum` | returns the sum of all values in this tensor 
-| `t.max` | returns the highest value in this tensor |
-| `t.min` | returns the lowest value in this tensor |
-| `t.argmax` | returns the key with the highest value
-| `t.argmin` | returns the key with the lowest value
-| `t.argsort` | returns an IndexedSeq[K] sorted by value
-| `t.argtopk` | returns the top k indices with maximum value
-| `t.all` | returns true if no values are non-zero
-| `t.any` | returns true if any value is non-zero
-| `t.ureduce(...)` | Not directly used usually. Used by [[URFuncs|URFunc]].
-
-### Operators
-
-See [UFunc wiki page]() for full list of operators.
+See [UFunc wiki page]() for full list of operators and reduction UFuncs.
