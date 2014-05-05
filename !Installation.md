@@ -12,7 +12,7 @@ set scalaVersion := "2.10.3"
 console
 ```
 
-That's all!
+That's all! Now, you can go to [quickstart](TODO).
 
 If you want to get the trunk version instead of the latest release, add the following code before last line (`console`):
 
