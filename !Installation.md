@@ -5,7 +5,6 @@ If you want to only feel Breeze and give it a chance and you don't want to bothe
 ```scala
 $ sbt
 set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.7"
-// set libraryDependencies += "org.scalanlp" % "breeze-natives_2.10" % "0.7"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 set scalaVersion := "2.10.3"
 console
@@ -37,7 +36,7 @@ scalaVersion := "2.10.3"
 
 Then run `sbt update` so SBT will download them from maven central.
 
-#### Get the trunk version
+### Get the trunk version
 
 If you want to use `0.8-SNAPHOST` version instead of the latest release, which is `0.7`, add to `libraryDependencies`:
 
