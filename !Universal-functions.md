@@ -148,7 +148,7 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 #### Basic arithmetic
 
-| name              | example                 | in-place use          |
+| name              | example                 | in-place usage        |
 |:-----------------:|:-----------------------:|:---------------------:|
 | `OpAdd`           | `a + b`, `a :+ b`       | `a += b`, `a :+= b`   |
 | `OpSub`           | `a - b`, `a :- b`       | `a -= b`, `a :-= b`   |
@@ -156,7 +156,7 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 | `OpMulScalar`     | `a :* b`                | `a :*= b`             |
 | `OpDiv`           | `a / b`, `a :/ b`       | `a /= b`, `a :/= b`   |
 | `OpSolveMatrixBy` | `a \ b`                 | -                     |
-| `OpMod`           | `a % b`, `a :% b`       | `a %= b`, `a :%= b    |
+| `OpMod`           | `a % b`, `a :% b`       | `a %= b`, `a :%= b`   |
 | `OpPow`           | `a :^ b`                | `a :^= b`             |
 | `OpMulInner`      | `a dot b`               | -                     |
 | `OpNeg`           | `-a`                    | -                     |  
@@ -169,12 +169,12 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 #### Boolean Operations
 
-| `OpAnd`   | `OpOr`                    | `OpXor`    | `OpNot` |
-|:---------:|:-------------------------:|:----------:|:-------:|
-| `a & b`   | <code>a &#124; b</code>   | `a ^^ b`   | `!a`    |
-| `a :& b`  | <code>a :&#124; b</code>  | `a :^^ b`  |         |
-| `a &= b`  | <code>a &#124;= b</code>  | `a ^^= b`  |         |
-| `a :&= b` | <code>a :&#124;= b</code> | `a :^^= b` |         |
+| name    | example                | in-place usage            |
+|:-------:|:----------------------:|:-------------------------:|
+| `OpAnd` | `a & b`, `a :& b`      | `a &= b`, `a :&= b`       |
+| `OpOr`  | <code>a &#124; b</code>, <code>a :&#124; b</code> | <code>a &#124;= b</code>, <code>a :&#124;= b</code> |
+| `OpXor` | `a ^^ b`, `a :^^ b`    | `a ^^= b`, `a :^^= b`     |
+| `OpNot` | `!a`                   |                           |
 
 ### Reduction UFuncs
 
