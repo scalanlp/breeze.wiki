@@ -1,8 +1,23 @@
-Breeze has three basic kinds of data structures: vectors, matrices and counters. All of them are kind of tensors. There are several versions of vectors and matrices, i.e. dense and sparse ones. Most of the time you will need only DenseVector and DenseMatrix.
+Breeze has three basic kinds of data structures: vectors, matrices and counters. All of them are `breeze.linalg.Tensor[K, V]`, which is more or less like a `scala.collection.mutable.Map[K, V]` that is geared towards working with numeric value types. The key type `K` is the index type. For instance, Vectors have a key type of `Int`, while Matrices have a key type of `(Int, Int)`. Counters differs from vectors and matrices in such way that they can be arbitrarily keyed. 
 
-## Vectors
+Most of the time you will need only [DenseVector](TODO) and [DenseMatrix](TODO).
 
-### DenseVector
+## Tensor hierarchy
+
+The built-in `Tensor` hierarchy looks something like this:
+* Int-keyed `Tensor`s:
+  * `Vector`
+     * [[DenseVector]](TODO): a "normal" array-backed Vector. 
+     * [[SparseVector]](TODO): a sparse vector backed by binary search. *O(log numNonZero)* access to elements with optimizations for in-order traversal. Increasing the number of nonzero elements in the SparseVector (say, via `update`) is expensive, as *O(numNonZero)*.
+     * [[HashVector]](TODO): a sparse vector backed by a quadratic-probing open address hash array. *O(1)* access, but typically less memory efficient than `SparseVector`. No in-order traversal.
+  * `Matrix`
+     * [[DenseMatrix]](TODO): a "normal" array-backed `Matrix`. Column-major unless isTranspose is true, in which case it is row-major. (This is consistent with standard BLAS/LAPACK assumptions.)
+     * [[CSCMatrix]](TODO): a still-under-development Compressed Sparse Columns Matrix. Each column of the matrix is analogous to a SparseVector: access to an element is *O(log numNonZeroInColumn)*. 
+* Arbitrarily keyed `Tensor`s:
+   * [[Counter]](TODO): basically a wrapped `Map[K, V]` with nice defaults and operators.
+   * [[Counter2]](TODO): the "matrix" version of a `Counter`.
+
+## DenseVector
 
 [`breeze.linalg.DenseVector`](http://scalanlp.org/api/#breeze.linalg.DenseVector) is the simplest Tensor type in Breeze; it's basically a glorified wrapper around an Array that supports numeric operations via the [[NumericOps]] interface. (See the [[Operators]] section for more information.)
 
@@ -12,7 +27,7 @@ DenseVectors are meant to be fast: their operators are either code-generated or 
 
 DenseVectors pair naturally with the [[DenseMatrix]] class.
 
-### SparseVector
+## SparseVector
 
 SparseVector is a sparse vector backed by binary search. Indices and values are kept in two parallel arrays (index and data, respectively), with the indices sorted. Operations are:
 
@@ -23,13 +38,13 @@ SparseVector is a sparse vector backed by binary search. Indices and values are 
 
 SparseVectors support efficient operations with DenseVectors and themselves. These include sum, elementwise product, dot product, etc. Elementwise dividing by a SparseVector is slow, but elementwise divide is kind of a weird operation for a SparseVector...
 
-#### VectorBuilder: Efficiently Building SparseVectors
+### VectorBuilder: Efficiently Building SparseVectors
 
 You should not be adding lots of values to a SparseVector if you want good speed. SparseVectors have to maintain the invariant that the index array is always sorted, which makes insertions expensive. Often one wants to create a SparseVector with a bunch of values, sort them, and then turn them into a SparseVector.
 
 The class that supports this is [[VectorBuilder]], which is kind of like an unsorted SparseVector, where indices may be redundant. VectorBuilders have a method `append(index, value)` that appends a pair to the end of its array, giving constant time updating. When you're done with the builder, you can call `toSparseVector`, which sorts the values, collapses duplicate indices via summing, and then gives the result.
 
-#### Efficiently Iterating over a SparseVector
+### Efficiently Iterating over a SparseVector
 
 SparseVectors support the standard suite of iterators defined on [[Tensors|Tensor]], as well as a set of "active iterators" that only iterate over the keys in the SparseVector that have storage associated with them. This does not mean all non-zero values are skipped, but only zero values will be skipped.
 
@@ -45,13 +60,13 @@ while(offset < vec.activeSize) {
 }
 ```
 
-### HashVector
+## HashVector
 
 A HashVector is a sparse [[Vector]] that uses an [open address hash table](http://en.wikipedia.org/wiki/Open_addressing) to store non-zero values. Like a [[SparseVector]], indices and values are kept in two parallel arrays. Unlike a SparseVector, these arrays are unsorted. Moreover, there can be unused slots in the arrays.
 
 Accessing and updating a single value to a HashVector take expected constant time. 
 
-#### Efficiently Iterating over a HashVector
+### Efficiently Iterating over a HashVector
 
 HashVectors support the standard suite of iterators defined on [[Tensors|Tensor]], as well as a set of "active iterators" that only iterate over the keys in the SparseVector that have storage associated with them. This does not mean all non-zero values are skipped, but only zero values will be skipped.
 
@@ -71,9 +86,7 @@ while(offset < vec.activeSize) {
 
 The only difference from the pattern in SparseVector is the isUsed method, which checks that the slot is active. SparseVectors also have an isUsed method, which can be used for convenience.
 
-## Matrices
-
-### DenseMatrix
+## DenseMatrix
 
 The basic Matrix type in Breeze is the DenseMatrix, which is the Matrix equivalent of a [[DenseVector]]. It is a wrapper around an array of values. This array is column-major, like Matlab and most Fortran libraries, meaning that elements in the same column are laid out next too each other.
 
@@ -83,7 +96,7 @@ DenseMatrices support the usual elementwise operations like addition and subtrac
 
 There are a large number of [[Linear Algebra]] operations supported for DenseMatrices. These are also preferably solved using native code.
 
-### CSCMatrix (sparse matrix)
+## CSCMatrix (sparse matrix)
 
 A CSCMatrix is a [Compressed Sparse Column](http://en.wikipedia.org/wiki/Sparse_matrix#Compressed_sparse_column_.28CSC_or_CCS.29) matrix. It is currently the only sparse matrix in Breeze, though others will be added eventually. CSCMatrices are in some sense the natural generalization of a SparseVector, being essentially a Matrix with SparseVectors as columns. It is best when every column is sparse, but most columns have some non-zero value.
 
@@ -95,7 +108,7 @@ The complexity profile for CSCMatrix is a lot like a SparseVector. It needs *O(c
 
 Access to an individual element is *O(log numNonZero)*, as is updating a value that is already stored in the matrix. Adding a new non-zero value to a CSCMatrix is O(numNonZero), and it should generally be avoided.
 
-#### Creating CSCMatrices
+### Creating CSCMatrices
 
 CSCMatrices support all the standard matrix construction methods, but in general creating a CSCMatrix should be done with a CSCMatrix.Builder, like the following:
 
@@ -108,9 +121,7 @@ val myMatrix = builder.result()
 
 CSCMatrix.Builder keeps its entries in an unsorted list, meaning that adding new values is amortized constant time.
 
-## Counters
-
-### Counter
+## Counter
 
 Counters are like [[Vectors|Vectors and Matrices]] that can have an arbitrary key type, rather than an Int. Moreover, the range of the keys in a Counter is unrestricted: new key value pairs can be added at at time. For example:
 
@@ -129,7 +140,7 @@ c += Counter("x"->100, "c"->3) // Counter(b -> 12, y -> 27, a -> 11, x -> 113, c
 
 Counters are implemented as a mutable HashMap in the obvious way. Counters are not particularly efficient, and should only be used for non-critical computations.
 
-### Counter2
+## Counter2
 
 Counter2s are to [[Counters|Counter]] what [[Matrices|Vectors and Matrices]] are to [[Vectors|Vectors and Matrices]]. They have two keys types: one for rows, and one for columns. Counter2s are basically `HashMap[RowType,Counter[ColumnType,ValueType]]` with syntactic sugar to make them behave like matrices.
 
@@ -138,25 +149,6 @@ val m = Counter2((4,"b", -1), (5,"b", -2) ) // Counter2(5 -> Counter(b -> -2), 4
 m(5, ::) //  Counter(b -> -2)
 m(::, "b") // Counter(5 -> -2, 4 -> -1)
 ```
-
-## Tensor
-
-Breeze has a fairly large hierarchy of vector and matrix types. At the base of the hierarchy is `breeze.linalg.Tensor[K, V]`, which is more or less like a `scala.collection.mutable.Map[K, V]` that is geared towards working with numeric value types. The key type `K` is the index type. For instance, Vectors have a key type of `Int`, while Matrices have a key type of `(Int, Int)`. (Matrices also have a more efficient access `apply(r: Int, c: Int)`.)
-
-## Tensor hierarchy
-
-The built-in `Tensor` hierarchy looks something like this:
-* Int-keyed `Tensor`s:
-  * `Vector`
-     * [[DenseVector]]: a "normal" array-backed Vector. 
-     * [[SparseVector]]: a sparse vector backed by binary search. *O(log numNonZero)* access to elements with optimizations for in-order traversal. Increasing the number of nonzero elements in the SparseVector (say, via `update`) is expensive, as *O(numNonZero)*.
-     * [[HashVector]]: a sparse vector backed by a quadratic-probing open address hash array. *O(1)* access, but typically less memory efficient than `SparseVector`. No in-order traversal.
-  * Matrix
-     * [[DenseMatrix]]: a "normal" array-backed `Matrix`. Column-major unless isTranspose is true, in which case it is row-major. (This is consistent with standard BLAS/LAPACK assumptions.)
-     * [[CSCMatrix]]: a still-under-development Compressed Sparse Columns Matrix. Each column of the matrix is analogous to a SparseVector: access to an element is *O(log numNonZeroInColumn)*. 
-* Arbitrarily keyed `Tensor`s:
-   * [[Counter]]: basically a wrapped `Map[K, V]` with nice defaults and operators.
-   * [[Counter2]]: the "matrix" version of a `Counter`.
 
 ## Tensor Methods
 
