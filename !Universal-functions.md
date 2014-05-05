@@ -142,13 +142,15 @@ All of these live in the `breeze.numerics` package object.
 
 ### Operator UFuncs
 
-These are UFuncs that are usually called using infix or prefix syntax, which is listed with them. Some of these functions support in-place version, i.e. you can write `a :+= b` instead of `a := a + b`.
+These are UFuncs that are usually called using infix syntax (in the case of a binary operators) or prefix syntax if the case is an unary operator. Some of these functions support in-place version, i.e. you can write `a :+= b` instead of `a := a + b`.
 
-`A := B` is an "assignment" operator named `OpSet`. It alters `A` in such way that it's the same as `B`. Note, that this is not an usual assignment (`=`) so `A` still points to the same object. Only the content of `A` is mutually altered.
+`A := B` is a special operator named `OpSet`. It alters `A` in such way that it's the same as `B`. Note, that this is not an usual assignment (`=`) so `A` still points to the same object. Only the content of `A` is mutually altered.
 
 `:` at the beginning of an operator means that the operation is elementwise. For example, `:*` is elementwise multiplication, like Matlab's `.*`. 
 
 Not all operators are defined for all Tensors, or for all value types. (Some reasonable things are missing. We are adding them as necessary.) Undefined operators is a compile time, not runtime, error.
+
+All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.linalg.operators` package.
 
 #### Basic Arithmetic
 
@@ -295,7 +297,7 @@ TODO
 
 ### Operators
 
-The next step is thinking more about operators. For instance, to enable addition between two types `A` and `B`, you define an `OpAdd.Impl2`:
+The next step is thinking more about operators. For instance, to enable addition between two types `A` and `B`, you define an implicit of type `OpAdd.Impl2`:
 
 ```scala
 implicit object addAandB extends OpAdd.Impl2[A, B, Result] {
