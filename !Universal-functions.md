@@ -205,6 +205,8 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 ## Implementing UFuncs
 
+### Elementwise UFuncs
+
 Let's start with the canonical way to make a UFunc. I'm going to use `log` as an example, for now.
 
 ```scala
@@ -300,9 +302,9 @@ implicit object addAandB extends OpAdd.InPlaceImpl2[A, B] {
 
 Note that if you want to support unary operators, you need to implement `Impl1` instead of `Impl2`.
 
-### Creating Reduction-type UFuncs
+### Reduction UFuncs
 
-Creating "reducing" UFuncs like "sum" or "mean" is a little trickier than creating `MappingUFunc`s. In particular, you should write an implementation that uses `CanTraverseValues`, which is a trait for collections that can be traversed or iterated over. It's basically like a marker that supports foreach, but it has extra methods that allow some implementations to be faster than they would be otherwise.
+Creating reducing UFuncs like `sum` or `mean` is a little trickier than creating `MappingUFunc`s. In particular, you should write an implementation that uses `CanTraverseValues`, which is a trait for collections that can be traversed or iterated over. It's basically like a marker that supports foreach, but it has extra methods that allow some implementations to be faster than they would be otherwise.
 
 ```scala
 trait CanTraverseValues[From, A] {
@@ -354,7 +356,7 @@ object sum extends UFunc {
 }
 ```
 
-(The actual `sum` uses the [[expand]] macro to define sum for all primitives, and it overrides visitArray for efficiency.)
+The actual `sum` uses the [[expand]] macro to define sum for all primitives, and it overrides `visitArray` for efficiency.
 
 ### Using UFuncs in generic functions
 
@@ -387,6 +389,4 @@ Matrix-y collections will also want to implement:
 
 These provide broadcasting and all their related goodness.
 
-### Super-Advanced: Abstracting over UFuncs
-
-TODO
+TODO Abstracting over UFuncs
