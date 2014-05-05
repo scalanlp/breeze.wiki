@@ -23,29 +23,3 @@ And let's play with Breeze!
 TODO TODO TODO
 
 Ready for more? See our [[quickstart]] and [this introduction](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/)!
-
-## Contributors
-
-(c) David Hall, 2009 -
-
-Portions (c) Daniel Ramage, 2009 - 2011
-
-* Jason Zaugg (@retronym)
-* Alexander Lehmann (@afwlehmann)
-* Jonathan Merritt (@lancelet)
-* Keith Stevens (@fozziethebeat)
-* Jason Baldridge (@jasonbaldridge)
-* Timothy Hunter (@tjhunter)
-* Dave DeCaprio (@DaveDeCaprio)
-* Daniel Duckworth (@duckworthd)
-* Eric Christiansen (@emchristiansen)
-* Marc Millstone (@splittingfield)
-* Mérő László (@laci37)
-* Alexey Noskov (@alno)
-* Devon Bryant (@devonbryant)
-* Kentaroh Takagaki (@ktakagaki)
-* Sam Halliday (@fommil)
-* Chris Stucchio (@stucchio)
-* Xiangrui Meng (@mengxr)
-
-and others (contact [David Hall](https://github.com/dlwh) if you've contributed code and aren't listed).
