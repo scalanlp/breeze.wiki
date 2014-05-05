@@ -284,13 +284,19 @@ TODO expand a little
 ### Operators and 2-Place Impls.
 
 The next step is thinking more about Impl2's, which are especially important since they're the basis of the operator framework. All `BinaryOp`'s are now `UFunc.UImpl2`'s. So, for instance, to enable addition between two types `A` and `B`, you define an `OpAdd.Impl2`:
+
 ```scala
 implicit object addAandB extends OpAdd.Impl2[A, B, Result] {
-   def apply(a: A, b: B) = ???
+   def apply(a: A, b: B) = ...
 }
 ```
 
-Now, if `A` extends `NumericOps[A]`---or if `A` has a conversion to `NumericOps[A]`---then if we say `A + B`, this implicit will be used to do the addition. To do mutating operators, you create a `OpAdd.InPlaceImpl2[A, B]` implicit instead.
+Now, if `A` extends `NumericOps[A]`---or if `A` has a conversion to `NumericOps[A]`---then if we say `A + B`, this implicit will be used to do the addition. To do mutating operators, you create a `OpAdd.InPlaceImpl2[A, B]` implicit instead:
+```scala
+implicit object addAandB extends OpAdd.InPlaceImpl2[A, B] {
+   def apply(a: A, b: B) { ... }
+}
+```
 
 ### Using UFuncs in generic functions
 
