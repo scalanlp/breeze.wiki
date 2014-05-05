@@ -224,31 +224,4 @@ Below is an overview of the methods and what they mean. Here, `t` and `t2' are T
 
 ### Operators
 
-Most of the operators have names you would expect. The biggest thing is that `:` at the start of an operator means
-that the operation is elementwise. For example, `:*` is elementwise multiplication, like Matlab's `.*`. Not all operators are defined for all Tensors, or for all value types. (Some reasonable things are missing. We are adding them as necessary.) Undefined operators is a compile time, not runtime, error.
-
-|Method| Meaning |
-|:----:|:--------|
-`t + u` or `t :+ u` | element-wise addition
-`t - u` or `t :- u` | element-wise subtraction
-`t :* u` | element-wise multiplication
-`t * u` | shaped (matrix) multiplication
-`t dot u` | dot (inner) product
-`t / u` | element-wise division (may be repurposed)
-`t :/ u` | element-wise division
-`t :^ u` | element-wise power
-`t \ u` | matrix solve (right division) 
-`t :== u`| element-wise equals
-`t :!= u` | element-wise not-equals
-`t :<= u` | element-wise less than or equals
-`t :>= u` | element-wise greater than or equals
-`t :< u` | element-wise less than
-`t :> u` | element-wise greater than 
-`t % u` | element-wise modulus
-`t && u` or `t :&& u`| element-wise logical and
-`t ^^ u` or `t :^^ u`| element-wise logical xor
-`t.t` | transpose
-`-t` | negation
-`!t` | element-wise not
-
-Many operators also have a `op?` variant with a `?` on the end. These are mostly for debugging: they give the implicit operator that would be used to perform `op`.
+See [UFunc wiki page]() for full list of operators.
