@@ -144,6 +144,8 @@ All of these live in the `breeze.numerics` package object.
 
 These are UFuncs that are usually called using infix or prefix syntax, which is listed with them. Some of these functions support in-place version, i.e. you can write `a :+= b` instead of `a := a + b`.
 
+`A := B` is an "assignment" operator named `OpSet`. It alters `A` in such way that it's the same as `B`. Note, that this is not an usual assignment (`=`) so `A` still points to the same object. Only the content of `A` is mutually altered.
+
 *  Basic arithmetic
 
 | name              | example                 | in-place use          |
@@ -170,14 +172,13 @@ These are UFuncs that are usually called using infix or prefix syntax, which is 
 
 * Boolean Operations
 
+| `OpAnd`  | `OpOr`   | `OpXor`   | `OpNot` |
+| `a :& b` | `a :| b` | `a :^^ b` | `!a`    |
+
   * `OpAnd`: `a :& b`
   * `OpOr`: `a :| b`
   * `OpXor`: `a :^^ b`
   * `OpNot`: `!a`
-
-* Assignment Operations
-
-  * `OpSet`: `A := B`
 
 ### Reduction UFuncs
 
