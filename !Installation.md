@@ -10,11 +10,12 @@ set scalaVersion := "2.10.3"
 console
 ```
 
-That's all! Now, you can go to [quickstart](TODO).
+That's all! Now, you can go to [quickstart](TODO) or read the instruction for recommended installation way:
 
-## Installation using SBT 0.10.x or later (recommended)
+## Recommended installation (using SBT 0.10.x or later)
 
 For **SBT**, add these lines to your SBT project definition:
+
 ```scala
 libraryDependencies  ++= Seq(
             // other dependencies here
