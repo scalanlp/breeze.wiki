@@ -191,7 +191,10 @@ Not all operators are defined for all Tensors, or for all value types. (Some rea
   * `all`: Returns true if all elements are non-zero.
   * `min`, `max`: Fast implementation for performance critical loops where `arr.max`/`arr.min` is too slow.
   * `argmin`, `argmax`: Returns the index (key) of the minimum/maximum element.
+  * `norm`: Computes the norm of an object.
   * `normalize`: Normalizes the argument such that its norm is 1.0. Returns value if value's norm is 0.
+  * `argsort`: Returns a sequence of indexes (keys) sorted by value.
+  * `argtopk`: Returns the top k indices with maximum value.
 
 * Linear algebra UFuncs:
 
