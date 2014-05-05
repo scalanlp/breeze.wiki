@@ -5,8 +5,7 @@ If you want to only feel Breeze and give it a chance and you don't want to bothe
 ```scala
 $ sbt
 set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.7"
-set libraryDependencies += "org.scalanlp" % "breeze-natives_2.10" % "0.7"
-set resolvers += "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"
+// set libraryDependencies += "org.scalanlp" % "breeze-natives_2.10" % "0.7"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 set scalaVersion := "2.10.3"
 console
@@ -28,14 +27,7 @@ libraryDependencies  ++= Seq(
 
 resolvers ++= Seq(
             // other resolvers here
-            // if you want to use snapshot builds (currently 0.8-SNAPSHOT), use this.
-            "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
             "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
-)
-
-// add these lines to get the snaphost instead of the latest release
-libraryDependencies ++= Seq(
-            "org.scalanlp" %% "breeze" % "0.8-SNAPSHOT"
 )
 
 // Scala 2.9.2 is still supported for 0.2.1, but is dropped afterwards.
@@ -44,6 +36,20 @@ scalaVersion := "2.10.3"
 ```
 
 Then run `sbt update` so SBT will download them from maven central.
+
+#### Get the trunk version
+
+If you want to use `0.8-SNAPHOST` version instead of the latest release, which is `0.7`, add to `libraryDependencies`:
+
+```scala
+"org.scalanlp" %% "breeze" % "0.8-SNAPSHOT"
+```
+
+and insert into `resolvers`:
+
+```scala
+"Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"
+```
 
 ## Maven
 
