@@ -298,22 +298,6 @@ implicit object addAandB extends OpAdd.InPlaceImpl2[A, B] {
 }
 ```
 
-### Using UFuncs in generic functions
-
-Finally, there's how to use UFunc Impls to create generic operations. This is the whole reason for why UFuncs work the way they do. Basically, we want to be able to generically define methods in terms of their pieces. So, for instance, it would be nice to be able to be able to define a method like `normalize` in terms of `norm` (and also division). UFuncs let us do this:
-
-```scala
-object normalize extends UFunc {
-  implicit def fromNormAndDivide[Arg](implicit normImpl: norm.Impl[Arg, Double], divImpl: OpDiv.Impl[Arg, Double, Arg]):Impl[Arg, Arg] = new Impl[Arg, Arg] {
-    def apply(a: Arg) = {
-       val normalizer = norm(a)
-       divImpl(a, normalizer) // we could instead require that Arg extend NumericOps and use /, but eh.
-    }
-}
-```
-
-With those few lines of code, we can now provide implementations of `normalize` for everything that can provide us with `norm` and division by Doubles. Pretty slick, eh?
-
 ### Creating Reduction-type UFuncs
 
 Creating "reducing" UFuncs like "sum" or "mean" is a little trickier than creating `MappingUFunc`s. In particular, you should write an implementation that uses `CanTraverseValues`, which is a trait for collections that can be traversed or iterated over. It's basically like a marker that supports foreach, but it has extra methods that allow some implementations to be faster than they would be otherwise.
@@ -369,6 +353,22 @@ object sum extends UFunc {
 ```
 
 (The actual `sum` uses the [[expand]] macro to define sum for all primitives, and it overrides visitArray for efficiency.)
+
+### Using UFuncs in generic functions
+
+Finally, there's how to use UFunc Impls to create generic operations. This is the whole reason for why UFuncs work the way they do. Basically, we want to be able to generically define methods in terms of their pieces. So, for instance, it would be nice to be able to be able to define a method like `normalize` in terms of `norm` (and also division). UFuncs let us do this:
+
+```scala
+object normalize extends UFunc {
+  implicit def fromNormAndDivide[Arg](implicit normImpl: norm.Impl[Arg, Double], divImpl: OpDiv.Impl[Arg, Double, Arg]):Impl[Arg, Arg] = new Impl[Arg, Arg] {
+    def apply(a: Arg) = {
+       val normalizer = norm(a)
+       divImpl(a, normalizer) // we could instead require that Arg extend NumericOps and use /, but eh.
+    }
+}
+```
+
+With those few lines of code, we can now provide implementations of `normalize` for everything that can provide us with `norm` and division by Doubles. Pretty slick, eh?
 
 ### Enabling UFuncs for your collection type
 
