@@ -32,6 +32,12 @@ breeze.linalg.DenseMatrix[Double] =
 1.0986122886681098  1.3862943611198906
 ```
 
+By default, these UFunc return result as a new object. If you want the UFunc to alter the argument, you can do it:
+
+```scala
+scala> log.inPlace(someMatrix)
+```
+
 ### Operator UFuncs
 
 These are UFuncs that are usually not used directly. For example, `OpAdd` is an operator UFunc, but it's usually used as `a + b`, rather than `OpAdd(a, b)`.
@@ -289,11 +295,7 @@ Another thing that's nice is that we can implicit functions to automatically add
 object log extends UFunc with MappingUFunc
 ```
 
-There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations and they work analogously:
-
-```scala
-TODO
-```
+There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations and they work analogously.
 
 ### Operators
 
