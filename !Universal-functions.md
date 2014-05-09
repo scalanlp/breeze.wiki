@@ -96,7 +96,7 @@ All of these live in the `breeze.numerics` package object.
 * Functions from `scala.math`:
 
   * `exp`: Returns `e^x`.
-  * `log`: Returns the natural logarithm of x.
+  * `log`: Returns the natural logarithm of x. `log(b, x)` is is the log of x in base b!
   * `log1p`: Returns `log(1 + x)`. This is more accurate than explicit `log(1 + x)` for x < 1.
   * `sqrt`: Square root.
   * `sin`, `cos`, `tan`, `asin`, `acos`, `atan`: Trigonometric functions using radians.
