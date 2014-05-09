@@ -259,7 +259,7 @@ evoke “foreach” visually. Here are some examples:
     assert(mean(m(::, *)) === DenseMatrix((2.5, 3.5)))
 ```
 
-## Elementwise special functions
+## Universal functions (UFunc)
 
 Breeze contains a fairly comprehensive set of special functions under
 the `Breeze.numerics._` import. These functions can be applied to single
@@ -286,7 +286,7 @@ matrix or vector.
 val r = DenseMatrix.rand(5,5)
 
 // sum all elements
-sum(r):Double 
+sum(r): Double 
 ```
 
 `sum` and `mean` can also operate on the rows or columns of a matrix
@@ -300,7 +300,7 @@ mean(r(*, ::))
 sum(r(::, *))
 ```
 
-The UFunc trait is similar to numpy’s concept of ufuncs.  See [[UFunc]] for more information on Breeze UFuncs.
+The UFunc trait is similar to numpy’s concept of ufuncs.  See [UFunc](TODO) for more information on Breeze UFuncs.
 
 ## Casting and type safety
 
