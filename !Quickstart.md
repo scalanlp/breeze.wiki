@@ -336,38 +336,7 @@ f2.saveas("image.png")
 
 ## Breeze-Core
 
-### Configuration
 
-breeze.config.Configuration is a general mechanism for handling
-program configuration. It relies on reflection and bytecode munging
-to work. In particular, classes defined in the REPL won't work.
-
-Configurations can be made in three ways:
-
-* from a Map[String,String]: ```scala Configuration.fromMap(m)```
-* from Java-style properties files: ```scala Configuration.fromPropertiesFiles(Seq(f1,f2,f3))```
-* from command line arguments: ```scala CommandLineParser.parseArguments(args)```
-
-For basic usage, you can read in a property with ```scalaconfig.readIn[T]("property.name", [optional default])```. If a property named "property.name" cannot be found, it will look for just "name". If that fails, it will use either the default or throw an exception, if none is provided.
-
-Configuration also supports reflectively processing case classes. As an example, consider configuration options for training a classifier:
-
-```scala
-case class TrainerParams(
-  @Help(text="The kind of classifier to train. {Logistic,SVM,Pegasos}") `type`: String= "Logistic",
-  @Help(text="Input file in svm light format.") input: File= new java.io.File("train"),
-  @Help(text="Output file for the serialized classifier.") output: File = new File("classifier.ser"),
-  @Help(text="Optimization parameters.") opt: OptParams,
-  @Help(text="Prints this") help:Boolean = false)
-```
-
-We can read in a TrainerParams by saying ```config.readIn[TrainerParams]("prefix")```. Nested parameters have ".${name}" appended to this prefix. 
-
-The listing also illustrates a few other features. We have the Help annotation for displaying usage information with the GenerateHelp object. Configuration also supports Files natively. Recursive case classes are supported.
-
-To specify the arguments, you can use command line arguments like ```--opt.batchSize 3 --useStochastic true --type Logistic```. Anything not specified uses the default arguments provided by Scala. If no default is found, an error is thrown.
-
-Sequences are supported by using `--name.0 <value> --name.1 <value1>` etc.
 
 ### breeze.serialization
 
