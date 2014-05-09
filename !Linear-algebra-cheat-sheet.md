@@ -232,11 +232,6 @@ The [error function](http://en.wikipedia.org/wiki/Error_function)...
 | Indicator function                 |`I(a)`    | not needed                 | `where(cond, 1, 0)`
 | Polynominal evaluation             |`polyval(coef,x)` | | 
 
-## Signal Analysis
-
-Signal analysis functions, including `correlate` and `convolve` live in
-`scala.breeze`, and are documented in [[Breeze Signal Processing]]
-
 ## Broadcasting
 
 Sometimes we want to apply an operation to every row or column of a
