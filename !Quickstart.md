@@ -190,6 +190,8 @@ TODO: exponential families
 
 ### breeze.optimize
 
+TODO: document breeze.optimize.minimize, recommend that instead.
+
 Breeze's optimization package includes several convex optimization routines and a simple linear program solver. Convex optimization routines typically take a
 `DiffFunction[T]`, which is a `Function1` extended to have a `gradientAt` method, which returns the gradient at a particular point. Most routines will require
 a `breeze.linalg`-enabled type: something like a `Vector` or a `Counter`.
@@ -269,7 +271,7 @@ convergence check. Finally, `useStochastic` determines whether or not batch func
 
 ### breeze.optimize.linear
 
-We provide a DSL for solving linear programs, along with two methods for solving them (we recommend `InteriorPoint`). This package isn't industrial strength yet by any means, but it's good for simple problems. The DSL is pretty simple:
+We provide a DSL for solving linear programs, using Apache's Simplex Solver as the backend. This package isn't industrial strength yet by any means, but it's good for simple problems. The DSL is pretty simple:
 
 ```scala
 val lp = new LinearProgram()
@@ -289,7 +291,7 @@ val result = maximize( lpp)
 assert( (result.result - DenseVector(40.,17.5,42.5)).norm(2) < 1E-4)
 ```
 
-We also have specialized routines for bipartite matching (`KuhnMunkres` and `CompetitiveLinking`).
+We also have specialized routines for bipartite matching (`KuhnMunkres` and `CompetitiveLinking`) and flow problems.
 
 ## Breeze-Viz
 
@@ -333,36 +335,3 @@ f2.subplot(0) += image(DenseMatrix.rand(200,200))
 f2.saveas("image.png")
 ```
 ![two plots](http://scalanlp.org/examples/image.png)
-
-## Breeze-Core
-
-
-
-### breeze.serialization
-
-I'd like to outsource this package to someone else's library. This is a type-class oriented approach to writing and reading data. The idea is to provide a ReadWritable typeclass implicit for writing. For instance, DenseVector's ReadWritable instance looks like:
-
-```{scala}
-  implicit object DenseVectorReadWritable extends ReadWritable[DenseVector[Double]] {
-    override def read(in : DataInput) =  {
-      val offset = DataSerialization.read[Int](in)
-      val stride = DataSerialization.read[Int](in)
-      val length = DataSerialization.read[Int](in)
-      val data = DataSerialization.read[Array[Double]](in)
-      new DenseVector(data, offset,stride,length)
-    }
-
-    override def write(out : Output, v : DenseVector[Double]) {
-      DataSerialization.write(out,v.offset)
-      DataSerialization.write(out,v.stride)
-      DataSerialization.write(out,v.length)
-      DataSerialization.write(out,v.data)
-    }
-  }
-```
-
-Writing and reading are done though the obvious methods:
-```{scala}
-DataSerialization.write(output, t)
-DataSerialization.read[T](input)
-```
