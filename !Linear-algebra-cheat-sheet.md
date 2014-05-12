@@ -19,6 +19,7 @@ import breeze.numerics._
 ```
 
 ### Creation
+(also see [Constructing DenseVector, DenseMatrix and DenseTensors](https://github.com/scalanlp/breeze/wiki/Constructing-DenseVector,-DenseMatrix-and-DenseTensors) )
 
 | Operation                       | Breeze                                        | Matlab          | Numpy
 | ------------------------------- | --------------------------------------------- | --------------- | --------------
