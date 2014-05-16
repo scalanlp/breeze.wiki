@@ -176,7 +176,7 @@ CSCMatrix.Builder keeps its entries in an unsorted list, meaning that adding new
 
 ## Counter
 
-Counters are like [[Vectors|Vectors and Matrices]] that can have an arbitrary key type, rather than an Int. Moreover, the range of the keys in a Counter is unrestricted: new key value pairs can be added at at time. For example:
+Counters are like Vectors that can have an arbitrary key type, rather than an Int. Moreover, the range of the keys in a Counter is unrestricted: new key value pairs can be added at at time. For example:
 
 ```scala
 val c = Counter("a"->1, "b"->2, "x"->3) //  Counter(b -> 2, a -> 1, x -> 3)
@@ -195,7 +195,7 @@ Counters are implemented as a mutable HashMap in the obvious way. Counters are n
 
 ## Counter2
 
-Counter2s are to [[Counters|Counter]] what [[Matrices|Vectors and Matrices]] are to [[Vectors|Vectors and Matrices]]. They have two keys types: one for rows, and one for columns. Counter2s are basically `HashMap[RowType,Counter[ColumnType,ValueType]]` with syntactic sugar to make them behave like matrices.
+Counter2s are to Counters what matrices are to vectors. They have two keys types: one for rows, and one for columns. Counter2s are basically `HashMap[RowType,Counter[ColumnType,ValueType]]` with syntactic sugar to make them behave like matrices.
 
 ```scala
 val m = Counter2((4,"b", -1), (5,"b", -2) ) // Counter2(5 -> Counter(b -> -2), 4 -> Counter(b -> -1))
