@@ -62,7 +62,7 @@ breeze.linalg.DenseVector[Double] = DenseVector(-1.0, -2.0)
 
 ### Reduction UFuncs
 
-These are UFuncs that conceptually "accumulate" collections into a smaller result. For instance, the `sum` UFunc predictably sums all elements together. Reduction UFuncs also work with [[broadcasting]].
+These are UFuncs that conceptually "accumulate" collections into a smaller result. For instance, the `sum` UFunc predictably sums all elements together. Reduction UFuncs also work with [broadcasting](Linear-Algebra-Cheat-Sheet#broadcasting).
 
 ```
 scala> val mat = DenseMatrix((1.0, 2.0, 3.0),
@@ -126,7 +126,7 @@ All of these live in the `breeze.numerics` package object.
   * `trigamma`: the second derivative of `lgamma`
   * `gammp(a: Double, x: Double)`: returns the [lower regularized incomplete gamma function](http://en.wikipedia.org/wiki/Incomplete_gamma_function#Regularized_Gamma_functions_and_Poisson_random_variables)
 
-* [Error function](http://en.wikipedia.org/wiki/Error_function) and variants, commonly used as the CDF of the [[Gaussian distribution|Gaussian]].
+* [Error function](http://en.wikipedia.org/wiki/Error_function) and variants, commonly used as the CDF of the Gaussian distribution.
 
   * `erf`: [the error function](http://en.wikipedia.org/wiki/Error_function).
   * `erfi`: The imaginary error function with real arguments. `erfi(x) = -i erf(i * x)`.
@@ -370,7 +370,7 @@ object sum extends UFunc {
 }
 ```
 
-The actual `sum` uses the [[expand]] macro to define sum for all primitives, and it overrides `visitArray` for efficiency.
+The actual `sum` uses the [[Expand Macro]] to define sum for all primitives, and it overrides `visitArray` for efficiency.
 
 ### Using UFuncs in generic functions
 
