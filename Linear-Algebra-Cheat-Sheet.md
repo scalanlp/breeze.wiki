@@ -8,7 +8,7 @@ allows for greater type safety with the downside that conversion of row
 vectors to column vectors is performed using a transpose-slice
 (`a.t(::,0)`) instead of a simple transpose (`a.t`).
 
-[[UFunc]]s are very important in Breeze. Once you get a feel for the syntax (i.e. what's in this section), it might be worthwhile to read the first half of the [[UFunc]] page. (You can skip the last half that involves implementing your own UFuncs...until you're ready to contribute to Breeze!)
+[[UFunc|Universal Functions]]s are very important in Breeze. Once you get a feel for the syntax (i.e. what's in this section), it might be worthwhile to read the first half of the UFunc wiki page. (You can skip the last half that involves implementing your own UFuncs...until you're ready to contribute to Breeze!)
 
 ## Quick Reference
 
@@ -19,7 +19,6 @@ import breeze.numerics._
 ```
 
 ### Creation
-(also see [Constructing DenseVector, DenseMatrix and DenseTensors](https://github.com/scalanlp/breeze/wiki/Constructing-DenseVector,-DenseMatrix-and-DenseTensors) )
 
 | Operation                       | Breeze                                        | Matlab          | Numpy
 | ------------------------------- | --------------------------------------------- | --------------- | --------------
@@ -41,7 +40,7 @@ import breeze.numerics._
 
 #### Reading and writing Matrices
 
-Currently, Breeze supports IO for Matrices in two ways: Java serialization and csv. The latter comes from two functions: `breeze.linalg.csvread` and `breeze.linalg.csvwrite`. `csvread` takes a File, and optionally parameters for how the CSV file is delimited (e.g. if it is actually a tsv file, you can set tabs as the field delimiter.) and returns a [[DenseMatrix]]. Similarly, `csvwrite` takes a File and a DenseMatrix, and writes the contents of a matrix to a file.
+Currently, Breeze supports IO for Matrices in two ways: Java serialization and csv. The latter comes from two functions: `breeze.linalg.csvread` and `breeze.linalg.csvwrite`. `csvread` takes a File, and optionally parameters for how the CSV file is delimited (e.g. if it is actually a tsv file, you can set tabs as the field delimiter.) and returns a [DenseMatrix](Data-Structures#densematrix). Similarly, `csvwrite` takes a File and a DenseMatrix, and writes the contents of a matrix to a file.
 
 ### Indexing and Slicing
 
@@ -167,7 +166,7 @@ the `Breeze.numerics._` import. These functions can be applied to single
 elements, vectors or matrices of Doubles. This includes versions of the
 special functions from `scala.math` that can be applied to vectors and
 matrices. Any function acting on a basic numeric type can “vectorized”,
-to a [[UFunc]] function, which can act elementwise on vectors and matrices:
+to a [[UFunc|Universal Functions]] function, which can act elementwise on vectors and matrices:
 ```scala
 val v = DenseVector(1.0,2.0,3.0)
 exp(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
@@ -179,7 +178,7 @@ val v = DenseVector(1.0,2.0,3.0)
 exp.inPlace(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
 ```
 
-See [[UFunc]] for more information.
+See [[Universal Functions]] for more information.
 
 Here is a (non-exhaustive) list of UFuncs in Breeze:
 
@@ -301,7 +300,7 @@ mean(r(*, ::))
 sum(r(::, *))
 ```
 
-The UFunc trait is similar to numpy’s concept of ufuncs.  See [UFunc](TODO) for more information on Breeze UFuncs.
+The UFunc trait is similar to numpy’s concept of ufuncs.  See [[Universal Functions]] for more information on Breeze UFuncs.
 
 ## Casting and type safety
 
