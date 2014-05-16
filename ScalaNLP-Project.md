@@ -59,7 +59,7 @@ Chalk has shed its previous OpenNLP roots and taken on breeze-process. Currently
 
 1. What is our relationship to large-scale libraries like Spark and OptiML? Should we be playing the large-scale game?
 1. What about Factorie?
-1. As we start offloading more functionality, we need to start worrying about dependency weight. We should identify good libraries and try to stick to them as much as possible without letting the dependency graph get out of control. See here for proposals: [[ScalaNLP-Dependencies]].
+1. As we start offloading more functionality, we need to start worrying about dependency weight. We should identify good libraries and try to stick to them as much as possible without letting the dependency graph get out of control. See the next section.
 
 ## ScalaNLP dependencies
 
