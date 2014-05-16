@@ -4,7 +4,7 @@ Breeze is a part of [[ScalaNLP project]], a scientific computing platform for [S
 
 Discuss and get help on our [mailing list](https://groups.google.com/forum/#!forum/scala-breeze) or StackOverflow questions using [scala-breeze](http://stackoverflow.com/questions/tagged/scala-breeze) tag. [[Want to contribute?|Contribution]]
 
-## See Breeze in action!
+## Fast Installation
 
 Install Breeze in two shakes using sbt or see [other installation ways](https://github.com/scalanlp/breeze/wiki/!Quickstart#installation):
 
@@ -16,8 +16,4 @@ set scalaVersion := "2.10.3"
 console
 ```
 
-And let's play with Breeze!
-
-TODO TODO TODO
-
-Ready for more? See our [[quickstart]] and [this introduction](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/)!
+Once you got Breeze installed, see our [[quickstart]] and [this introduction](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/)!
