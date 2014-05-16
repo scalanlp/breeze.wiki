@@ -95,11 +95,11 @@ SparseVectors support efficient operations with DenseVectors and themselves. The
 
 You should not be adding lots of values to a SparseVector if you want good speed. SparseVectors have to maintain the invariant that the index array is always sorted, which makes insertions expensive. Often one wants to create a SparseVector with a bunch of values, sort them, and then turn them into a SparseVector.
 
-The class that supports this is [[VectorBuilder]], which is kind of like an unsorted SparseVector, where indices may be redundant. VectorBuilders have a method `append(index, value)` that appends a pair to the end of its array, giving constant time updating. When you're done with the builder, you can call `toSparseVector`, which sorts the values, collapses duplicate indices via summing, and then gives the result.
+The class that supports this is `VectorBuilder`, which is kind of like an unsorted SparseVector, where indices may be redundant. VectorBuilders have a method `append(index, value)` that appends a pair to the end of its array, giving constant time updating. When you're done with the builder, you can call `toSparseVector`, which sorts the values, collapses duplicate indices via summing, and then gives the result.
 
 ### Efficiently Iterating over a SparseVector
 
-SparseVectors support the standard suite of iterators defined on [[Tensors|Tensor]], as well as a set of "active iterators" that only iterate over the keys in the SparseVector that have storage associated with them. This does not mean all non-zero values are skipped, but only zero values will be skipped.
+SparseVectors support the standard suite of iterators defined on Tensors, as well as a set of "active iterators" that only iterate over the keys in the SparseVector that have storage associated with them. This does not mean all non-zero values are skipped, but only zero values will be skipped.
 
 However, these iterators have a boxing penalty associated with them, and until we have macro-supported iteration, the following pattern can be used when you need to efficiently iterate over active indices:
 
@@ -115,13 +115,13 @@ while(offset < vec.activeSize) {
 
 ## HashVector
 
-A HashVector is a sparse [[Vector]] that uses an [open address hash table](http://en.wikipedia.org/wiki/Open_addressing) to store non-zero values. Like a [[SparseVector]], indices and values are kept in two parallel arrays. Unlike a SparseVector, these arrays are unsorted. Moreover, there can be unused slots in the arrays.
+A HashVector is a sparse `Vector` that uses an [open address hash table](http://en.wikipedia.org/wiki/Open_addressing) to store non-zero values. Like a [SparseVector](#sparsevector), indices and values are kept in two parallel arrays. Unlike a SparseVector, these arrays are unsorted. Moreover, there can be unused slots in the arrays.
 
 Accessing and updating a single value to a HashVector take expected constant time. 
 
 ### Efficiently Iterating over a HashVector
 
-HashVectors support the standard suite of iterators defined on [[Tensors|Tensor]], as well as a set of "active iterators" that only iterate over the keys in the SparseVector that have storage associated with them. This does not mean all non-zero values are skipped, but only zero values will be skipped.
+HashVectors support the standard suite of iterators defined on Tensors, as well as a set of "active iterators" that only iterate over the keys in the SparseVector that have storage associated with them. This does not mean all non-zero values are skipped, but only zero values will be skipped.
 
 However, these iterators have a boxing penalty associated with them, and until we have macro-supported iteration, the following pattern can be used when you need to efficiently iterate over active indices:
 
@@ -141,13 +141,13 @@ The only difference from the pattern in SparseVector is the isUsed method, which
 
 ## DenseMatrix
 
-The basic Matrix type in Breeze is the DenseMatrix, which is the Matrix equivalent of a [[DenseVector]]. It is a wrapper around an array of values. This array is column-major, like Matlab and most Fortran libraries, meaning that elements in the same column are laid out next too each other.
+The basic Matrix type in Breeze is the DenseMatrix, which is the Matrix equivalent of a [DenseVector](#densevector). It is a wrapper around an array of values. This array is column-major, like Matlab and most Fortran libraries, meaning that elements in the same column are laid out next too each other.
 
 DenseMatrices have the following fields: the number of rows; the number of columns; the data array; an offset into the data array (useful for slices); an optional major stride, which dictates how far apart columns are; and a flag isTranspose, for if the matrix should be treated as being transposed or not.
 
-DenseMatrices support the usual elementwise operations like addition and subtraction, as well as matrix multiply. This last operation is sent to native code via [jblas](http://mikiobraun.github.io/jblas/) when it is available. (See [[Breeze and Native Libraries]] for more information.) In addition, matrix solves are supported as well, and they are also sent to native code when possible.
+DenseMatrices support the usual elementwise operations like addition and subtraction, as well as matrix multiply. This last operation is sent to native code via [jblas](http://mikiobraun.github.io/jblas/) when it is available. In addition, matrix solves are supported as well, and they are also sent to native code when possible.
 
-There are a large number of [[Linear Algebra]] operations supported for DenseMatrices. These are also preferably solved using native code.
+There are a large number of [[Linear Algebra|Linear Algebra Cheat Sheet]] operations supported for DenseMatrices. These are also preferably solved using native code.
 
 ## CSCMatrix (sparse matrix)
 
