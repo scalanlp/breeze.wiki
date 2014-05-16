@@ -1,4 +1,4 @@
-Scala `breeze` constant values are taken from [The NIST Reference on Constants, Units and Uncertainty (2010)](http://physics.nist.gov/cuu/index.html), and are in SI units. Selected constants are available directly, the other NIST constants are available via database search.
+Scala breeze constant values are taken from [The NIST Reference on Constants, Units and Uncertainty (2010)](http://physics.nist.gov/cuu/index.html), and are in SI units. Selected constants are available directly, the other NIST constants are available via database search.
 
 ##Accessing CODATA2010 constants
 
