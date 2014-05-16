@@ -4,7 +4,7 @@ Most of the time you will need only [DenseVector](#densevector) and [DenseMatrix
 
 ## Tensor Methods
 
-Tensors have a lot of methods defined on them, mostly from their parent traits [[NumericOps]] and [[QuasiTensor]]. The former defines [[operators]] that you use for adding, multiplication, etc. The latter defines operations relevant to selecting elements from the tensor.
+Tensors have a lot of methods defined on them, mostly from their parent traits `breeze.linalg.NumericOps` and `breeze.linalg.QuasiTensor`. The former defines operators that you use for adding, multiplication, etc. The latter defines operations relevant to selecting elements from the tensor.
 
 Tensors are a lot like a scala `Map[K, V]` that support numeric operations. One important way they differ is that there is no automatic `foreach` or `map` method. Instead, you must explicitly ask for `tensor.keys`, `tensor.values`, or `tensor.pairs` to iterate through the keys, values, and pairs respectively.
 
@@ -18,14 +18,14 @@ Below is an overview of the methods and what they mean. Here, `t` and `t2` are T
 | `t(k) = v` | sets the index `k`'s value to `v`.
 | `t.size` | returns the logical size of the tensor.
 | `t.activeSize` | returns the number of elements that have storage allocated in this tensor.
-| `t.keys` | returns a [[TensorKeys]] object for this tensor.
-| `t.values` | returns a [[TensorValues]] object for this tensor.
-| `t.pairs` | returns a [[TensorPairs]] object for this tensor.
-| `t.active.keys` | returns a [[TensorKeys]] object for this tensor, selecting only elements with storage in this tensor.
-| `t.active.values` | returns a [[TensorValues]] object for this tensor, selecting only elements with storage in this tensor.
-| `t.active.pairs` | returns a [[TensorPairs]] object for this tensor, selecting only elements with storage in this tensor.
+| `t.keys` | returns a `TensorKeys` object for this tensor.
+| `t.values` | returns a `TensorValues` object for this tensor.
+| `t.pairs` | returns a `TensorPairs` object for this tensor.
+| `t.active.keys` | returns a `TensorKeys` object for this tensor, selecting only elements with storage in this tensor.
+| `t.active.values` | returns a `TensorValues` object for this tensor, selecting only elements with storage in this tensor.
+| `t.active.pairs` | returns a `TensorPairs` object for this tensor, selecting only elements with storage in this tensor.
 | `t.iterator` | iterates through all pairs `(k, v)`. |
-| `t.pairs` | returns a [[TensorPairs]] object offering methods like foreach and map
+| `t.pairs` | returns a `TensorPairs` object offering methods like foreach and map
 | `t.keysIterator` | iterates through all keys `k`. |
 | `t.valuesIterator` | iterates through all values `v`. |
 | `t.activeIterator` | iterates through all pairs `(k, v)` that are stored in this tensor. Others are presumed to be zero.
@@ -60,25 +60,25 @@ See [UFunc wiki page]() for full list of operators and reduction UFuncs.
 The built-in `Tensor` hierarchy looks something like this:
 * Int-keyed `Tensor`s:
   * `Vector`
-     * [[DenseVector]](TODO): a "normal" array-backed Vector. 
-     * [[SparseVector]](TODO): a sparse vector backed by binary search. *O(log numNonZero)* access to elements with optimizations for in-order traversal. Increasing the number of nonzero elements in the SparseVector (say, via `update`) is expensive, as *O(numNonZero)*.
-     * [[HashVector]](TODO): a sparse vector backed by a quadratic-probing open address hash array. *O(1)* access, but typically less memory efficient than `SparseVector`. No in-order traversal.
+     * [DenseVector](#densevector): a "normal" array-backed Vector. 
+     * [SparseVector](#sparsevector): a sparse vector backed by binary search. *O(log numNonZero)* access to elements with optimizations for in-order traversal. Increasing the number of nonzero elements in the SparseVector (say, via `update`) is expensive, as *O(numNonZero)*.
+     * [HashVector](#hashvector): a sparse vector backed by a quadratic-probing open address hash array. *O(1)* access, but typically less memory efficient than `SparseVector`. No in-order traversal.
   * `Matrix`
-     * [[DenseMatrix]](TODO): a "normal" array-backed `Matrix`. Column-major unless isTranspose is true, in which case it is row-major. (This is consistent with standard BLAS/LAPACK assumptions.)
-     * [[CSCMatrix]](TODO): a still-under-development Compressed Sparse Columns Matrix. Each column of the matrix is analogous to a SparseVector: access to an element is *O(log numNonZeroInColumn)*. 
+     * [DenseMatrix](#densematrix): a "normal" array-backed `Matrix`. Column-major unless isTranspose is true, in which case it is row-major. (This is consistent with standard BLAS/LAPACK assumptions.)
+     * [CSCMatrix](#cscmatrix): a still-under-development Compressed Sparse Columns Matrix. Each column of the matrix is analogous to a SparseVector: access to an element is *O(log numNonZeroInColumn)*. 
 * Arbitrarily keyed `Tensor`s:
-   * [[Counter]](TODO): basically a wrapped `Map[K, V]` with nice defaults and operators.
-   * [[Counter2]](TODO): the "matrix" version of a `Counter`.
+   * [Counter](#counter): basically a wrapped `Map[K, V]` with nice defaults and operators.
+   * [Counter2](#counter2): the "matrix" version of a `Counter`.
 
 ## DenseVector
 
-[`breeze.linalg.DenseVector`](http://scalanlp.org/api/#breeze.linalg.DenseVector) is the simplest Tensor type in Breeze; it's basically a glorified wrapper around an Array that supports numeric operations via the [[NumericOps]] interface. (See the [[Operators]] section for more information.)
+`breeze.linalg.DenseVector` is the simplest Tensor type in Breeze; it's basically a glorified wrapper around an Array that supports numeric operations via the `NumericOps` interface. (See the [Operators](Universal-Functions#operator-ufuncs-1) section for more information.)
 
 DenseVectors are your standard run-of-the-mill vector. They're backed by an Array field called ``data``, an ``offset`` into the data array, a logical ``length`` field, and a ``stride`` field that is the width between components of the vector. Indexing into a DenseVector is defined as follows: ``vec(i) == vec.data(i * stride + offset)``. 
 
 DenseVectors are meant to be fast: their operators are either code-generated or defer to BLAS, and they are @specialized for basic types.
 
-DenseVectors pair naturally with the [[DenseMatrix]] class.
+DenseVectors pair naturally with the [DenseMatrix](#densematrix) class.
 
 ## SparseVector
 
