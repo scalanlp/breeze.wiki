@@ -1,6 +1,6 @@
 Breeze has three basic kinds of data structures: vectors, matrices and counters. All of them are `breeze.linalg.Tensor[K, V]`, which is more or less like a `scala.collection.mutable.Map[K, V]` that is geared towards working with numeric value types. The key type `K` is the index type. For instance, Vectors have a key type of `Int`, while Matrices have a key type of `(Int, Int)`. Counters differs from vectors and matrices in such way that they can be arbitrarily keyed. 
 
-Most of the time you will need only [DenseVector](TODO) and [DenseMatrix](TODO).
+Most of the time you will need only [DenseVector](#densevector) and [DenseMatrix](#densematrix).
 
 ## Tensor Methods
 
