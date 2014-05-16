@@ -1,4 +1,4 @@
-In this tutorial, we assume that you already have [installed](TODO) Breeze.
+In this tutorial, we assume that you already have [[installed|Installation]] Breeze.
 
 Breeze is modeled on Scalala, and so if you're familiar with it, you'll be familiar with Breeze. First,  import the linear algebra package:
 
@@ -116,7 +116,7 @@ res13: breeze.linalg.DenseMatrix[Int] =
 
 ### Operators
 
-All Tensors support a set of operators, similar to those used in Matlab or Numpy. See [[Breeze Linear Algebra]] for a list of most of the operators and various operations. Some of the basic ones are reproduced here, to give you an idea.
+All Tensors support a set of operators, similar to those used in Matlab or Numpy. See [[Linear Algebra Cheat-Sheet]] for a list of most of the operators and various operations. Some of the basic ones are reproduced here, to give you an idea.
 
 | Operation | Breeze | Matlab | Numpy |
 |---|---|---|---|
@@ -237,7 +237,7 @@ scala> diffg.gradientAt(DenseVector(3,0,1))
 breeze.linalg.DenseVector[Double] = DenseVector(1.000000082740371E-5, -5.999990000127297, -3.999990000025377)
 ```
 
-Ok, now let's optimize `f`. The easiest routine to use is just [LBFGS](TODO), which is a quasi-Newton method that works well for most problems.
+Ok, now let's optimize `f`. The easiest routine to use is just `LBFGS`, which is a quasi-Newton method that works well for most problems.
 
 ```scala
 scala> val lbfgs = new LBFGS[DenseVector[Double]](maxIter=100, m=3) // m is the memory. anywhere between 3 and 7 is fine. The larger m, the more memory is needed.
@@ -299,7 +299,7 @@ We also have specialized routines for bipartite matching (`KuhnMunkres` and `Com
 
 Note that you need to install `breeze-viz`, which is available [here](https://github.com/scalanlp/breeze-viz).
 
-Breeze continues most of the functionality of Scalala's plotting facilities, though the API is somewhat different (in particular, more object oriented.) These methods are documented in [scaladoc](TODO) for the traits in the `breeze.plot` package object. First, let's plot some lines and save the image to file. All the actual plotting work is done by the excellent [`JFreeChart`](http://www.jfree.org/jfreechart/) library.
+Breeze continues most of the functionality of Scalala's plotting facilities, though the API is somewhat different (in particular, more object oriented.) These methods are documented in scaladoc for the traits in the `breeze.plot` package object. First, let's plot some lines and save the image to file. All the actual plotting work is done by the excellent [`JFreeChart`](http://www.jfree.org/jfreechart/) library.
 
 ```scala
 import breeze.linalg._
@@ -335,3 +335,7 @@ f2.subplot(0) += image(DenseMatrix.rand(200,200))
 f2.saveas("image.png")
 ```
 ![two plots](http://scalanlp.org/examples/image.png)
+
+## Where to go next?
+
+After reading this quickstart, you can go to other wiki pages, especially [[Linear Algebra Cheat-Sheet]] and [[Data Structures]].
