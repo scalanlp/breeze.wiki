@@ -10,7 +10,7 @@ set scalaVersion := "2.10.3"
 console
 ```
 
-That's all! Now, you can go to [quickstart](TODO) or read the instruction for recommended installation way:
+That's all! Now, you can go to [[Quickstart]] or read the instruction for recommended installation way:
 
 ## Recommended installation
 
