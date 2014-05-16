@@ -2,7 +2,7 @@ Breeze is a generic, clean and powerful **[Scala](http://www.scala-lang.org/) nu
 
 Breeze is a part of [[ScalaNLP project]], a scientific computing platform for [Scala](http://www.scala-lang.org/). Other modules are [Breeze-viz](https://github.com/scalanlp/breeze-viz) (visualization library), [Nak](https://github.com/scalanlp/nak) (machine learning), [Chalk](https://github.com/scalanlp/chalk) (natural language processing), [Epic](https://github.com/dlwh/epic) (Parsing and Structured Prediction) and [Junto](https://github.com/scalanlp/junto) (label propagation).
 
-Discuss and get help on our [mailing list](https://groups.google.com/forum/#!forum/scala-breeze) or StackOverflow questions using [scala-breeze](http://stackoverflow.com/questions/tagged/scala-breeze) tag. See our [documentation](https://github.com/scalanlp/breeze/wiki/_pages). [[Want to contribute?|Contribution]]
+Discuss and get help on our [mailing list](https://groups.google.com/forum/#!forum/scala-breeze) or StackOverflow questions using [scala-breeze](http://stackoverflow.com/questions/tagged/scala-breeze) tag. [[Want to contribute?|Contribution]]
 
 ## See Breeze in action!
 
