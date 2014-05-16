@@ -3,7 +3,7 @@ We need your help! Here's how you can contribute:
   * Take a look at the [Issues page](https://github.com/scalanlp/breeze/issues), especially those with the #helpwanted tag. Implement any of these.
   * File bugs or feature requests. Asking questions on the mailing list is great too. If you're confused by something, it means we need to add a new feature or document an existing one better.
   * Look at the [Matlab function reference](http://www.mathworks.com/help/matlab/functionlist.html) and implement functions that seem to be missing. (Unit tests, please!)
-  * Help improve the [[UserGuide]] or anything else on the wiki.
+  * Help improve the [[Quickstart]] or anything else on the wiki.
   * Contribute examples that use Breeze to the [Breeze Examples repository](https://github.com/dlwh/breeze-examples)
   * Tackle a bigger project! Want to make a GPU vector library? Want to rework the visualization component? We'd love to have you join us!
 
