@@ -1,6 +1,6 @@
-An UFunc (Universal Function) is conceptually a function that can operate on scalars, vectors, matrices, counters and, with little effort, your own collection types. It's much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html).
+An UFunc (Universal Function) is conceptually a function that can operate on scalars, vectors, matrices, counters and, with a little effort, your own collection types. It's much like [Numpy's Universal Functions](http://docs.scipy.org/doc/numpy/reference/ufuncs.html).
 
-UFuncs makes Breeze very extensible. With little effort, you can add new collection type (e.g. Vector) and reuse all builtin UFuncs. Or if you want to add a new numeric type that supports operations like `log`, you can define UFunc implementations for those operations and then use UFuncs on collections of your data type.
+UFuncs makes Breeze very extensible. With little effort, you can add a new collection type (e.g. Vector) and reuse all builtin UFuncs. Or if you want to add a new numeric type that supports operations like `log`, you can define UFunc implementations for those operations and then use UFuncs on collections of your data type.
 
 All code snippets at this page assume that you have imported necessary packages:
 
@@ -160,7 +160,7 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 
 #### Basic Arithmetic
 
-| name              | example                 | in-place usage        |
+| Name              | Example                 | In-place usage        |
 |:-----------------:|:-----------------------:|:---------------------:|
 | `OpAdd`           | `a + b`, `a :+ b`       | `a += b`, `a :+= b`   |
 | `OpSub`           | `a - b`, `a :- b`       | `a -= b`, `a :-= b`   |
@@ -194,7 +194,7 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 
   * `sum`: Returns `a(1) + ... + a(n)`.
   * `product`: Returns `a(1) * ... * a(n)`.
-  * `softmax`: TODO.
+  * `softmax`: Return the [softmax](http://en.wikipedia.org/wiki/Softmax_function) of the collection. `log(exp(a(n)) + ... exp(a(n)))`.
   * `any`: Returns true if any element is non-zero.
   * `all`: Returns true if all elements are non-zero.
   * `min`, `max`: Fast implementation for performance critical loops where `arr.max`/`arr.min` is too slow.
