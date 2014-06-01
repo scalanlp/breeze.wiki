@@ -1,4 +1,4 @@
-Breeze is a generic, clean and powerful **[Scala](http://www.scala-lang.org/) numerical processing library** patterned after [NumPy](http://www.numpy.org/), [Matlab](http://en.wikipedia.org/wiki/MATLAB) and [R](http://www.r-project.org/) and licensed under [Apache Public License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). Breeze, previously known as **Scalala**, provides dense linear algebra, numerical routines, optimization, random number generators and signal processing among others. The latest release is **0.8** and the current version is 0.8-SNAPSHOT. The minimum Scala version is 2.10.3. 
+Breeze is a generic, clean and powerful **[Scala](http://www.scala-lang.org/) numerical processing library** patterned after [NumPy](http://www.numpy.org/), [Matlab](http://en.wikipedia.org/wiki/MATLAB) and [R](http://www.r-project.org/) and licensed under [Apache Public License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). Breeze, previously known as **Scalala**, provides dense linear algebra, numerical routines, optimization, random number generators and signal processing among others. The latest release is **0.8.1** and the current version is 0.8.2-SNAPSHOT. The minimum Scala version is 2.11.1. 
 
 Breeze is a part of [[ScalaNLP project]], a scientific computing platform for [Scala](http://www.scala-lang.org/). Other modules are [Breeze-viz](https://github.com/scalanlp/breeze-viz) (visualization library), [Nak](https://github.com/scalanlp/nak) (machine learning), [Chalk](https://github.com/scalanlp/chalk) (natural language processing), [Epic](https://github.com/dlwh/epic) (Parsing and Structured Prediction) and [Junto](https://github.com/scalanlp/junto) (label propagation).
 
@@ -10,9 +10,9 @@ Install Breeze in two shakes using sbt or see [other installation ways](https://
 
 ```scala
 $ sbt
-set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.7"
+set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.8.1"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
-set scalaVersion := "2.10.3"
+set scalaVersion := "2.11.1"
 console
 ```
 
