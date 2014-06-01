@@ -66,6 +66,6 @@ class DummyInterpolator() extends UnivariateInterpolator {
 }
 ```
 
-No matter which way you implement your interpolator, it's always an universal
-function and, therefore, it automatically plays well when you pass an vector
+No matter which way you implement your interpolator, it's always [[an universal
+function|Universal Functions]] and, therefore, it automatically plays well when you pass an vector
 or matrix instead of a plain double.
