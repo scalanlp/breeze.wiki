@@ -84,7 +84,6 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Elementwise max                     |`max(a)`     |`max(a)`                                             |`a.max()`
 |Elementwise argmax                  |`argmax(a)`  |`[v i] = max(a); i`                                  |`a.argmax()`
 
-†: new in 0.7-SNAPSHOT
 
 ### Sum
 
@@ -162,7 +161,7 @@ implicit conversions from Scala’s basic types to complex types.
 ## Numeric functions
 
 Breeze contains a fairly comprehensive set of special functions under
-the `Breeze.numerics._` import. These functions can be applied to single
+the `breeze.numerics._` import. These functions can be applied to single
 elements, vectors or matrices of Doubles. This includes versions of the
 special functions from `scala.math` that can be applied to vectors and
 matrices. Any function acting on a basic numeric type can “vectorized”,
@@ -255,56 +254,24 @@ evoke “foreach” visually. Here are some examples:
     assert(res === DenseMatrix((3.0, 3.0, 3.0), (4.0, 4.0, 4.0)))
 
     val m = DenseMatrix((1.0, 3.0), (4.0, 4.0))
+    // unbroadcasted sums all elements
+    assert(sum(m) === 12.0)
+    assert(mean(m) === 3.0)
+
+    assert(sum(m(*, ::)) === DenseVector(4.0, 8.0))
+    assert(sum(m(::, *)) === DenseMatrix((5.0, 7.0)))
+
     assert(mean(m(*, ::)) === DenseVector(2.0, 4.0))
     assert(mean(m(::, *)) === DenseMatrix((2.5, 3.5)))
+
+
 ```
 
-## Universal functions (UFunc)
-
-Breeze contains a fairly comprehensive set of special functions under
-the `Breeze.numerics._` import. These functions can be applied to single
-elements, vectors or matrices of Doubles. This includes versions of the
-special functions from `scala.math` that can be applied to vectors and
-matrices. Any function acting on a basic numeric type can “vectorized”,
-to a UFunc function, which can act elementwise on vectors and matrices:
-```scala
-val v = DenseVector(1.0,2.0,3.0)
-exp(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
-```
-
-UFuncs can also be used in-place on Vectors and Matrices:
-```scala
-val v = DenseVector(1.0,2.0,3.0)
-exp(v) // == DenseVector(2.7182818284590455, 7.38905609893065, 20.085536923187668)
-```
-
-Some UFuncs are more like “reduction” functions than like “vectorized
-functions.” For instance, sum computes the sum of the entries in a
-matrix or vector.
-
-```scala
-val r = DenseMatrix.rand(5,5)
-
-// sum all elements
-sum(r): Double 
-```
-
-`sum` and `mean` can also operate on the rows or columns of a matrix
-independently, using broadcasting:
-
-```scala
-// mean of each row into a single column
-mean(r(*, ::))
-
-// sum of each column into a single row
-sum(r(::, *))
-```
-
-The UFunc trait is similar to numpy’s concept of ufuncs.  See [[Universal Functions]] for more information on Breeze UFuncs.
+The UFunc trait is similar to numpy’s ufunc.  See [[Universal Functions]] for more information on Breeze UFuncs.
 
 ## Casting and type safety
 
-Compared to Numpy and Matlab, Breeze requires you to be more explicit about the types of your variables. When you create a new vector for example, you must specify a type (such as in `DenseVector.zeros[Double](n)`) in cases where a type can not be inferred automatically. Automatic inference will occur when you create a vector by passing its initial values in (`DenseVector`). A common mistake is using integers for initialisation (i.e. `DenseVector`), which would give a matrix of integers instead of doubles. Both Numpy and Matlab would default to doubles instead.
+Compared to Numpy and Matlab, Breeze requires you to be more explicit about the types of your variables. When you create a new vector for example, you must specify a type (such as in `DenseVector.zeros[Double](n)`) in cases where a type can not be inferred automatically. Automatic inference will occur when you create a vector by passing its initial values in (`DenseVector`). A common mistake is using integers for initialisation (e.g. `DenseVector`), which would give a matrix of integers instead of doubles. Both Numpy and Matlab would default to doubles instead.
 
 Breeze will not convert integers to doubles for you in most expressions. Simple operations like `a :+
 3` when `a` is a `DenseVector[Double]` will not compile. Breeze provides a convert function, which can be used to explicitly cast. You can also use `v.mapValues(_.toDouble)`.
@@ -330,6 +297,6 @@ pure Java. Set your logger settings to `ALL` for the
 netlib-java project page for more details.
 
 Currently vectors and matrices over types other than `Double`, `Float`
-and `Int` are boxed, and will typically be a lot slower. If you find
+and `Int` are boxed, so they will typically be a lot slower. If you find
 yourself needing other AnyVal types like `Long` or `Short`, please ask
 on the list about possibly adding support for them.
