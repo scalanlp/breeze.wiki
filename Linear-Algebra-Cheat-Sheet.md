@@ -47,7 +47,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Operation                 |Breeze                                           |Matlab       |Numpy
 |--------------------------|-------------------------------------------------|-------------|-------------
 |Basic Indexing            |`a(0,1)`                                         |`a(1,2)`     |`a[0,1]`
-|Extract subset of vector  |`a(1 to 4)` or `a(1 until 5)` or `a.slice(1,4)`  |`a(2:5)`     |`a[1:4]`
+|Extract subset of vector  |`a(1 to 4)` or `a(1 until 5)` or `a.slice(1,5)`  |`a(2:5)`     |`a[1:5]`
 |(negative steps)          |`a(5 to 0 by -1)`                                |`a(6:-1:1)`  |`a[5:0:-1]`
 |(tail)                    |`a(1 to -1)`                                     |`a(2:end)`   |`a[1:]`
 |(last element)            |`a( -1 )`                                        |`a(end)`     |`a[-1]`
