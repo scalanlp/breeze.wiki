@@ -31,7 +31,7 @@ scala> simpson_integral(f, 0, 1, 2000)
 
 The arguments are:
 
-* the function whose integral we want to compute; should be `Function[Double, Double]`
+* the function whose integral we want to compute; should be `Double => Double`
 * the beginning of the integration range
 * the end of the integration range
 * accuracy -- the number of nodes; higher the number, more accurate the
