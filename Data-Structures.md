@@ -2,6 +2,8 @@ Breeze has three basic kinds of data structures: vectors, matrices and counters.
 
 Most of the time you will need only [DenseVector](#densevector) and [DenseMatrix](#densematrix).
 
+For a UML-like diagram of implementation details, see [here](https://api.genmymodel.com/projects/a690dcbc-64c8-4101-97dd-59f64597f5b7/diagrams/_XELXc3b9EDGZRv1Ax7bzSg/svg)
+
 ## Tensor Methods
 
 Tensors have a lot of methods defined on them, mostly from their parent traits `breeze.linalg.NumericOps` and `breeze.linalg.QuasiTensor`. The former defines operators that you use for adding, multiplication, etc. The latter defines operations relevant to selecting elements from the tensor.
