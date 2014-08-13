@@ -14,15 +14,15 @@ That's all! Now, you can go to [[Quickstart]] or read the instruction for recomm
 
 ## Recommended installation
 
-We assume, that you have installed `SBT` 0.10.x or later. Add these lines to your SBT project definition:
+We assume, that you have installed `SBT` 0.13.x or later. Add these lines to your SBT project definition:
 
 ```scala
 libraryDependencies  ++= Seq(
             // other dependencies here
-            "org.scalanlp" % "breeze_2.10" % "0.7",
+            "org.scalanlp" % "breeze_2.10" % "0.9",
             // native libraries are not included by default. add this if you want them (as of 0.7)
             // native libraries greatly improve performance, but increase jar sizes.
-            "org.scalanlp" % "breeze-natives_2.10" % "0.7"
+            "org.scalanlp" % "breeze-natives_2.10" % "0.9"
 )
 
 resolvers ++= Seq(
@@ -31,18 +31,17 @@ resolvers ++= Seq(
 )
 
 // Scala 2.9.2 is still supported for 0.2.1, but is dropped afterwards.
-// Don't use an earlier version of 2.10, you will probably get weird compiler crashes.
-scalaVersion := "2.10.3"
+scalaVersion := "2.11.1" // or 2.10.3 or later
 ```
 
 Then run `sbt update` so SBT will download them from maven central.
 
 ### Get the trunk version
 
-If you want to use `0.8-SNAPHOST` version instead of the latest release, which is `0.7`, add to `libraryDependencies`:
+If you want to use `0.10-SNAPHOST` version instead of the latest release, which is `0.7`, add to `libraryDependencies`:
 
 ```scala
-"org.scalanlp" %% "breeze" % "0.8-SNAPSHOT"
+"org.scalanlp" %% "breeze" % "0.10-SNAPSHOT"
 ```
 
 and insert into `resolvers`:
@@ -59,13 +58,13 @@ Maven looks like this:
 <dependency>
   <groupId>org.scalanlp</groupId>
 	<artifactId>breeze_2.10</artifactId>
-	<version>0.6.1</version>
+	<version>0.9</version>
 </dependency>
 ```
 
 ## Other build tools
 
-http://mvnrepository.com/artifact/org.scalanlp/breeze-math_2.10/0.6.1 (as an example) is a great resource for finding other configuration examples for other build tools.
+http://mvnrepository.com/artifact/org.scalanlp/breeze_2.11/0.9 (as an example) is a great resource for finding other configuration examples for other build tools.
 
 ## Building Breeze
 
