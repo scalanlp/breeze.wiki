@@ -1,6 +1,6 @@
-Breeze is a generic, clean and powerful **[Scala](http://www.scala-lang.org/) numerical processing library** patterned after [NumPy](http://www.numpy.org/), [Matlab](http://en.wikipedia.org/wiki/MATLAB) and [R](http://www.r-project.org/) and licensed under [Apache Public License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). Breeze, previously known as **Scalala**, provides dense linear algebra, numerical routines, optimization, random number generators and signal processing among others. The latest release is **0.8.1** and the current version is 0.8.2-SNAPSHOT. The minimum Scala version is 2.11.1. 
+Breeze is a generic, clean and powerful **[Scala](http://www.scala-lang.org/) numerical processing library** patterned after [NumPy](http://www.numpy.org/), [Matlab](http://en.wikipedia.org/wiki/MATLAB) and [R](http://www.r-project.org/) and licensed under [Apache Public License 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). Breeze, previously known as Scalala, provides dense linear algebra, numerical routines, optimization, random number generators and signal processing among others. The latest release is **0.9** and the current version is 0.10-SNAPSHOT. The minimum Scala version is 2.11.1 for the 2.11.x series and 2.10.3 for the 2.10.x series
 
-Breeze is a part of [[ScalaNLP project]], a scientific computing platform for [Scala](http://www.scala-lang.org/). Other modules are [Breeze-viz](https://github.com/scalanlp/breeze-viz) (visualization library), [Nak](https://github.com/scalanlp/nak) (machine learning), [Chalk](https://github.com/scalanlp/chalk) (natural language processing), [Epic](https://github.com/dlwh/epic) (Parsing and Structured Prediction) and [Junto](https://github.com/scalanlp/junto) (label propagation).
+Breeze is a part of [[ScalaNLP project]], a scientific computing platform for [Scala](http://www.scala-lang.org/). Other modules are [Breeze-viz](https://github.com/scalanlp/breeze-viz) (visualization library), [Nak](https://github.com/scalanlp/nak) (machine learning),  [Epic](https://github.com/dlwh/epic) (Natural Language Processing and Structured Prediction) and [Junto](https://github.com/scalanlp/junto) (label propagation).
 
 Discuss and get help on our [mailing list](https://groups.google.com/forum/#!forum/scala-breeze) or StackOverflow questions using [scala-breeze](http://stackoverflow.com/questions/tagged/scala-breeze) tag. [[Want to contribute?|Contribution]]
 
@@ -10,10 +10,10 @@ Install Breeze in two shakes using sbt or see [other installation ways](https://
 
 ```scala
 $ sbt
-set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.8.1"
+set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.9"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 set scalaVersion := "2.11.1"
 console
 ```
 
-Once you got Breeze installed, see our [[quickstart]] and [this introduction](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/)!
+Once you have Breeze installed, see our [[quickstart]] and [this introduction](http://darrenjw.wordpress.com/2013/12/30/brief-introduction-to-scala-and-breeze-for-statistical-computing/)!
