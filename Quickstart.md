@@ -132,8 +132,6 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 | Ceiling | ``ceil(a)``| ``ceil(a)`` | ``ceil(a)`` |
 | Floor | ``floor(a)``| ``floor(a)`` | ``floor(a)`` |
 
-†: new in 0.7
-
 ### Broadcasting
 
 Sometimes we want to apply an operation to every row or column of a matrix, as a unit. For instance, you might want to compute the mean of each row, or add a vector to every column. Adapting a matrix so that operations can be applied column-wise or row-wise is called **broadcasting**. Languages like R and numpy automatically and implicitly do broadcasting, meaning they won't stop you if you accidentally add a matrix and a vector. In Breeze, you have to signal your intent using the broadcasting operator `*`. The `*` is meant to evoke "foreach" visually. Here are some examples:
