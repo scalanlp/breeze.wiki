@@ -4,7 +4,7 @@ If you want to only feel Breeze and give it a chance and you don't want to bothe
 
 ```scala
 $ sbt
-set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.7"
+set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.9"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 set scalaVersion := "2.10.3"
 console
