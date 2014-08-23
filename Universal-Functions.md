@@ -194,7 +194,7 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 
   * `sum`: Returns `a(1) + ... + a(n)`.
   * `product`: Returns `a(1) * ... * a(n)`.
-  * `softmax`: Return the [softmax](http://en.wikipedia.org/wiki/Softmax_function) of the collection. `log(exp(a(n)) + ... exp(a(n)))`.
+  * `softmax`: Return the [softmax](http://en.wikipedia.org/wiki/Softmax_function) of the collection. `log(exp(a(1)) + ... exp(a(n)))`.
   * `any`: Returns true if any element is non-zero.
   * `all`: Returns true if all elements are non-zero.
   * `min`, `max`: Fast implementation for performance critical loops where `arr.max`/`arr.min` is too slow.
