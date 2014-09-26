@@ -1,11 +1,10 @@
 # Interpolation
 
-`breeze.interpolation` module supports interpolation facilities for data in
-both one dimension (univariate interpolation) and many dimensions
-(multivariate interpolation). At this moment, there is only linear and cubic
-univariate interpolation available, but you are encouraged to contribute to
-Breeze and write other interpolators like quadratic, nearest and zero
-interpolators.
+`breeze.interpolation` module currently supports interpolation facilities
+for data in one dimension (univariate interpolation). At this moment, there
+is only linear and cubic univariate interpolation available, but you are
+encouraged to contribute to Breeze and write other interpolators like
+quadratic, nearest and zero interpolators, as well as multivariate interpolation.
 
 All examples in this document assumes that you've imported necessary modules:
 
