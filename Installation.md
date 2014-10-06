@@ -4,9 +4,9 @@ If you want to only feel Breeze and give it a chance and you don't want to bothe
 
 ```scala
 $ sbt
-set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.9"
+set scalaVersion := "2.10.3" // or 2.11.3
+set libraryDependencies += "org.scalanlp" %% "breeze" % "0.10"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
-set scalaVersion := "2.10.3"
 console
 ```
 
@@ -19,10 +19,10 @@ We assume, that you have installed `SBT` 0.13.x or later. Add these lines to you
 ```scala
 libraryDependencies  ++= Seq(
             // other dependencies here
-            "org.scalanlp" % "breeze_2.10" % "0.9",
+            "org.scalanlp" %% "breeze" % "0.10",
             // native libraries are not included by default. add this if you want them (as of 0.7)
             // native libraries greatly improve performance, but increase jar sizes.
-            "org.scalanlp" % "breeze-natives_2.10" % "0.9"
+            "org.scalanlp" %% "breeze-natives" % "0.10"
 )
 
 resolvers ++= Seq(
@@ -38,10 +38,10 @@ Then run `sbt update` so SBT will download them from maven central.
 
 ### Get the trunk version
 
-If you want to use `0.10-SNAPHOST` version instead of the latest release, which is `0.7`, add to `libraryDependencies`:
+If you want to use `0.11-SNAPHOST` version instead of the latest release, which is `0.10`, add to `libraryDependencies`:
 
 ```scala
-"org.scalanlp" %% "breeze" % "0.10-SNAPSHOT"
+"org.scalanlp" %% "breeze" % "0.11-SNAPSHOT"
 ```
 
 and insert into `resolvers`:
@@ -58,13 +58,13 @@ Maven looks like this:
 <dependency>
   <groupId>org.scalanlp</groupId>
 	<artifactId>breeze_2.10</artifactId>
-	<version>0.9</version>
+	<version>0.10</version>
 </dependency>
 ```
 
 ## Other build tools
 
-http://mvnrepository.com/artifact/org.scalanlp/breeze_2.11/0.9 (as an example) is a great resource for finding other configuration examples for other build tools.
+http://mvnrepository.com/artifact/org.scalanlp/breeze_2.11/0.10 (as an example) is a great resource for finding other configuration examples for other build tools.
 
 ## Building Breeze
 
