@@ -67,7 +67,7 @@ The built-in `Tensor` hierarchy looks something like this:
      * [HashVector](#hashvector): a sparse vector backed by a quadratic-probing open address hash array. *O(1)* access, but typically less memory efficient than `SparseVector`. No in-order traversal.
   * `Matrix`
      * [DenseMatrix](#densematrix): a "normal" array-backed `Matrix`. Column-major unless isTranspose is true, in which case it is row-major. (This is consistent with standard BLAS/LAPACK assumptions.)
-     * [CSCMatrix](#cscmatrix): a still-under-development Compressed Sparse Columns Matrix. Each column of the matrix is analogous to a SparseVector: access to an element is *O(log numNonZeroInColumn)*. 
+     * [CSCMatrix](#cscmatrix-sparse-matrix): a still-under-development Compressed Sparse Columns Matrix. Each column of the matrix is analogous to a SparseVector: access to an element is *O(log numNonZeroInColumn)*. 
 * Arbitrarily keyed `Tensor`s:
    * [Counter](#counter): basically a wrapped `Map[K, V]` with nice defaults and operators.
    * [Counter2](#counter2): the "matrix" version of a `Counter`.
