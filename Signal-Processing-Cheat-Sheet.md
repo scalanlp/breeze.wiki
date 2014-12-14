@@ -6,8 +6,8 @@ See the ScalaDoc for a description of each parameter._
 
 | Operation | Breeze | Numpy | Matlab  |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| Convolve | `convolve( denseVector )` | `` | ``  |
-| Correlate | `correlate( denseVector )`  |  `` |  ``|
+| Convolve | `convolve[Input, KernelType, Output]` | `` | ``  |
+| Correlate | `correlate[Input, KernelType, Output]`  |  `` |  ``|
 ~~these Breeze functions will use fft convolution by default for floating point DenseMatrixes and DenseVectors. For Int and Long DV/DMs, you can specify fft convolution by specifying the optional argument `optMethod = OptMethod.FFT`~~
 
 ## Transforms
