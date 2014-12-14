@@ -14,24 +14,24 @@ See the ScalaDoc for a description of each parameter._
 
 | Operation | Breeze | Numpy |  Matlab | 
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| 1D Fourier transform | `fourierTr( denseVector )` | `fft( a )` | `fft( a )`  |
-| 1D Inverse Fourier transform | `iFourierTr( denseVector )`  |  `ifft( a  )` |  `ifft( a )` |
-| 2D Fourier Transform | `fourierTr( denseMatrix )`  | `fft2( a )` | `fft2( a )` |
+| 1D Fourier transform | `fourierTr( data: Array[Complex )` | `fft( a )` | `fft( a )`  |
+| 1D Inverse Fourier transform | `iFourierTr(data: Array[Complex])`  |  `ifft( a  )` |  `ifft( a )` |
+| 2D Fourier Transform | `fourierTr2C(data: Array[Array[Complex]])`  | `fft2( a )` | `fft2( a )` |
 | 2D Inverse Fourier Transform | `iFourierTr( denseMatrix )`  | `ifft2( a )` |  `ifft2( a )` |
 
 ## Convenience Functions for DFT
 | Operation | Breeze | Numpy | Matlab |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Fourier frequencies | `fourierFreq( n, dt = (timestep) )` or `fourierFreq( n, fs = (sample freq) )` | `fftfreq(n, dt)` |  ---  |
-| Fourier shift | `fourierShift( denseVector )` | `fftshift( a )` | `fftshift( a )` |
-| (inverse) | `iFourierShift( denseVector )` | `ifftshift( a )` | `ifftshift( a )` |
+| Fourier shift | `fourierShift( data: Array[Double] )` | `fftshift( a )` | `fftshift( a )` |
+| (inverse) | `iFourierShift( data: Array[Double] )` | `ifftshift( a )` | `ifftshift( a )` |
 
 ## Filtering
 | Operation | Breeze | Numpy | Matlab | 
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Filter | `filter( denseVector, denseVector )` | `` | ``  |
-| Bandpass Filter | `filterBP( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
-| Bandstop Filter | `filterBS( denseVector, (omega0, omega1), taps = 512 )` | `` | ``  |
-| Lowpass Filter | `filterLP( denseVector, omega, taps = 512 )` | `` | ``  |
-| Highpass Filter | `filterHP( denseVector, omega, taps = 512 )` | `` | ``  |
-| Median Filter | `filterMedian( denseVector, windowLength )` | `` | ``  |
+| Bandpass Filter | `filterBP( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
+| Bandstop Filter | `filterBS( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
+| Lowpass Filter | `filterLP( data: Array[Double], omega: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
+| Highpass Filter | `filterHP( data: Array[Double], omega: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
+| Median Filter | `filterMedian( data: DenseVector[Input], windowLength: Int, overhang: OptOverhang = OptOverhang.PreserveLength )` | `` | ``  |
