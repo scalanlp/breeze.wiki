@@ -17,7 +17,7 @@ See the ScalaDoc for a description of each parameter._
 | 1D Fourier transform | `fourierTr( data: Array[Complex )` | `fft( a )` | `fft( a )`  |
 | 1D Inverse Fourier transform | `iFourierTr(data: Array[Complex])`  |  `ifft( a  )` |  `ifft( a )` |
 | 2D Fourier Transform | `fourierTr2C(data: Array[Array[Complex]])`  | `fft2( a )` | `fft2( a )` |
-| 2D Inverse Fourier Transform | `iFourierTr( denseMatrix )`  | `ifft2( a )` |  `ifft2( a )` |
+| 2D Inverse Fourier Transform | `iFourierTr( data: Array[Array[Complex]] )`  | `ifft2( a )` |  `ifft2( a )` |
 
 ## Convenience Functions for DFT
 | Operation | Breeze | Numpy | Matlab |
@@ -29,7 +29,7 @@ See the ScalaDoc for a description of each parameter._
 ## Filtering
 | Operation | Breeze | Numpy | Matlab | 
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| Filter | `filter( denseVector, denseVector )` | `` | ``  |
+| Filter | `filter( data: Input, kernel: Kernel, overhang: OptOverhang = OptOverhang.PreserveLength, padding: OptPadding = OptPadding.Zero )` | `` | ``  |
 | Bandpass Filter | `filterBP( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
 | Bandstop Filter | `filterBS( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
 | Lowpass Filter | `filterLP( data: Array[Double], omega: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
