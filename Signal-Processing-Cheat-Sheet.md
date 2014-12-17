@@ -29,9 +29,9 @@ See the ScalaDoc for a description of each parameter._
 ## Filtering
 | Operation | Breeze | Numpy | Matlab | 
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| Filter | `filter( data: Input, kernel: Kernel, overhang: OptOverhang = OptOverhang.PreserveLength, padding: OptPadding = OptPadding.Zero )` | `` | ``  |
-| Bandpass Filter | `filterBP( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
-| Bandstop Filter | `filterBS( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
-| Lowpass Filter | `filterLP( data: Array[Double], omega: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
-| Highpass Filter | `filterHP( data: Array[Double], omega: Double, sampleRate: Double, taps = 512 )` | `` | ``  |
-| Median Filter | `filterMedian( data: DenseVector[Input], windowLength: Int, overhang: OptOverhang = OptOverhang.PreserveLength )` | `` | ``  |
+| Filter | `filter( data: Input, kernel: Kernel, overhang: OptOverhang = OptOverhang.PreserveLength, padding: OptPadding = OptPadding.Zero )` | `---` | `---`  |
+| Bandpass Filter | `filterBP( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `---` | `---`  |
+| Bandstop Filter | `filterBS( data: Array[Double], omegaLow: Double, omegaHigh: Double, sampleRate: Double, taps = 512 )` | `---` | `---`  |
+| Lowpass Filter | `filterLP( data: Array[Double], omega: Double, sampleRate: Double, taps = 512 )` | `---` | `---`  |
+| Highpass Filter | `filterHP( data: Array[Double], omega: Double, sampleRate: Double, taps = 512 )` | `---` | `---`  |
+| Median Filter | `filterMedian( data: DenseVector[Input], windowLength: Int, overhang: OptOverhang = OptOverhang.PreserveLength )` | `---` | `---`  |
