@@ -202,7 +202,7 @@ scala> import breeze.optimize._
 
 scala>  val f = new DiffFunction[DenseVector[Double]] {
      |               def calculate(x: DenseVector[Double]) = {
-     |                 (norm((x - 3.) :^ 2.,1.),(x * 2.) - 6.);
+     |                 (norm((x - 3d) :^ 2d,1d),(x * 2d) - 6d);
      |               }
      |             }
 f: java.lang.Object with breeze.optimize.DiffFunction[breeze.linalg.DenseVector[Double]] = $anon$1@617746b2
