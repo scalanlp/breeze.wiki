@@ -97,7 +97,7 @@ scala> m := DenseMatrix.zeros[Int](3,3)
 java.lang.IllegalArgumentException: requirement failed: Matrices must have same number of row
 ```
 
-Sub-matrices can be sliced and updated, and literal matrices can be specified using a simple tuple-based syntax. **Unlike Scalala, only range slices are supported, and only the columns (or rows for a transposed matrix) can have a Range step size different form 1.**
+Sub-matrices can be sliced and updated, and literal matrices can be specified using a simple tuple-based syntax. **Unlike Scalala, only range slices are supported, and only the columns (or rows for a transposed matrix) can have a Range step size different from 1.**
 
 ```scala
 scala> m(0 to 1, 0 to 1) := DenseMatrix((3,1),(-1,-2)) 
