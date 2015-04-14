@@ -295,8 +295,6 @@ We also have specialized routines for bipartite matching (`KuhnMunkres` and `Com
 
 **This API is highly experimental. It may change greatly. **
 
-Note that you need to install `breeze-viz`, which is available [here](https://github.com/scalanlp/breeze-viz).
-
 Breeze continues most of the functionality of Scalala's plotting facilities, though the API is somewhat different (in particular, more object oriented.) These methods are documented in scaladoc for the traits in the `breeze.plot` package object. First, let's plot some lines and save the image to file. All the actual plotting work is done by the excellent [`JFreeChart`](http://www.jfree.org/jfreechart/) library.
 
 ```scala
