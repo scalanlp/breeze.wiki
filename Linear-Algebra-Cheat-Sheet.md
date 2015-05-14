@@ -26,6 +26,8 @@ import breeze.numerics._
 | Zeroed vector                   | `DenseVector.zeros[Double](n)`                | `zeros(n)`      | `zeros(n)`
 | Vector of ones                  | `DenseVector.ones[Double](n)`                 | `ones(n)`       | `ones(n)`
 | Vector of particular number     | `DenseVector.fill(n){5.0}`                    | `ones(n) * 5`   | `ones(n) * 5`
+| Range of double values          | `Vector.rangeD(start,stop,step)               |                 |
+| Division of range into n values | `DenseVector.linspace(start,stop,numvals)     |                 |
 | Identity matrix                 | `DenseMatrix.eye[Double](n)`                  | `eye(n)`        | `eye(n)`
 | Diagonal matrix                 | `diag(DenseVector(1.0,2.0,3.0))`              | `diag([1 2 3])` | `diag((1,2,3))`
 | Matrix inline creation          | `DenseMatrix((1.0,2.0), (3.0,4.0))`           | `[1 2; 3 4]`    | `array([ [1,2], [3,4] ])`
