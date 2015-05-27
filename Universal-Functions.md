@@ -290,11 +290,20 @@ object Complex {
 
 Now, `log(Complex(1.0, 1.0))` works as well.
 
-Another thing that's nice is that we can implicit functions to automatically add operations for collections of things. There is a special class of UFuncs called "MappingUFuncs" that work elementwise over their input (e.g. sin, cos), rather than doing some kind of reduction or aggregation (e.g. sum, mean). `log` is a member of this class. MappingUFuncs automatically allow implementations for all Vector types, Arrays, Matrices, and Counters if the underlying value type has an implementation. Furthermore, all that's needed is a `CanMapValues` implicit to extend the UFunc to any new collection.
+#### Making Element Wise Functions Mappable Over Collections including Vectors
+
+We can use implicit functions to automatically add operations for collections of things. There is a special class of UFuncs called "MappingUFuncs" that work elementwise over their input (e.g. sin, cos), rather than doing some kind of reduction or aggregation (e.g. sum, mean). 
+
+The actual definition of `log` is a member of this class so that it can also be applied to vectors. MappingUFuncs automatically allow implementations for all Vector types, Arrays, Matrices, and Counters if the underlying value type has an implementation.
 
 ```scala
-object log extends UFunc with MappingUFunc
+object log extends UFunc with MappingUFunc    {
+   implicit object implDouble extends Impl[Double, Double] {
+     def apply(a: Double) = scala.math.log(a)
+}
 ```
+
+If you would like to add a new collection type, you will need to add a `CanMapValues` implicit to extend the UFunc to this collection.
 
 There's also `InPlaceImpl[Arg]` and `InPlaceImpl2[Arg1AndSink, Arg2]` for mutating operations and they work analogously.
 
