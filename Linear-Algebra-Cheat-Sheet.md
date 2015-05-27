@@ -234,6 +234,18 @@ The [error function](http://en.wikipedia.org/wiki/Error_function)...
 | Indicator function                 |`I(a)`    | not needed                 | `where(cond, 1, 0)`
 | Polynominal evaluation             |`polyval(coef,x)` | | 
 
+### Mapping
+
+For most simple mapping tasks, one can simply use vectorized, or universal functions. 
+Given a vector `v`, we can simply take the log of each element of a vector with `log(v)`.
+Sometimes, however, we want to apply a somewhat idiosyncratic function to each element of a vector.
+For this, we can use the map function:
+
+```scala
+val v = DenseVector(1.0,2.0,3.0)
+v.map( xi => foobar(xi) )
+``` 
+
 ## Broadcasting
 
 Sometimes we want to apply an operation to every row or column of a
