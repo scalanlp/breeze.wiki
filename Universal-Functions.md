@@ -225,7 +225,8 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 
 ### Elementwise UFuncs
 
-Let's start with the canonical way to make a UFunc. I'm going to use `log` as an example, for now.
+Let's start with the canonical way to make a UFunc. I'm going to use `log` as an example, for now
+(In Breeze, `log` is actually implemented as a MappingUFunc - see below).
 
 ```scala
 import breeze.generic.UFunc
