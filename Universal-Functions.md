@@ -228,6 +228,7 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 Let's start with the canonical way to make a UFunc. I'm going to use `log` as an example, for now.
 
 ```scala
+import breeze.generic.UFunc
 object log extends UFunc
 ```
 
