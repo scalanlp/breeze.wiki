@@ -55,7 +55,7 @@ Below is an overview of the methods and what they mean. Here, `t` and `t2` are T
 
 ### Reduction and operators
 
-See [UFunc wiki page]() for full list of operators and reduction UFuncs.
+See [UFunc wiki page](https://github.com/scalanlp/breeze/wiki/Universal-Functions) for full list of operators and reduction UFuncs.
 
 ## Tensor hierarchy
 
