@@ -63,7 +63,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Flatten matrix                  |`a.toDenseVector` (Makes copy)           |`a(:)`              |`a.flatten()`
 |Copy lower triangle             |`lowerTriangular(a)`                     |`tril(a)`           |`tril(a)`
 |Copy upper triangle             |`upperTriangular(a)`                     |`triu(a)`           |`triu(a)`
-|Copy (note, no parens!!)        | a.copy                                  |                    |
+|Copy (note, no parens!!)        |`a.copy`                                 |                    |`np.copy(a)`
 |Create view of matrix diagonal  |`diag(a)`                                |NA                  |`diagonal(a)` (Numpy >= 1.9)
 |Vector Assignment to subset     |`a(1 to 4) := 5.0`                       |`a(2:5) = 5`        |`a[1:4] = 5`
 |Vector Assignment to subset     |`a(1 to 4) := DenseVector(1.0,2.0,3.0)`  |`a(2:5) = [1 2 3]`  |`a[1:4] = array([1,2,3])`
