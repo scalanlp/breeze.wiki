@@ -97,7 +97,7 @@ SparseVectors support efficient operations with DenseVectors and themselves. The
 
 You should not be adding lots of values to a SparseVector if you want good speed. SparseVectors have to maintain the invariant that the index array is always sorted, which makes insertions expensive. Often one wants to create a SparseVector with a bunch of values, sort them, and then turn them into a SparseVector.
 
-The class that supports this is `VectorBuilder`, which is kind of like an unsorted SparseVector, where indices may be redundant. VectorBuilders have a method `append(index, value)` that appends a pair to the end of its array, giving constant time updating. When you're done with the builder, you can call `toSparseVector`, which sorts the values, collapses duplicate indices via summing, and then gives the result.
+The class that supports this is `VectorBuilder`, which is kind of like an unsorted SparseVector, where indices may be redundant. VectorBuilders have a method `add(index, value)` that appends a pair to the end of its array, giving constant time updating. When you're done with the builder, you can call `toSparseVector`, which sorts the values, collapses duplicate indices via summing, and then gives the result.
 
 ### Efficiently Iterating over a SparseVector
 
