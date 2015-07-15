@@ -247,7 +247,9 @@ val v = DenseVector(1.0,2.0,3.0)
 v.map( xi => foobar(xi) )
 ``` 
 
-We can sum the first 9 integers as follows:
+Breeze provides a number of built in reduction functions such as sum, mean.
+You can implement a custom reduction using the higher order function `reduce`.
+For instance, we can sum the first 9 integers as follows:
 
 ```scala
 val v = linspace(0,9,10)
