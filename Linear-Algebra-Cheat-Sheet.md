@@ -235,7 +235,7 @@ The [error function](http://en.wikipedia.org/wiki/Error_function)...
 | Indicator function                 |`I(a)`    | not needed                 | `where(cond, 1, 0)`
 | Polynominal evaluation             |`polyval(coef,x)` | | 
 
-### Mapping
+### Map and Reduce
 
 For most simple mapping tasks, one can simply use vectorized, or universal functions. 
 Given a vector `v`, we can simply take the log of each element of a vector with `log(v)`.
@@ -246,6 +246,13 @@ For this, we can use the map function:
 val v = DenseVector(1.0,2.0,3.0)
 v.map( xi => foobar(xi) )
 ``` 
+
+We can sum the first 9 integers as follows:
+
+```scala
+val v = linspace(0,9,10)
+val s = v.reduce( _ + _ )
+```
 
 ## Broadcasting
 
