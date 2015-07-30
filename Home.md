@@ -10,9 +10,9 @@ Install Breeze in two shakes using sbt or see [other installation ways](https://
 
 ```scala
 $ sbt
-set libraryDependencies += "org.scalanlp" % "breeze_2.10" % "0.9"
+set libraryDependencies += "org.scalanlp" % "breeze_2.11" % "0.11.2"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
-set scalaVersion := "2.11.1"
+set scalaVersion := "2.11.6"
 console
 ```
 
