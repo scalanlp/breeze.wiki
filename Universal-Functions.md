@@ -79,7 +79,7 @@ breeze.linalg.DenseMatrix[Double] =
 11.0  22.0  33.0
 14.0  25.0  36.0
 
-scala> val mat = DenseMatrix.ones[Double](3, 3)
+scala> val onesMat = DenseMatrix.ones[Double](3, 3)
 breeze.linalg.DenseMatrix[Double] =
 1.0  1.0  1.0
 1.0  1.0  1.0
