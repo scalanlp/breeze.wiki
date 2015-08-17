@@ -35,8 +35,8 @@ import breeze.numerics._
 | Row vector inline creation      | `DenseVector(1,2,3,4).t`                      | `[1 2 3 4]'`    | `array([1,2,3]).reshape(-1,1)`
 | Vector from function            | `DenseVector.tabulate(3){i => 2*i}`           |                 |
 | Matrix from function            | `DenseMatrix.tabulate(3, 2){case (i, j) => i+j}` |              |
-| Vector creation from array      | `DenseVector(Array(1, 2, 3, 4))`              |                 |
-| Matrix creation from array      | `DenseMatrix(2, 3, Array(11, 12, 13, 21, 22, 23))` |            |
+| Vector creation from array      | `new DenseVector(Array(1, 2, 3, 4))`              |                 |
+| Matrix creation from array      | `new DenseMatrix(2, 3, Array(11, 12, 13, 21, 22, 23))` |            |
 | Vector of random elements from 0 to 1 | `DenseVector.rand(4)`                   |                 | 
 | Matrix of random elements from 0 to 1 | `DenseMatrix.rand(2, 3)`                |                 |
 
