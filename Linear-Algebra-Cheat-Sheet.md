@@ -118,7 +118,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Determinant                                   |`det(a)`                                                     |`det(a)`          |`linalg.det(a)`
 |Inverse                                       |`inv(a)`                                                     |`inv(a)`          |`linalg.inv(a)`
 |Moore-Penrose Pseudoinverse                   |`pinv(a)`                                                    |`pinv(a)`         |`linalg.pinv(a)`
-|Norm                                          |`norm(a)`                                                    |`norm(a)`         |`norm(a)`
+|Vector Frobenius Norm                                          |`norm(a)`                                                    |`norm(a)`         |`norm(a)`
 |Eigenvalues (Symmetric)                       |`eigSym(a)`                                                  |`[v,l] = eig(a)`  |`linalg.eig(a)[0]`
 |Eigenvalues                                   |`val (er, ei, _) = eig(a)` (separate real & imaginary part)  |`eig(a)`          |`linalg.eig(a)[0]`
 |Eigenvectors                                  |`eig(a)._3`                                                  |`[v,l] = eig(a)`  |`linalg.eig(a)[1]`
