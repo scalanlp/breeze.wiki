@@ -78,6 +78,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Operation                           |Breeze       |Matlab                                               |Numpy
 |------------------------------------|-------------|-----------------------------------------------------|--------------
 |Elementwise addition                |`a + b`      |`a + b`                                              |`a + b`
+|Shaped/Matrix multiplication        |`a * b`      |`a * b`                                              |`dot(a, b)`
 |Elementwise multiplication          |`a :* b`     |`a .* b`                                             |`a * b`
 |Elementwise division                |`a :/ b`     |`a ./ b`                                             |`a / b`
 |Elementwise comparison              |`a :< b`     |`a < b` (gives matrix of 1/0 instead of true/false)  |`a < b`
