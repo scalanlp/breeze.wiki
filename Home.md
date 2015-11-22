@@ -10,7 +10,7 @@ Discuss and get help on our [mailing list](https://groups.google.com/forum/#!for
 * A [[Linear Algebra Cheat Sheet]] for people who know matlab or numpy, or for people who just want a quick reference
 * A [[Signal Processing Cheat Sheet]]
 * A somewhat dated, incomplete [[Quickstart]] guide
-* A guide to [[UFuncs|Universal-Functions]s, including how to [make UFuncs work with custom datatypes](https://github.com/scalanlp/breeze/wiki/Universal-Functions#enabling-ufuncs-for-your-collection-type)
+* A guide to [[UFuncs|Universal-Functions]], including how to [make UFuncs work with custom datatypes](https://github.com/scalanlp/breeze/wiki/Universal-Functions#enabling-ufuncs-for-your-collection-type)
 
 ## Fast Installation
 
