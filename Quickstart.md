@@ -1,6 +1,6 @@
 In this tutorial, we assume that you already have [[installed|Installation]] Breeze.
 
-Breeze is modeled on Scalala, and so if you're familiar with it, you'll be familiar with Breeze. First,  import the linear algebra package:
+Breeze is modeled on Scala, and so if you're familiar with it, you'll be familiar with Breeze. First,  import the linear algebra package:
 
 ```scala
 scala> import breeze.linalg._
