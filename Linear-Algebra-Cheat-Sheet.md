@@ -23,9 +23,9 @@ import breeze.numerics._
 | Operation                       | Breeze                                        | Matlab          | Numpy
 | ------------------------------- | --------------------------------------------- | --------------- | --------------
 | Zeroed matrix                   | `DenseMatrix.zeros[Double](n,m)`              | `zeros(n,m)`    | `zeros((n,m))`
-| Zeroed vector                   | `DenseVector.zeros[Double](n)`                | `zeros(n)`      | `zeros(n)`
-| Vector of ones                  | `DenseVector.ones[Double](n)`                 | `ones(n)`       | `ones(n)`
-| Vector of particular number     | `DenseVector.fill(n){5.0}`                    | `ones(n) * 5`   | `ones(n) * 5`
+| Zeroed vector                   | `DenseVector.zeros[Double](n)`                | `zeros(n,1)`      | `zeros(n)`
+| Vector of ones                  | `DenseVector.ones[Double](n)`                 | `ones(n,1)`       | `ones(n)`
+| Vector of particular number     | `DenseVector.fill(n){5.0}`                    | `ones(n,1) * 5`   | `ones(n) * 5`
 | range given stepsize            | `DenseVector.range(start,stop,step)` or `Vector.rangeD(start,stop,step)`              |                 |
 | n element range                 | `DenseVector.linspace(start,stop,numvals)`    | `linspace(0,20,15)`                |
 | Identity matrix                 | `DenseMatrix.eye[Double](n)`                  | `eye(n)`        | `eye(n)`
