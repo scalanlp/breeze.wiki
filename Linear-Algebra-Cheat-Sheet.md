@@ -161,7 +161,8 @@ implicit conversions from Scala’s basic types to complex types.
 |Complex numbers | `3 + 4 * i` or `Complex(3,4)`| `3 + 4i` | `z = 3 + 4j`
 |Absolute Value | `abs(z)` or `z.abs`   | `abs(z)` | `abs(z)`
 |Real Component |   `z.real`   | `real(z)` | `z.real`
-|Imaginary Component |   `z.conjugate`   | `conj(z)` | `z.conj()` or `z.conjugate()`
+|Imaginary Component|   `z.imag`   | `imag(z)` | `z.imag()`
+|Imaginary Conjugate|   `z.conjugate`   | `conj(z)` | `z.conj()` or `z.conjugate()`
 
 ## Numeric functions
 
