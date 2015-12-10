@@ -27,7 +27,7 @@ import breeze.numerics._
 | Vector of ones                  | `DenseVector.ones[Double](n)`                 | `ones(n,1)`       | `ones(n)`
 | Vector of particular number     | `DenseVector.fill(n){5.0}`                    | `ones(n,1) * 5`   | `ones(n) * 5`
 | range given stepsize            | `DenseVector.range(start,stop,step)` or `Vector.rangeD(start,stop,step)`              |                 |
-| n element range                 | `DenseVector.linspace(start,stop,numvals)`    | `linspace(0,20,15)`                |
+| n element range                 | `linspace(start,stop,numvals)`    | `linspace(0,20,15)`                |
 | Identity matrix                 | `DenseMatrix.eye[Double](n)`                  | `eye(n)`        | `eye(n)`
 | Diagonal matrix                 | `diag(DenseVector(1.0,2.0,3.0))`              | `diag([1 2 3])` | `diag((1,2,3))`
 | Matrix inline creation          | `DenseMatrix((1.0,2.0), (3.0,4.0))`           | `[1 2; 3 4]`    | `array([ [1,2], [3,4] ])`
