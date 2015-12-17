@@ -183,8 +183,31 @@ breeze.stats.MeanAndVariance = MeanAndVariance(2.9960000000000067,2.966950950950
 scala> (poi.mean,poi.variance)
 (Double, Double) = (3.0,3.0)
 ```
-
 TODO: exponential families
+```scala
+
+scala> val expo = new Exponential(0.5);
+expo: breeze.stats.distributions.Exponential = Exponential(0.5)
+
+scala> expo.probability(0.0, 1.5)
+res1: Double = 0.950212931632136
+```
+This means that approximately 95% of the draws from an exponential distribution fall between 0 and 3 times the rate, which in this case is 0.5.
+
+``` scala
+
+scala> val samples = expo.sample(2).sorted;
+samples: IndexedSeq[Double] = Vector(1.1891135726280517, 2.325607782657507)
+
+scala> expo.probability(samples(0), samples(1));
+Double = 0.08316481553047272
+
+scala> breeze.stats.meanAndVariance(expo.samples.take(10000));
+breeze.stats.MeanAndVariance = MeanAndVariance(2.029351863973081,4.163267835527843,10000)
+
+scala> (1 / expo.rate, 1 / (expo.rate * expo.rate))
+(Double, Double) = (2.0,4.0)
+```
 
 ### breeze.optimize
 
