@@ -101,12 +101,12 @@ Sub-matrices can be sliced and updated, and literal matrices can be specified us
 
 ```scala
 scala> m(0 to 1, 0 to 1) := DenseMatrix((3,1),(-1,-2)) 
-res12: breeze.linalg.DenseMatrix[Int] = 
+breeze.linalg.DenseMatrix[Int] = 
 3   1   
 -1  -2  
 
 scala> m
-res13: breeze.linalg.DenseMatrix[Int] = 
+breeze.linalg.DenseMatrix[Int] = 
 3   1   0  0  0  
 -1  -2  0  0  0  
 0   0   0  0  0  
@@ -143,7 +143,7 @@ scala> val dm = DenseMatrix((1.0,2.0,3.0),
                             (4.0,5.0,6.0))
 
 scala> val res = dm(::, *) + DenseVector(3.0, 4.0)
-res: breeze.linalg.DenseMatrix[Double] =
+breeze.linalg.DenseMatrix[Double] =
 4.0  5.0  6.0
 8.0  9.0  10.0
 
@@ -190,7 +190,7 @@ scala> val expo = new Exponential(0.5);
 expo: breeze.stats.distributions.Exponential = Exponential(0.5)
 
 scala> expo.probability(0.0, 1.5)
-res1: Double = 0.950212931632136
+Double = 0.950212931632136
 ```
 This means that approximately 95% of the draws from an exponential distribution fall between 0 and 3 times the rate, which in this case is 0.5.
 
@@ -269,6 +269,9 @@ breeze.linalg.DenseVector[Double] = DenseVector(2.9999999999999973, 2.9999999999
 
 scala> f(res6)
 Double = 2.129924444096732E-29
+<!---
+What is res6 here?
+-->
 ```
 
 That's pretty close to 0! You can also use a configurable optimizer, using `FirstOrderMinimizer.OptParams`. It takes several parameters:
