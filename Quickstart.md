@@ -195,17 +195,16 @@ scala> expo.rate
 Double = 0.5
 ```
 
-A characteristic of exponential distributions is its half-life.
+A characteristic of exponential distributions is its half-life, but we can compute the probability a value falls between any two numbers.
 
 ``` scala
 
 scala> expo.probability(0, log(2) * expo.rate)
 Double = 0.5
 
-``` scala
-
 scala> expo.probability(0.0, 1.5)
 Double = 0.950212931632136
+
 ```
 
 This means that approximately 95% of the draws from an exponential distribution fall between 0 and thrice the mean. We could have easily computed this with the cumulative distribution as well
