@@ -184,7 +184,7 @@ scala> (poi.mean,poi.variance)
 (Double, Double) = (3.0,3.0)
 ```
 
-NOTE: Below, there is a possibility of confusion for the term `rate` in the family of exponential distributions. Breeze parameterizes the distribution with the mean, but refers to it as the rate.
+NOTE: Below, there is a possibility of confusion for the term `rate` in the family of exponential distributions. Breeze computes probabilities of the distribution with the mean instead of the rate.
 
 ```scala
 
