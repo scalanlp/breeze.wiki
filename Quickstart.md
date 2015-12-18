@@ -183,8 +183,9 @@ breeze.stats.MeanAndVariance = MeanAndVariance(2.9960000000000067,2.966950950950
 scala> (poi.mean,poi.variance)
 (Double, Double) = (3.0,3.0)
 ```
-TODO: exponential families
-Below, there is a possibility of confusion for the term `rate` in the family of exponential distributions. Breeze parameterizes the distribution with the mean, but calls it the rate.
+
+NOTE: Below, there is a possibility of confusion for the term `rate` in the family of exponential distributions. Breeze parameterizes the distribution with the mean, but refers to it as the rate.
+
 ```scala
 
 scala> val expo = new Exponential(0.5);
@@ -193,17 +194,24 @@ expo: breeze.stats.distributions.Exponential = Exponential(0.5)
 scala> expo.rate
 Double = 0.5
 ```
+
 A characteristic of exponential distributions is its half-life.
 
 ``` scala
+
 scala> expo.probability(0, log(2) * expo.rate)
 Double = 0.5
-```
+
+``` scala
+
 scala> expo.probability(0.0, 1.5)
 Double = 0.950212931632136
 ```
+
 This means that approximately 95% of the draws from an exponential distribution fall between 0 and thrice the mean. We could have easily computed this with the cumulative distribution as well
+
 ``` scala
+
 scala> 1 - exp(-3.0)
 Double = 0.950212931632136
 ```
