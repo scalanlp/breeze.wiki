@@ -284,15 +284,11 @@ Ok, now let's optimize `f`. The easiest routine to use is just `LBFGS`, which is
 ```scala
 scala> val lbfgs = new LBFGS[DenseVector[Double]](maxIter=100, m=3) // m is the memory. anywhere between 3 and 7 is fine. The larger m, the more memory is needed.
 
-scala> lbfgs.minimize(f,DenseVector(0,0,0))
-scala>  lbfgs.minimize(f,DenseVector(0,0,0))
-breeze.linalg.DenseVector[Double] = DenseVector(2.9999999999999973, 2.9999999999999973, 2.9999999999999973)
+scala> val optimum = lbfgs.minimize(f,DenseVector(0,0,0))
+optimum: breeze.linalg.DenseVector[Double] = DenseVector(2.9999999999999973, 2.9999999999999973, 2.9999999999999973)
 
-scala> f(res6)
+scala> f(optimum)
 Double = 2.129924444096732E-29
-<!---
-What is res6 here?
--->
 ```
 
 That's pretty close to 0! You can also use a configurable optimizer, using `FirstOrderMinimizer.OptParams`. It takes several parameters:
@@ -319,6 +315,7 @@ convergence check. Finally, `useStochastic` determines whether or not batch func
 We provide a DSL for solving linear programs, using Apache's Simplex Solver as the backend. This package isn't industrial strength yet by any means, but it's good for simple problems. The DSL is pretty simple:
 
 ```scala
+import breeze.optimize.linear._
 val lp = new LinearProgram()
 import lp._
 val x0 = Real()
@@ -333,7 +330,7 @@ val lpp =  ( (x0 +  x1 * 2 + x2 * 3 )
 
 val result = maximize( lpp)
 
-assert( (result.result - DenseVector(40.,17.5,42.5)).norm(2) < 1E-4)
+assert( norm(result.result - DenseVector(40.0,17.5,42.5), 2) < 1E-4)
 ```
 
 We also have specialized routines for bipartite matching (`KuhnMunkres` and `CompetitiveLinking`) and flow problems.
