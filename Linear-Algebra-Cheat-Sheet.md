@@ -50,7 +50,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |--------------------------|-------------------------------------------------|-------------|-------------|-----------
 |Basic Indexing            |`a(0,1)`                                         |`a(1,2)`     |`a[0,1]`     |`a[1,2]`
 |Extract subset of vector  |`a(1 to 4)` or `a(1 until 5)` or `a.slice(1,5)`  |`a(2:5)`     |`a[1:5]`     |`a[2:5]`
-|(negative steps)          |`a(5 to 0 by -1)`                                |`a(6:-1:1)`  |`a[5:0:-1]`  |
+|(negative steps)          |`a(5 to 0 by -1)`                                |`a(6:-1:1)`  |`a[5::-1]`  |
 |(tail)                    |`a(1 to -1)`                                     |`a(2:end)`   |`a[1:]`      |`a[2:length(a)]` or ` tail(a,n=length(a)-1)`
 |(last element)            |`a( -1 )`                                        |`a(end)`     |`a[-1]`      |`tail(a, n=1)`
 |Extract column of matrix  |`a(::, 2)`                                       |`a(:,3)`     |`a[:,2]`     |`a[,2]`
@@ -65,9 +65,9 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Copy upper triangle             |`upperTriangular(a)`                     |`triu(a)`           |`triu(a)`                      |`a[lower.tri(a)] <- 0`
 |Copy (note, no parens!!)        |`a.copy`                                 |                    |`np.copy(a)`                   |
 |Create view of matrix diagonal  |`diag(a)`                                |NA                  |`diagonal(a)` (Numpy >= 1.9)   |
-|Vector Assignment to subset     |`a(1 to 4) := 5.0`                       |`a(2:5) = 5`        |`a[1:4] = 5`                   |`a[2:5] = 5`
-|Vector Assignment to subset     |`a(1 to 4) := DenseVector(1.0,2.0,3.0)`  |`a(2:5) = [1 2 3]`  |`a[1:4] = array([1,2,3])`      |`a[2:5] = c(1,2,3)`
-|Matrix Assignment to subset     |`a(1 to 3,1 to 3) := 5.0`                |`a(2:4,2:4) = 5`    |`a[1:3,1:3] = 5`               |`a[2:4,2:4] = 5`
+|Vector Assignment to subset     |`a(1 to 4) := 5.0`                       |`a(2:5) = 5`        |`a[1:5] = 5`                   |`a[2:5] = 5`
+|Vector Assignment to subset     |`a(1 to 4) := DenseVector(1.0,2.0,3.0,4.0)`  |`a(2:5) = [1 2 3 4]`  |`a[1:5] = array([1,2,3,4])`      |`a[2:5] = c(1,2,3,4)`
+|Matrix Assignment to subset     |`a(1 to 3,1 to 3) := 5.0`                |`a(2:4,2:4) = 5`    |`a[1:4,1:4] = 5`               |`a[2:4,2:4] = 5`
 |Matrix Assignment to column     |`a(::, 2) := 5.0`                        |`a(:,3) = 5`        |`a[:,2] = 5`                   |`a[,3] = 5`
 |Matrix vertical concatenate     |`DenseMatrix.vertcat(a,b)`               |`[a ; b]`           |`vstack((a,b))`                |`rbind(a, b)`
 |Matrix horizontal concatenate   |`DenseMatrix.horzcat(d,e)`               |`[d , e]`           |`hstack((d,e))`                |`cbind(d, e)`
