@@ -198,7 +198,6 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
   * `softmax`: Return the [softmax](http://en.wikipedia.org/wiki/Softmax_function) of the collection. `log(exp(a(1)) + ... exp(a(n)))`. Also known as logsumexp when used to sum up small probabilities in the log domain
   * `any`: Returns true if any element is non-zero.
   * `all`: Returns true if all elements are non-zero.
-  * `isClose`: Returns true if all elements are approximately equal
   * `min`, `max`: Fast implementation for performance critical loops where `arr.max`/`arr.min` is too slow.
   * `argmin`, `argmax`: Returns the index (key) of the minimum/maximum element.
   * `norm`: Computes the norm of an object.
