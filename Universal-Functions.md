@@ -187,6 +187,7 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 | `OpOr`  | <code>a &#124; b</code>, <code>a :&#124; b</code> | <code>a &#124;= b</code>, <code>a :&#124;= b</code> |
 | `OpXor` | `a ^^ b`, `a :^^ b`    | `a ^^= b`, `a :^^= b`     |
 | `OpNot` | `!a`                   |                           |
+| `isClose` | isclose(a, b)        |                           |
 
 ### Reduction UFuncs
 
