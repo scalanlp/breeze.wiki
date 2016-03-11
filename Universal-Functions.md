@@ -175,9 +175,9 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 
 #### Element-wise Equality and Comparison
 
-| `OpEq`    | `OpNe`    | `OpLT`   | `OpLTE`   | `OpGT`   | `OpGTE`   |
-|:---------:|:---------:|:--------:|:---------:|:--------:|:---------:|
-| `a :== b` | `a :!= b` | `a :< b` | `a :<= b` | `a :> b` | `a :>= b` |
+| `OpEq`    | `OpNe`    | `OpLT`   | `OpLTE`   | `OpGT`   | `OpGTE`   | `isClose`       |
+|:---------:|:---------:|:--------:|:---------:|:--------:|:---------:|:---------------:|
+| `a :== b` | `a :!= b` | `a :< b` | `a :<= b` | `a :> b` | `a :>= b` | `isClose(a, b)` |
 
 #### Boolean Operations
 
@@ -187,7 +187,6 @@ All operators are defined in `breeze.linalg.NumericOps` trait and in `breeze.lin
 | `OpOr`  | <code>a &#124; b</code>, <code>a :&#124; b</code> | <code>a &#124;= b</code>, <code>a :&#124;= b</code> |
 | `OpXor` | `a ^^ b`, `a :^^ b`    | `a ^^= b`, `a :^^= b`     |
 | `OpNot` | `!a`                   |                           |
-| `isClose` | isClose(a, b)        |                           |
 
 ### Reduction UFuncs
 
