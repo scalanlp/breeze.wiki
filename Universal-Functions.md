@@ -145,6 +145,7 @@ All of these live in the `breeze.numerics` package object.
   * `I`: the indicator function (1.0 if true, 0.0 if false)
   * `logI`: the log of the indicator function `logI(true) == 0.0`, `logI(false) == -inf`
   * `lbeta`: The log of the [Beta function](https://en.wikipedia.org/wiki/Beta_function)
+  * `clip(a, lower, upper)`: returns an array such that all elements are "clipped" at the range (lower, upper)
 
 ### Operator UFuncs
 
