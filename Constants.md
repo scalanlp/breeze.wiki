@@ -2,7 +2,7 @@ Scala breeze constant values are taken from [The NIST Reference on Constants, Un
 
 ##Accessing CODATA2010 constants
 
-```import breeze.constants._```
+```import breeze.numerics.constants._```
 
 Regex versions of the function will return a Vector of a Tuple2 of the matched value names and value. (i.e. `val values: Vector[(String, Double)] = Database.value(regex)`)
 
@@ -17,7 +17,7 @@ Regex versions of the function will return a Vector of a Tuple2 of the matched v
 | (unit by regex) | `Database.unit (regex: Regex)` |  | 
 
 ##Accessing selected constants directly
-```import breeze.constants._```
+```import breeze.numerics.constants._```
 ### Mathematical
 | Constant    | Breeze        | Scipy  | 
 | ----        | ----          | ----    | 
