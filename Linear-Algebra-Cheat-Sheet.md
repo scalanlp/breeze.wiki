@@ -72,7 +72,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Matrix vertical concatenate     |`DenseMatrix.vertcat(a,b)`               |`[a ; b]`           |`vstack((a,b))`                |`rbind(a, b)`
 |Matrix horizontal concatenate   |`DenseMatrix.horzcat(d,e)`               |`[d , e]`           |`hstack((d,e))`                |`cbind(d, e)`
 |Vector concatenate              |`DenseVector.vertcat(a,b)`               |`[a b]`             |`concatenate((a,b))`           |`c(a, b)`
-
+|Vector or Matrix repetition |`tile(a, n, m)`|`repmat(a, m, n)`|`tile(a, (m, n))`|
 ### Operations
 
 |Operation                           |Breeze       |Matlab                                                 |Numpy        |R
