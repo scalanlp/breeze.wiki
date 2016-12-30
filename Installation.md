@@ -38,7 +38,7 @@ resolvers ++= Seq(
   "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 )
 
-// or 2.11.5
+// or 2.11.8
 scalaVersion := "2.10.4"
 ```
 
@@ -59,6 +59,78 @@ Maven looks like this:
 ## Other build tools
 
 http://mvnrepository.com/artifact/org.scalanlp/breeze_2.10/0.12 (as an example) is a great resource for finding other configuration examples for other build tools.
+
+## Enabling Native Code
+
+Underneath the hood, Breeze uses [netlib-java](https://github.com/fommil/netlib-java) for its linear algebra routines. Netlib-java can be configured with a variety of underlying calculation libraries, and these affect your ultimate performance. From fastest to slowest, your possible strategies are:
+
+1. Native, machine-optimized, system libraries (e.g. .so; .dll);
+
+1. Java wrapper around the (Fortran) reference implementation of netlib;
+
+1. A pure-Java implementation of netlib; this is based on the F2J Fortran-to-Java transpilation tool.
+
+See the netlib-java repo for more information.
+
+### Windows and MKL
+
+Intel provides a netlib-compatible system library called [Intel Math Kernel Library](https://software.intel.com/en-us/intel-mkl) - MKL. MKL is a commercial product but free licensing is available for non-commercial use. Here is how to setup MKL as the underlying native engine under Windows:
+
+1. Download and install MKL;
+
+1. Locate the folder containing the relevant (64-bit or 32-bit) DLLs - e.g. ``C:\Program Files (x86)\IntelSWTools\compilers_and_libraries\windows\redist\intel64_win\mkl`` - and add this to your PATH;
+
+1. Ensure that you have an sbt library dependency on the ``breeze-natives`` library;
+
+1. Add ``-Dcom.github.fommil.netlib.NativeSystemBLAS.natives=mkl_rt.dll`` to your JVM startup script - note that this file is found in the location of your PATH entry;
+
+1. Write and run test Scala code as below.
+
+**build.sbt:**
+
+```scala
+name := "Breeze1"
+version := "1.0"
+scalaVersion := "2.11.8"
+libraryDependencies += "org.scalatest" %% "scalatest" % "3.0.1" % "test"
+libraryDependencies += "org.scalanlp" % "breeze_2.11" % "0.12"
+libraryDependencies += "org.scalanlp" % "breeze-natives_2.11" % "0.12"
+libraryDependencies += "org.slf4j" % "slf4j-api" % "1.7.22"
+libraryDependencies += "org.slf4j" % "slf4j-simple" % "1.7.22"
+resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
+fork in run := true
+fork in test := true
+javaOptions in run += "-Dcom.github.fommil.netlib.NativeSystemBLAS.natives=mkl_rt.dll"
+javaOptions in test += "-Dcom.github.fommil.netlib.NativeSystemBLAS.natives=mkl_rt.dll"
+```
+
+**Breeze1.scala:**
+
+```scala
+import breeze.linalg.DenseVector
+import com.github.fommil.netlib.BLAS
+import org.slf4j.LoggerFactory
+
+object Breeze1 {
+  def main(args:Array[String]): Unit = {
+    println("Init logging...")
+    System.setProperty(org.slf4j.impl.SimpleLogger.DEFAULT_LOG_LEVEL_KEY, "TRACE");
+    val log = LoggerFactory.getLogger("main")
+    log.trace("Starting...")
+    val b = BLAS.getInstance()
+    log.trace(s"BLAS = $b")
+    val v = DenseVector(1,2,3,4)
+    log.trace("Ending.")
+  }
+}
+```
+
+If mkl is successfully enabled, you should see console logging which includes the following:
+```
+Dec 30, 2016 2:48:21 PM com.github.fommil.jni.JniLoader liberalLoad
+INFO: successfully loaded C:\Program Files x86)\IntelSWTools\compilers_and_libraries\windows\redist\intel64_win\mkl\mkl_rt.dll
+[main] TRACE main - BLAS = com.github.fommil.netlib.NativeSystemBLAS@2d554825
+```
 
 ## Building Breeze
 
