@@ -24,24 +24,24 @@ import breeze.numerics._
 
 ### Creation
 
-| Operation                             | Breeze                                                 | Numpy           |
-| ------------------------------------- | ------------------------------------------------------ | --------------- |
-| Zeroed matrix                   		| `DenseMatrix.zeros[Double](n,m)`                  	 | `zeros((n,m))`  |
-| Zeroed vector                   		| `DenseVector.zeros[Double](n)`                    	 | `zeros(n)`      |
-| Vector of ones                  		| `DenseVector.ones[Double](n)`                     	 | `ones(n)`       |
-| Vector of particular number     		| `DenseVector.fill(n){5.0}`                        	 | `ones(n) * 5`   |
-| n element range                 		| `linspace(start,stop,numvals)`				    	 |                 |
-| Identity matrix                 		| `DenseMatrix.eye[Double](n)`                      	 | `eye(n)`        |
-| Diagonal matrix                 		| `diag(DenseVector(1.0,2.0,3.0))`            	    	 | `diag([1 2 3])` |
-| Matrix inline creation          		| `DenseMatrix((1.0,2.0), (3.0,4.0))`           		 | `[1 2; 3 4]`    |
-| Column vector inline creation   		| `DenseVector(1,2,3,4)`                        		 | `[1 2 3 4]`     |
-| Row vector inline creation      		| `DenseVector(1,2,3,4).t`                      		 | `[1 2 3 4]'`    |
-| Vector from function            		| `DenseVector.tabulate(3){i => 2*i}`           		 |                 |
-| Matrix from function            		| `DenseMatrix.tabulate(3, 2){case (i, j) => i+j}`  	 |                 |
-| Vector creation from array      		| `new DenseVector(Array(1, 2, 3, 4))`          		 |                 |
-| Matrix creation from array      		| `new DenseMatrix(2, 3, Array(11, 12, 13, 21, 22, 23))` |                 |
-| Vector of random elements from 0 to 1 | `DenseVector.rand(4)`                   				 |                 |
-| Matrix of random elements from 0 to 1 | `DenseMatrix.rand(2, 3)`               				 |                 |
+| Operation                             | Breeze                                                 | Numpy           					 |
+| ------------------------------------- | ------------------------------------------------------ | --------------------------------- |
+| Zeroed matrix                   		| `DenseMatrix.zeros[Double](n,m)`                  	 | `zeros((n,m))`  					 |
+| Zeroed vector                   		| `DenseVector.zeros[Double](n)`                    	 | `zeros(n)`      					 |
+| Vector of ones                  		| `DenseVector.ones[Double](n)`                     	 | `ones(n)`       					 |
+| Vector of particular number     		| `DenseVector.fill(n){5.0}`                        	 | `ones(n) * 5`   					 |
+| n element range                 		| `linspace(start,stop,numvals)`				    	 |                 					 |
+| Identity matrix                 		| `DenseMatrix.eye[Double](n)`                      	 | `eye(n)`        					 |
+| Diagonal matrix                 		| `diag(DenseVector(1.0,2.0,3.0))`            	    	 | `diag((1,2,3)) `					 |
+| Matrix inline creation          		| `DenseMatrix((1.0,2.0), (3.0,4.0))`           		 | `array([ [1,2], [3,4] ]) `        |
+| Column vector inline creation   		| `DenseVector(1,2,3,4)`                        		 | `array([1,2,3,4])`                |
+| Row vector inline creation      		| `DenseVector(1,2,3,4).t`                      		 | `array([1,2,3]).reshape(-1,1)`    |
+| Vector from function            		| `DenseVector.tabulate(3){i => 2*i}`           		 |                 					 |
+| Matrix from function            		| `DenseMatrix.tabulate(3, 2){case (i, j) => i+j}`  	 |                 					 |
+| Vector creation from array      		| `new DenseVector(Array(1, 2, 3, 4))`          		 |                 					 |
+| Matrix creation from array      		| `new DenseMatrix(2, 3, Array(11, 12, 13, 21, 22, 23))` |                 					 |
+| Vector of random elements from 0 to 1 | `DenseVector.rand(4)`                   				 |                 					 |
+| Matrix of random elements from 0 to 1 | `DenseMatrix.rand(2, 3)`               				 |                 					 |
 
 #### Reading and writing Matrices
 
