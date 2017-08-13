@@ -12,7 +12,11 @@ vectors to column vectors is performed using a transpose-slice
 
 ## Quick Reference
 
-The following table assumes that Numpy is used with `from numpy import *` and Breeze with 
+The following table assumes that Numpy is used with
+```
+from numpy import *
+```
+and Breeze with 
 ```
 import breeze.linalg._
 import breeze.numerics._
