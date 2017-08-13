@@ -24,25 +24,24 @@ import breeze.numerics._
 
 ### Creation
 
-| Operation                       | Breeze                                        | Matlab            | Numpy           |R
-| ------------------------------- | --------------------------------------------- | ----------------- | ----------------|-------------------
-| Zeroed matrix                   | `DenseMatrix.zeros[Double](n,m)`              | `zeros(n,m)`      | `zeros((n,m))`  |`mat.or.vec(n, m)`
-| Zeroed vector                   | `DenseVector.zeros[Double](n)`                | `zeros(n,1)`      | `zeros(n)`      |`mat.or.vec(n, 1)`
-| Vector of ones                  | `DenseVector.ones[Double](n)`                 | `ones(n,1)`       | `ones(n)`       |`mat.or.vec(n, 1) + 1`
-| Vector of particular number     | `DenseVector.fill(n){5.0}`                    | `ones(n,1) * 5`   | `ones(n) * 5`   |`(mat.or.vec(5, 1) + 1) * 5`
-| range given stepsize            | `DenseVector.range(start,stop,step)` or `Vector.rangeD(start,stop,step)`          |                 ||`seq(start,stop,step)`
-| n element range                 | `linspace(start,stop,numvals)`    | `linspace(0,20,15)`                |                             |
-| Identity matrix                 | `DenseMatrix.eye[Double](n)`                  | `eye(n)`          | `eye(n)`        |`identity(n)`
-| Diagonal matrix                 | `diag(DenseVector(1.0,2.0,3.0))`              | `diag([1 2 3])`   | `diag((1,2,3))` |`diag(c(1,2,3))`
-| Matrix inline creation          | `DenseMatrix((1.0,2.0), (3.0,4.0))`           | `[1 2; 3 4]`      | `array([ [1,2], [3,4] ])` |`matrix(c(1,2,3,4), nrow = 2, ncol = 2)`
-| Column vector inline creation   | `DenseVector(1,2,3,4)`                        | `[1 2 3 4]`       | `array([1,2,3,4])`|`c(1,2,3,4)`
-| Row vector inline creation      | `DenseVector(1,2,3,4).t`                      | `[1 2 3 4]'`      | `array([1,2,3]).reshape(-1,1)` |`t(c(1,2,3,4))`
-| Vector from function            | `DenseVector.tabulate(3){i => 2*i}`           |                   |                                |
-| Matrix from function            | `DenseMatrix.tabulate(3, 2){case (i, j) => i+j}` |                |                                |
-| Vector creation from array      | `new DenseVector(Array(1, 2, 3, 4))`          |                   |                                |
-| Matrix creation from array      | `new DenseMatrix(2, 3, Array(11, 12, 13, 21, 22, 23))` |          |                                |
-| Vector of random elements from 0 to 1 | `DenseVector.rand(4)`                   |                   |                                |`runif(4)` (requires stats library)
-| Matrix of random elements from 0 to 1 | `DenseMatrix.rand(2, 3)`                |                   |                                |`matrix(runif(6),2)` (requires stats library)
+| Operation                             | Breeze                                                 | Numpy           |
+| ------------------------------------- | ------------------------------------------------------ | --------------- |
+| Zeroed matrix                   		| `DenseMatrix.zeros[Double](n,m)`                  	 | `zeros((n,m))`  |
+| Zeroed vector                   		| `DenseVector.zeros[Double](n)`                    	 | `zeros(n)`      |
+| Vector of ones                  		| `DenseVector.ones[Double](n)`                     	 | `ones(n)`       |
+| Vector of particular number     		| `DenseVector.fill(n){5.0}`                        	 | `ones(n) * 5`   |
+| n element range                 		| `linspace(start,stop,numvals)`				    	 |                 |
+| Identity matrix                 		| `DenseMatrix.eye[Double](n)`                      	 | `eye(n)`        |
+| Diagonal matrix                 		| `diag(DenseVector(1.0,2.0,3.0))`            	    	 | `diag([1 2 3])` |
+| Matrix inline creation          		| `DenseMatrix((1.0,2.0), (3.0,4.0))`           		 | `[1 2; 3 4]`    |
+| Column vector inline creation   		| `DenseVector(1,2,3,4)`                        		 | `[1 2 3 4]`     |
+| Row vector inline creation      		| `DenseVector(1,2,3,4).t`                      		 | `[1 2 3 4]'`    |
+| Vector from function            		| `DenseVector.tabulate(3){i => 2*i}`           		 |                 |
+| Matrix from function            		| `DenseMatrix.tabulate(3, 2){case (i, j) => i+j}`  	 |                 |
+| Vector creation from array      		| `new DenseVector(Array(1, 2, 3, 4))`          		 |                 |
+| Matrix creation from array      		| `new DenseMatrix(2, 3, Array(11, 12, 13, 21, 22, 23))` |                 |
+| Vector of random elements from 0 to 1 | `DenseVector.rand(4)`                   				 |                 |
+| Matrix of random elements from 0 to 1 | `DenseMatrix.rand(2, 3)`               				 |                 |
 
 #### Reading and writing Matrices
 
