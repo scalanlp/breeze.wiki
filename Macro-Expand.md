@@ -24,7 +24,7 @@ implicit def foo_Double: Impl[Double, Double] = ???
 
 If you have more than one type parameter with `expand.args`, the full cross product gets generated.
 
-There are three remaining pieces to `expand`: @exand.valify, @expand.sequence, and @expand.exclude. `expand.valify` just replaces the def with a val, which you can only do if there are no type or value arguments left after expansion. `sequence` is for associating values with expanded type parameters, and `exclude` is for omitting particular configurations from the cross product. For example:
+There are three remaining pieces to `expand`: @expand.valify, @expand.sequence, and @expand.exclude. `expand.valify` just replaces the def with a val, which you can only do if there are no type or value arguments left after expansion. `sequence` is for associating values with expanded type parameters, and `exclude` is for omitting particular configurations from the cross product. For example:
 
 ```scala
 @expand
