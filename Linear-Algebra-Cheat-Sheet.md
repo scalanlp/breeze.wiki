@@ -8,7 +8,7 @@ allows for greater type safety with the downside that conversion of row
 vectors to column vectors is performed using a transpose-slice
 (`a.t(::,0)`) instead of a simple transpose (`a.t`).
 
-[[UFunc|Universal Functions]]s are very important in Breeze. Once you get a feel for the syntax (i.e. what's in this section), it might be worthwhile to read the first half of the UFunc wiki page. (You can skip the last half that involves implementing your own UFuncs...until you're ready to contribute to Breeze!)
+[[UFunc|Universal Functions]]s are very important in Breeze. Once you get a feel for the syntax (i.e. what's in this section), it might be worthwhile to read the first half of the UFunc wiki page. (You can skip the last half that involves implementing your own UFuncs... until you're ready to contribute to Breeze!)
 
 ## Quick Reference
 
@@ -84,7 +84,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Shaped/Matrix multiplication        |`a * b`      |`a * b`                                                |`dot(a, b)`  |`a %*% b`
 |Elementwise multiplication          |`a *:* b`     |`a .* b`                                               |`a * b`      |`a * b`
 |Elementwise division                |`a /:/ b`     |`a ./ b`                                               |`a / b`      |`a / b`
-|Elementwise comparison              |`a :< b`     |`a < b` (gives matrix of 1/0 instead of true/false)    |`a < b`      |`a < b`
+|Elementwise comparison              |`a <:< b`     |`a < b` (gives matrix of 1/0 instead of true/false)    |`a < b`      |`a < b`
 |Elementwise equals                  |`a :== b`    |`a == b` (gives matrix of 1/0 instead of true/false)   |`a == b`     |`a == b`
 |Inplace addition                    |`a :+= 1.0`  |`a += 1`                                               |`a += 1`     |`a = a + 1`
 |Inplace elementwise multiplication  |`a :*= 2.0`  |`a *= 2`                                               |`a *= 2`     |`a = a * 2`
@@ -107,8 +107,8 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 
 |Operation                                     |Breeze                                |Matlab            |Numpy       |R
 |----------------------------------------------|--------------------------------------|------------------|------------|--------
-|Elementwise and                               |`a :& b`                              |`a && b`          |`a & b`     |`a & b`
-|Elementwise or                                |`a :| b`                              |`a || b`          |`a | b`     |`a | b`
+|Elementwise and                               |`a &:& b`                              |`a && b`          |`a & b`     |`a & b`
+|Elementwise or                                |`a |:| b`                              |`a || b`          |`a | b`     |`a | b`
 |Elementwise xor                                 |`a ^^ b`                              |                  |`a ^ b`     |bitwXor(a, b)
 |Elementwise not                               |`!a`                                  |`~a`              |`~a`        |`!a` 
 |True if any element is nonzero                |`any(a)`                              |`any(a)`          |any(a)      |
@@ -254,7 +254,7 @@ val v = DenseVector(1.0,2.0,3.0)
 v.map( xi => foobar(xi) )
 ``` 
 
-Breeze provides a number of built in reduction functions such as sum, mean.
+Breeze provides a number of built-in reduction functions such as sum, mean.
 You can implement a custom reduction using the higher order function `reduce`.
 For instance, we can sum the first 9 integers as follows:
 
@@ -303,9 +303,9 @@ The UFunc trait is similar to numpy’s ufunc.  See [[Universal Functions]] for 
 
 ## Casting and type safety
 
-Compared to Numpy and Matlab, Breeze requires you to be more explicit about the types of your variables. When you create a new vector for example, you must specify a type (such as in `DenseVector.zeros[Double](n)`) in cases where a type can not be inferred automatically. Automatic inference will occur when you create a vector by passing its initial values in (`DenseVector`). A common mistake is using integers for initialisation (e.g. `DenseVector`), which would give a matrix of integers instead of doubles. Both Numpy and Matlab would default to doubles instead.
+Compared to Numpy and Matlab, Breeze requires you to be more explicit about the types of your variables. When you create a new vector for example, you must specify a type (such as in `DenseVector.zeros[Double](n)`) in cases where a type cannot be inferred automatically. Automatic inference will occur when you create a vector by passing its initial values in (`DenseVector`). A common mistake is using integers for initialization (e.g. `DenseVector`), which would give a matrix of integers instead of doubles. Both Numpy and Matlab would default to doubles instead.
 
-Breeze will not convert integers to doubles for you in most expressions. Simple operations like `a :+
+Breeze will not convert integers to doubles for you in most expressions. Simple operations like `a +:+
 3` when `a` is a `DenseVector[Double]` will not compile. Breeze provides a convert function, which can be used to explicitly cast. You can also use `v.mapValues(_.toDouble)`.
 
 ### Casting
