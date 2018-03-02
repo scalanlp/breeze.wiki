@@ -239,7 +239,7 @@ The [error function](http://en.wikipedia.org/wiki/Error_function)...
 |Operation                           |Breeze           |Matlab          |Numpy                |R
 |------------------------------------|-----------------|----------------|---------------------|------------
 | logistic sigmoid                   |`sigmoid(a)`     | na             | `expit(a)`          |`sigmoid(a)` (requires pracma library) 
-| Indicator function                 |`I(a)`           | not needed     | `where(cond, 1, 0)` |`0 + (a > 0)`
+| Indicator function                 |`I(cond)`        | not needed     | `where(cond, 1, 0)` |`0 + (cond)`
 | Polynominal evaluation             |`polyval(coef,x)`|                |                     | 
 
 ### Map and Reduce
