@@ -1,1 +1,1 @@
-Why is this available to the public?
+Why is this editable to the public?
