@@ -107,12 +107,13 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 
 |Operation                                     |Breeze                                |Matlab            |Numpy       |R
 |----------------------------------------------|--------------------------------------|------------------|------------|--------
-|Elementwise and                               |`a &:& b`                              |`a && b`          |`a & b`     |`a & b`
-|Elementwise or                                |`a |:| b`                              |`a || b`          |`a | b`     |`a | b`
-|Elementwise xor                                 |`a ^^ b`                              |                  |`a ^ b`     |bitwXor(a, b)
+|Elementwise and                               |`a &:& b`                             |`a && b`          |`a & b`     |`a & b`
+|Elementwise or                                |`a \|:\| b`                             |`a \|\| b`          |`a \| b`     |`a \| b`
+|Elementwise xor                               |`a ^^ b`                              |`xor(a,b)`        |`a ^ b`     |bitwXor(a, b)
 |Elementwise not                               |`!a`                                  |`~a`              |`~a`        |`!a` 
 |True if any element is nonzero                |`any(a)`                              |`any(a)`          |any(a)      |
 |True if all elements are nonzero              |`all(a)`                              |`all(a)`          |all(a)      |
+
 
 
 ### Linear Algebra Functions
