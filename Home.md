@@ -14,7 +14,7 @@ Discuss and get help on our [mailing list](https://groups.google.com/forum/#!for
 
 ## Fast Installation
 
-Install Breeze in two shakes using sbt or see [other installation ways](https://github.com/scalanlp/breeze/wiki/!Quickstart#installation):
+Install Breeze in two shakes using sbt or see [other installation ways](https://github.com/scalanlp/breeze/wiki/Installation):
 
 ```scala
 $ sbt
