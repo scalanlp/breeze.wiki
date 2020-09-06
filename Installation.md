@@ -4,9 +4,9 @@ If you want to only feel Breeze and give it a chance and you don't want to bothe
 
 ```scala
 $ sbt
-set scalaVersion := "2.10.4" // or 2.11.5
-set libraryDependencies += "org.scalanlp" %% "breeze" % "0.12"
-set libraryDependencies += "org.scalanlp" %% "breeze-viz" % "0.12"
+set scalaVersion := "2.13.3"
+set libraryDependencies += "org.scalanlp" %% "breeze" % "1.1"
+set libraryDependencies += "org.scalanlp" %% "breeze-viz" % "1.1"
 set resolvers += "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
 console
 ```
@@ -20,26 +20,18 @@ We assume, that you have installed `SBT` 0.13.x or later. Add these lines to you
 ```scala
 libraryDependencies  ++= Seq(
   // other dependencies here
-  "org.scalanlp" %% "breeze" % "0.12",
+  "org.scalanlp" %% "breeze" % "1.1",
   // native libraries are not included by default. add this if you want them (as of 0.7)
   // native libraries greatly improve performance, but increase jar sizes. 
   // It also packages various blas implementations, which have licenses that may or may not
   // be compatible with the Apache License. No GPL code, as best I know.
-  "org.scalanlp" %% "breeze-natives" % "0.12",
+  "org.scalanlp" %% "breeze-natives" % "1.1",
   // the visualization library is distributed separately as well. 
   // It depends on LGPL code.
-  "org.scalanlp" %% "breeze-viz" % "0.12"
+  "org.scalanlp" %% "breeze-viz" % "1.1"
 )
 
-resolvers ++= Seq(
-  // other resolvers here
-  // if you want to use snapshot builds (currently 0.12-SNAPSHOT), use this.
-  "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
-  "Sonatype Releases" at "https://oss.sonatype.org/content/repositories/releases/"
-)
-
-// or 2.11.8
-scalaVersion := "2.10.4"
+scalaVersion := "2.13.3"
 ```
 
 Then run `sbt update` so SBT will download them from maven central.
@@ -51,14 +43,14 @@ Maven looks like this:
 ```xml
 <dependency>
   <groupId>org.scalanlp</groupId>
-  <artifactId>breeze_2.10</artifactId> <!-- or 2.11 -->
-  <version>0.12</version>
+  <artifactId>breeze_2.12</artifactId> <!-- or 2.13 -->
+  <version>1.1</version>
 </dependency>
 ```
 
 ## Other build tools
 
-http://mvnrepository.com/artifact/org.scalanlp/breeze_2.10/0.12 (as an example) is a great resource for finding other configuration examples for other build tools.
+http://mvnrepository.com/artifact/org.scalanlp/breeze_2.13/1.1 (as an example) is a great resource for finding other configuration examples for other build tools.
 
 ## Enabling Native Code
 
@@ -71,6 +63,8 @@ Underneath the hood, Breeze uses [netlib-java](https://github.com/fommil/netlib-
 1. A pure-Java implementation of netlib; this is based on the F2J Fortran-to-Java transpilation tool.
 
 See the netlib-java repo for more information.
+
+FAQ: if you are on Linux and having trouble getting native libraries to work, make sure libgfortran3 is installed. (e.g. `apt-get install libgfortran3`)
 
 ### Windows and MKL
 
