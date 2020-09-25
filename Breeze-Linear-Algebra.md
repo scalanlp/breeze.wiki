@@ -73,7 +73,7 @@ import breeze.numerics._
 |------------------------------------|-------------|-----------------------------------------------------|--------------
 |Elementwise addition                |`a + b`      |`a + b`                                              |`a + b`
 |Elementwise multiplication          |`a :* b`     |`a .* b`                                             |`a * b`
-|Elementwise exponentiation          |`a ^:^ b`    |`a .^ b`                                             |`np.power(a, b)`
+|Elementwise exponentiation          |`a ^:^ b`    |`a .^ b`                                             |`power(a, b)`
 |Elementwise comparison              |`a :< b`     |`a < b` (gives matrix of 1/0 instead of true/false)  |`a < b`
 |Elementwise equals                  |`a :== b`     |`a == b` (gives matrix of 1/0 instead of true/false)  |`a == b`
 |Inplace addition                    |`a :+= 1.0`  |`a += 1`                                             |`a += 1`
