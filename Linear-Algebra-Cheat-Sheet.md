@@ -129,7 +129,7 @@ Currently, Breeze supports IO for Matrices in two ways: Java serialization and c
 |Eigenvalues (Symmetric)                       |`eigSym(a)`                                                  |`[v,l] = eig(a)`  |`linalg.eig(a)[0]`  |
 |Eigenvalues                                   |`val (er, ei, _) = eig(a)` (separate real & imaginary part)  |`eig(a)`          |`linalg.eig(a)[0]`  |`eigen(a)$values`
 |Eigenvectors                                  |`eig(a)._3`                                                  |`[v,l] = eig(a)`  |`linalg.eig(a)[1]`  |`eigen(a)$vectors`
-|Singular Value Decomposition                  |`val svd.SVD(u,s,v) = svd(a)`                                |`svd(a)`          |`linalg.svd(a)`     |`svd(a)$d`
+|Singular Value Decomposition                  |`val svd.SVD(u,s,vt) = svd(a)`                                |`svd(a)`          |`linalg.svd(a)`     |`svd(a)$d`
 |Rank                                          |`rank(a)`                                                    |`rank(a)`         |`rank(a)`           |`rank(a)`
 |Vector length                                 |`a.length`                                                   |`size(a)`         |`a.size`            |`length(a)`
 |Matrix rows                                   |`a.rows`                                                     |`size(a,1)`       |`a.shape[0]`        |`nrow(a)`
