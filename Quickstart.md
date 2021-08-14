@@ -121,9 +121,9 @@ All Tensors support a set of operators, similar to those used in Matlab or Numpy
 | Operation | Breeze | Matlab | Numpy |
 |---|---|---|---|
 | Elementwise addition | ``a + b`` | ``a + b`` | ``a + b`` |
-| Elementwise multiplication | ``a :* b`` | ``a .* b`` | ``a * b`` |
-| Elementwise comparison | ``a :< b`` | ``a < b`` (gives matrix of 1/0 instead of true/false)| ``a < b`` |
-| Inplace addition | ``a :+= 1.0`` | ``a += 1`` | ``a += 1`` |
+| Elementwise multiplication | ``a *:* b`` | ``a .* b`` | ``a * b`` |
+| Elementwise comparison | ``a <:< b`` | ``a < b`` (gives matrix of 1/0 instead of true/false)| ``a < b`` |
+| Inplace addition | ``a += 1.0`` | ``a += 1`` | ``a += 1`` |
 | Inplace elementwise multiplication | ``a :*= 2.0`` | ``a *= 2`` | ``a *= 2`` |
 | Vector dot product | ``a dot b``,``a.t * b``<sup>†</sup> | ``dot(a,b)`` | ``dot(a,b)`` |
 | Elementwise sum | ``sum(a)``| ``sum(sum(a))`` | ``a.sum()`` |
