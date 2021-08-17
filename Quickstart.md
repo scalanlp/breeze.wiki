@@ -165,10 +165,10 @@ Breeze also provides a fairly large number of probability distributions. These m
 ```scala
 scala> import breeze.stats.distributions._
 
-// import this if you want "matlab"-like behavior with different random numbers from execution to execution
+// As of Breeze 2, import this if you want "matlab"-like behavior with different random numbers from execution to execution
 scala> import Rand.VariableSeed._
 
-// import this if you want consistent behavior with the same random numbers from execution to execution (modulo threading or other sources of nondeterminacy)
+// As of Breeze 2, import this if you want consistent behavior with the same random numbers from execution to execution (modulo threading or other sources of nondeterminacy)
 scala> import Rand.FixedSeed._
 
 scala> val poi = new Poisson(3.0);
