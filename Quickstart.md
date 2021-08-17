@@ -160,10 +160,16 @@ breeze.linalg.DenseVector[Double] = DenseVector(2.0, 5.0)
 
 ### breeze.stats.distributions
 
-Breeze also provides a fairly large number of probability distributions. These come with access to probability density function for either discrete or continuous distributions. Many distributions also have methods for giving the mean and the variance.
+Breeze also provides a fairly large number of probability distributions. These mostly come with access to probability density function for either discrete or continuous distributions. Many distributions also have methods for giving the mean and the variance.
 
 ```scala
 scala> import breeze.stats.distributions._
+
+// import this if you want "matlab"-like behavior with different random numbers from execution to execution
+scala> import Rand.VariableSeed._
+
+// import this if you want consistent behavior with the same random numbers from execution to execution (modulo threading or other sources of nondeterminacy)
+scala> import Rand.FixedSeed._
 
 scala> val poi = new Poisson(3.0);
 poi: breeze.stats.distributions.Poisson = <function1>
@@ -223,7 +229,7 @@ samples: IndexedSeq[Double] = Vector(1.1891135726280517, 2.325607782657507)
 scala> expo.probability(samples(0), samples(1));
 Double = 0.08316481553047272
 
-scala> breeze.stats.meanAndVariance(expo.samples.take(10000));
+scala> breeze.stats.meanAndVamake two objects for providing the random seed.riance(expo.samples.take(10000));
 breeze.stats.MeanAndVariance = MeanAndVariance(2.029351863973081,4.163267835527843,10000)
 
 scala> (1 / expo.rate, 1 / (expo.rate * expo.rate))
